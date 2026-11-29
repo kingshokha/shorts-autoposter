@@ -1,0 +1,35 @@
+name: Instagram autopost
+
+on:
+  schedule:
+    - cron: "5 * * * *"   # каждый час; публикует одно видео, время которого наступило
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Publish
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_TOKEN_KEY: ${{ secrets.IG_TOKEN_KEY }}
+        run: python publish.py
+      - name: Commit queue changes
+        if: always()
+        run: |
+          git config user.name "ig-autopost"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A queue posted token.enc status.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Instagram: обновить очередь" && git pull --rebase && git push)
