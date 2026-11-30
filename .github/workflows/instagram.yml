@@ -1,12 +1,19 @@
 name: Instagram autopost
 
+# Запускается сразу после того, как в queue/ появились видео, сам дожидается
+# времени каждого ролика и публикует его. Через 5,5 часа перезапускает себя.
+# Расписание раз в час — только запасной вариант: GitHub часто его пропускает.
 on:
+  push:
+    branches: [main]
+    paths: ["queue/**", "publish.py", ".github/workflows/instagram.yml"]
   schedule:
-    - cron: "5 * * * *"   # каждый час; публикует одно видео, время которого наступило
+    - cron: "5 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: instagram
@@ -15,21 +22,21 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install requests
-      - name: Publish
+      - name: Publish queue
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_TOKEN_KEY: ${{ secrets.IG_TOKEN_KEY }}
-        run: python publish.py
-      - name: Commit queue changes
-        if: always()
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "ig-autopost"
           git config user.email "actions@users.noreply.github.com"
-          git add -A queue posted token.enc status.json 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "Instagram: обновить очередь" && git pull --rebase && git push)
+          python publish.py

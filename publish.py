@@ -115,30 +115,92 @@ def create_container(mp4, caption, uid, token):
     return c["id"]
 
 
-def main():
-    t = refresh_if_needed(load_token())
-    token = t["token"]
-    uid = api("GET", "me", params={"fields": "user_id,username", "access_token": token})
-    (ROOT / "status.json").write_text(json.dumps({
-        "account": uid.get("username"),
-        "checked": datetime.now(TZ).strftime("%Y-%m-%d %H:%M"),
-        "queue": len(list(QUEUE.glob("*.mp4"))),
-    }, ensure_ascii=False, indent=1) + "\n")
-    mp4 = due_video()
-    if not mp4:
-        print("Аккаунт:", uid.get("username"), "| нет видео, время которых наступило")
-        return
+FAILED = ROOT / "failed"
+MAX_RUN = 5.5 * 3600  # GitHub обрывает задание через 6 часов
+
+
+def git(*args):
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+
+
+def sync(message=None):
+    """Закоммитить свои изменения и подтянуть новые видео из репозитория."""
+    paths = [p for p in ("queue", "posted", "failed", "token.enc", "status.json")
+             if (ROOT / p).exists()]
+    git("add", "-A", *paths)
+    if message and git("diff", "--cached", "--quiet").returncode:
+        git("commit", "-m", message)
+    git("pull", "--rebase", "--autostash", "-q")
+    if message:
+        git("push", "-q")
+
+
+def video_time(mp4):
+    try:
+        return datetime.strptime(mp4.name[:15], "%Y-%m-%d_%H%M").replace(tzinfo=TZ)
+    except ValueError:
+        return None
+
+
+def publish(mp4, uid, token):
     txt = mp4.with_suffix(".txt")
     caption = txt.read_text(encoding="utf-8").strip() if txt.exists() else ""
-    print("Аккаунт:", uid.get("username"), "| видео:", mp4.name)
-    cid = create_container(mp4, caption, uid["user_id"], token)
-    res = api("POST", f"{uid['user_id']}/media_publish",
-              data={"creation_id": cid, "access_token": token})
-    print("Опубликовано, media id:", res["id"])
+    print("Публикую:", mp4.name, flush=True)
+    try:
+        cid = create_container(mp4, caption, uid, token)
+        res = api("POST", f"{uid}/media_publish", data={"creation_id": cid, "access_token": token})
+        print("Опубликовано, media id:", res["id"], flush=True)
+        dest = POSTED
+    except (SystemExit, Exception) as e:
+        # Не застреваем на битом видео: убираем его в failed/ с текстом ошибки
+        print("Не удалось опубликовать:", e, flush=True)
+        FAILED.mkdir(exist_ok=True)
+        (FAILED / (mp4.stem + ".error.txt")).write_text(str(e), encoding="utf-8")
+        dest = FAILED
     # Видео удаляем, чтобы репозиторий не разрастался; подпись оставляем как журнал
     if txt.exists():
-        shutil.move(txt, POSTED / txt.name)
+        shutil.move(txt, dest / txt.name)
     mp4.unlink()
+    return dest == POSTED
+
+
+def main():
+    start = time.time()
+    t = refresh_if_needed(load_token())
+    token = t["token"]
+    me = api("GET", "me", params={"fields": "user_id,username", "access_token": token})
+    print("Аккаунт:", me.get("username"), flush=True)
+    while True:
+        sync()
+        queue = [m for m in sorted(QUEUE.glob("*.mp4")) if video_time(m)]
+        (ROOT / "status.json").write_text(json.dumps({
+            "account": me.get("username"),
+            "checked": datetime.now(TZ).strftime("%Y-%m-%d %H:%M"),
+            "queue": len(queue),
+        }, ensure_ascii=False, indent=1) + "\n")
+        if not queue:
+            sync("Instagram: очередь пуста")
+            print("Очередь пуста, выхожу")
+            return
+        now = datetime.now(TZ)
+        due = [m for m in queue if video_time(m) <= now]
+        if due:
+            ok = publish(due[0], me["user_id"], token)
+            sync(f"Instagram: {'опубликовано' if ok else 'ошибка'} {due[0].stem}")
+            continue
+        wait = (min(video_time(m) for m in queue) - now).total_seconds() + 30
+        left = MAX_RUN - (time.time() - start)
+        if wait > left:
+            # Время задания кончается — досыпаем и запускаем себя заново
+            time.sleep(max(left, 0))
+            sync("Instagram: продолжение")
+            r = subprocess.run(["gh", "workflow", "run", "instagram.yml", "--ref", BRANCH],
+                               cwd=ROOT, capture_output=True, text=True)
+            print("Перезапуск:", r.returncode, r.stdout, r.stderr)
+            return
+        print(f"Следующее видео через {wait / 60:.0f} мин", flush=True)
+        sync("Instagram: обновить статус")
+        time.sleep(wait)
 
 
 if __name__ == "__main__":
