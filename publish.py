@@ -1,4 +1,5 @@
-"""Публикует в Instagram одно видео из очереди, время которого уже наступило.
+"""Публикует в Instagram (и в Facebook, если заданы секреты) одно видео из очереди,
+время которого уже наступило.
 
 Очередь: queue/<YYYY-MM-DD_HHMM>_<название>.mp4 + такой же .txt с подписью.
 Время в имени файла — по Душанбе (UTC+5). После публикации пара файлов
@@ -7,6 +8,10 @@
 Токен: при первом запуске берётся из секрета IG_TOKEN, потом хранится
 зашифрованным в token.enc (ключ — секрет IG_TOKEN_KEY) и сам продлевается
 раз в неделю, так что 60-дневный срок не наступает.
+
+Facebook: Reels на странице. Секреты FB_PAGE_ID и FB_PAGE_TOKEN (вечный токен
+страницы). Если их нет — Facebook просто пропускается. Ошибка Facebook не мешает
+Instagram и наоборот: текст ошибки кладётся в failed/<видео>.facebook.error.txt.
 """
 import json
 import os
@@ -28,6 +33,10 @@ TOKEN_FILE = ROOT / "token.enc"
 KEY = os.environ["IG_TOKEN_KEY"]
 REPO = os.environ.get("GITHUB_REPOSITORY", "kingshokha/shorts-autoposter")
 BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
+FB_API = "https://graph.facebook.com/v24.0"
+FB_RUPLOAD = "https://rupload.facebook.com/video-upload/v24.0"
+FB_PAGE_ID = os.environ.get("FB_PAGE_ID", "").strip()
+FB_TOKEN = os.environ.get("FB_PAGE_TOKEN", "").strip()
 
 
 def openssl(args, data):
@@ -115,6 +124,61 @@ def create_container(mp4, caption, uid, token):
     return c["id"]
 
 
+# ---------------------------------------------------------------- Facebook
+def fb_enabled():
+    return bool(FB_PAGE_ID and FB_TOKEN)
+
+
+def fb_api(method, path, **kw):
+    r = requests.request(method, f"{FB_API}/{path}", timeout=120, **kw)
+    if r.status_code >= 400:
+        raise RuntimeError(f"Facebook {path}: {r.status_code} {r.text}")
+    return r.json()
+
+
+def fb_check():
+    """Проверить токен страницы: вернуть название страницы или текст ошибки."""
+    if not fb_enabled():
+        return "не настроен"
+    try:
+        p = fb_api("GET", FB_PAGE_ID, params={"fields": "name", "access_token": FB_TOKEN})
+        return "ok: " + p.get("name", FB_PAGE_ID)
+    except (RuntimeError, requests.RequestException) as e:
+        return f"ошибка: {e}"[:300]
+
+
+def publish_facebook(mp4, caption):
+    """Reels на странице: start -> загрузка файла -> finish (PUBLISHED)."""
+    start = fb_api("POST", f"{FB_PAGE_ID}/video_reels",
+                   data={"upload_phase": "start", "access_token": FB_TOKEN})
+    vid = start["video_id"]
+    size = mp4.stat().st_size
+    r = requests.post(f"{FB_RUPLOAD}/{vid}", data=mp4.read_bytes(), timeout=600, headers={
+        "Authorization": f"OAuth {FB_TOKEN}", "offset": "0", "file_size": str(size)})
+    if r.status_code >= 400 or not r.json().get("success"):
+        # запасной путь — пусть Facebook сам скачает файл из публичного репозитория
+        url = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/queue/{mp4.name}"
+        r = requests.post(f"{FB_RUPLOAD}/{vid}", timeout=600, headers={
+            "Authorization": f"OAuth {FB_TOKEN}", "file_url": url})
+        if r.status_code >= 400 or not r.json().get("success"):
+            raise RuntimeError(f"Facebook загрузка: {r.status_code} {r.text}")
+    fb_api("POST", f"{FB_PAGE_ID}/video_reels", data={
+        "upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
+        "description": caption, "access_token": FB_TOKEN})
+    # дождаться, пока Facebook обработает и опубликует ролик
+    for _ in range(40):
+        st = fb_api("GET", vid, params={"fields": "status", "access_token": FB_TOKEN}).get("status", {})
+        if st.get("video_status") in ("error", "upload_failed", "expired"):
+            raise RuntimeError(f"Facebook обработка: {json.dumps(st, ensure_ascii=False)}")
+        pub = st.get("publishing_phase", {})
+        if pub.get("status") == "error":
+            raise RuntimeError(f"Facebook публикация: {json.dumps(st, ensure_ascii=False)}")
+        if pub.get("status") in ("complete", "completed") or pub.get("publish_status") == "published":
+            break
+        time.sleep(15)
+    return vid
+
+
 FAILED = ROOT / "failed"
 MAX_RUN = 5.5 * 3600  # GitHub обрывает задание через 6 часов
 
@@ -143,25 +207,42 @@ def video_time(mp4):
 
 
 def publish(mp4, uid, token):
+    """Опубликовать во все настроенные сети. Возвращает строку с итогом для коммита."""
     txt = mp4.with_suffix(".txt")
     caption = txt.read_text(encoding="utf-8").strip() if txt.exists() else ""
     print("Публикую:", mp4.name, flush=True)
+    results = {}
+
+    def fail(net, e):
+        print(f"{net}: не удалось опубликовать:", e, flush=True)
+        FAILED.mkdir(exist_ok=True)
+        suffix = "" if net == "instagram" else f".{net}"
+        (FAILED / f"{mp4.stem}{suffix}.error.txt").write_text(str(e), encoding="utf-8")
+        results[net] = "ошибка"
+
     try:
         cid = create_container(mp4, caption, uid, token)
         res = api("POST", f"{uid}/media_publish", data={"creation_id": cid, "access_token": token})
-        print("Опубликовано, media id:", res["id"], flush=True)
-        dest = POSTED
+        print("Instagram: опубликовано, media id:", res["id"], flush=True)
+        results["instagram"] = "ok"
     except (SystemExit, Exception) as e:
-        # Не застреваем на битом видео: убираем его в failed/ с текстом ошибки
-        print("Не удалось опубликовать:", e, flush=True)
-        FAILED.mkdir(exist_ok=True)
-        (FAILED / (mp4.stem + ".error.txt")).write_text(str(e), encoding="utf-8")
-        dest = FAILED
+        fail("instagram", e)
+
+    if fb_enabled():
+        try:
+            vid = publish_facebook(mp4, caption)
+            print("Facebook: опубликовано, video id:", vid, flush=True)
+            results["facebook"] = "ok"
+        except Exception as e:
+            fail("facebook", e)
+
     # Видео удаляем, чтобы репозиторий не разрастался; подпись оставляем как журнал
+    dest = POSTED if "ok" in results.values() else FAILED
+    dest.mkdir(exist_ok=True)
     if txt.exists():
         shutil.move(txt, dest / txt.name)
     mp4.unlink()
-    return dest == POSTED
+    return ", ".join(f"{k} {v}" for k, v in results.items())
 
 
 def main():
@@ -170,6 +251,8 @@ def main():
     token = t["token"]
     me = api("GET", "me", params={"fields": "user_id,username", "access_token": token})
     print("Аккаунт:", me.get("username"), flush=True)
+    fb_status = fb_check()
+    print("Facebook:", fb_status, flush=True)
     while True:
         sync()
         queue = [m for m in sorted(QUEUE.glob("*.mp4")) if video_time(m)]
@@ -177,6 +260,7 @@ def main():
             "account": me.get("username"),
             "checked": datetime.now(TZ).strftime("%Y-%m-%d %H:%M"),
             "queue": len(queue),
+            "facebook": fb_status,
         }, ensure_ascii=False, indent=1) + "\n")
         if not queue:
             sync("Instagram: очередь пуста")
@@ -185,8 +269,8 @@ def main():
         now = datetime.now(TZ)
         due = [m for m in queue if video_time(m) <= now]
         if due:
-            ok = publish(due[0], me["user_id"], token)
-            sync(f"Instagram: {'опубликовано' if ok else 'ошибка'} {due[0].stem}")
+            summary = publish(due[0], me["user_id"], token)
+            sync(f"Публикация {due[0].stem}: {summary}")
             continue
         wait = (min(video_time(m) for m in queue) - now).total_seconds() + 30
         left = MAX_RUN - (time.time() - start)
