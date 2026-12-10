@@ -137,12 +137,21 @@ def fb_api(method, path, **kw):
 
 
 def fb_check():
-    """Проверить токен страницы: вернуть название страницы или текст ошибки."""
+    """Проверить токен: чей он (страница или пользователь) и какие у него права."""
     if not fb_enabled():
         return "не настроен"
     try:
         p = fb_api("GET", FB_PAGE_ID, params={"fields": "name", "access_token": FB_TOKEN})
-        return "ok: " + p.get("name", FB_PAGE_ID)
+        me = fb_api("GET", "me", params={"fields": "id,name", "access_token": FB_TOKEN})
+        kind = "токен страницы" if me.get("id") == FB_PAGE_ID else f"НЕ токен страницы (это {me.get('name')}, id {me.get('id')})"
+        info = f"ok: {p.get('name', FB_PAGE_ID)}; {kind}"
+        if kind != "токен страницы":
+            try:
+                perms = fb_api("GET", "me/permissions", params={"access_token": FB_TOKEN}).get("data", [])
+                info += "; права: " + ", ".join(x["permission"] for x in perms if x.get("status") == "granted")
+            except RuntimeError:
+                pass
+        return info
     except (RuntimeError, requests.RequestException) as e:
         return f"ошибка: {e}"[:300]
 
