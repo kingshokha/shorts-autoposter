@@ -1,0 +1,35 @@
+{
+ "q": "What is this called?",
+ "cinnamon": "Cinnamon",
+ "star_anise": "Star anise",
+ "cloves": "Cloves",
+ "peppercorns": "Peppercorns",
+ "nutmeg": "Nutmeg",
+ "vanilla_bean": "Vanilla bean",
+ "bay_leaves": "Bay leaves",
+ "cardamom": {
+  "text": "Cardamom",
+  "phonemes": "kˈɑɹdəməm."
+ },
+ "turmeric": {
+  "text": "Turmeric",
+  "phonemes": "tˈɜɹməɹɪk."
+ },
+ "saffron": "Saffron",
+ "toucan": {
+  "text": "Toucan",
+  "phonemes": "tˈuːkæn."
+ },
+ "pelican": "Pelican",
+ "hummingbird": {
+  "text": "Hummingbird",
+  "phonemes": "hˈʌmɪŋbˌɜɹd."
+ },
+ "woodpecker": "Woodpecker",
+ "kingfisher": "Kingfisher",
+ "heron": "Heron",
+ "seagull": "Seagull",
+ "sparrow": "Sparrow",
+ "ostrich": "Ostrich",
+ "crow": "Crow"
+}

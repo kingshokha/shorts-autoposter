@@ -1,0 +1,67 @@
+{
+ "topic": "Spices",
+ "cards": [
+  {
+   "word": "Cinnamon",
+   "ipa": "/ˈsɪnəmən/",
+   "photo": "cinnamon_5475177",
+   "audio": "cinnamon"
+  },
+  {
+   "word": "Star anise",
+   "ipa": "/ˈstɑːr ˌænɪs/",
+   "photo": "staranise_1049728",
+   "audio": "star_anise"
+  },
+  {
+   "word": "Cloves",
+   "ipa": "/kloʊvz/",
+   "photo": "cloves_12142752",
+   "audio": "cloves"
+  },
+  {
+   "word": "Peppercorns",
+   "ipa": "/ˈpɛpərˌkɔːrnz/",
+   "photo": "pepper_10487732",
+   "audio": "peppercorns"
+  },
+  {
+   "word": "Nutmeg",
+   "ipa": "/ˈnʌtmɛɡ/",
+   "photo": "nutmeg_35339664",
+   "audio": "nutmeg"
+  },
+  {
+   "word": "Vanilla bean",
+   "ipa": "/vəˈnɪlə biːn/",
+   "photo": "vanilla_14381803",
+   "audio": "vanilla_bean"
+  },
+  {
+   "word": "Bay leaves",
+   "ipa": "/ˈbeɪ liːvz/",
+   "photo": "bayleaf_9974502",
+   "audio": "bay_leaves"
+  },
+  {
+   "word": "Cardamom",
+   "ipa": "/ˈkɑːrdəməm/",
+   "photo": "cardamom_8217944",
+   "audio": "cardamom"
+  },
+  {
+   "word": "Turmeric",
+   "ipa": "/ˈtɜːrmərɪk/",
+   "photo": "turmeric_6220710",
+   "audio": "turmeric"
+  },
+  {
+   "word": "Saffron",
+   "ipa": "/ˈsæfrən/",
+   "photo": "saffron_10487658",
+   "audio": "saffron"
+  }
+ ],
+ "out": "<WORK>/out/witc-spices-photos.mp4",
+ "detail": 5
+}

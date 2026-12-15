@@ -1,0 +1,67 @@
+{
+ "topic": "Birds",
+ "cards": [
+  {
+   "word": "Toucan",
+   "ipa": "/ˈtuːkæn/",
+   "photo": "toucan_11692041",
+   "audio": "toucan"
+  },
+  {
+   "word": "Pelican",
+   "ipa": "/ˈpɛlɪkən/",
+   "photo": "pelican_14995907",
+   "audio": "pelican"
+  },
+  {
+   "word": "Hummingbird",
+   "ipa": "/ˈhʌmɪŋˌbɜːrd/",
+   "photo": "hummingbird_16986875",
+   "audio": "hummingbird"
+  },
+  {
+   "word": "Woodpecker",
+   "ipa": "/ˈwʊdˌpɛkər/",
+   "photo": "woodpecker_28680204",
+   "audio": "woodpecker"
+  },
+  {
+   "word": "Kingfisher",
+   "ipa": "/ˈkɪŋˌfɪʃər/",
+   "photo": "kingfisher_255435",
+   "audio": "kingfisher"
+  },
+  {
+   "word": "Heron",
+   "ipa": "/ˈhɛrən/",
+   "photo": "heron_17474573",
+   "audio": "heron"
+  },
+  {
+   "word": "Seagull",
+   "ipa": "/ˈsiːɡʌl/",
+   "photo": "seagull_19050681",
+   "audio": "seagull"
+  },
+  {
+   "word": "Sparrow",
+   "ipa": "/ˈspæroʊ/",
+   "photo": "sparrow_2570081",
+   "audio": "sparrow"
+  },
+  {
+   "word": "Ostrich",
+   "ipa": "/ˈɑːstrɪtʃ/",
+   "photo": "ostrich_30730020",
+   "audio": "ostrich"
+  },
+  {
+   "word": "Crow",
+   "ipa": "/kroʊ/",
+   "photo": "crow_13875122",
+   "audio": "crow"
+  }
+ ],
+ "out": "<WORK>/out/witc-birds-photos.mp4",
+ "detail": 2
+}

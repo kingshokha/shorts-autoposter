@@ -1,0 +1,30 @@
+# Инструменты для видео «What is this called?»
+
+Скрипты для ежедневной задачи: фото Pexels → озвучка Kokoro → рендер MP4 (1080×1920, 30 fps, H.264 SDR, AAC 48 кГц).
+Все скрипты принимают первым аргументом рабочую папку `WORK` (вне репозитория, например scratchpad).
+
+## Порядок работы
+
+```bash
+T=tools                    # путь к этой папке
+W=/path/to/work            # рабочая папка
+bash $T/setup.sh $W        # шрифты, модель Kokoro, пакеты (повторный запуск ничего не перекачивает)
+```
+
+1. **Фото.** Найти через WebSearch (allowed_domains pexels.com), скачать в `$W/photos/dl/<слово>_<номер>.jpg`:
+   `curl -s -o $W/photos/dl/<слово>_<номер>.jpg "https://images.pexels.com/photos/<номер>/pexels-photo-<номер>.jpeg?auto=compress&cs=tinysrgb&w=1200"`
+   Проверить кандидатов глазами: `python3 $T/contact_sheet.py $W $W/work/cands.jpg $W/photos/dl/*.jpg`
+2. **Кроп.** Записать `crops.json` (`{"имя": [cx, cy, side]}`, пример — `examples/crops.json`), затем
+   `python3 $T/crop.py $W crops.json` → `$W/photos/sq/`. Снова контакт-лист по `photos/sq/*.jpg`.
+3. **Озвучка.** `words.json` (пример — `examples/words.json`; ключ `q` — вопрос «What is this called?»).
+   Если фонемизация неверная, задать `{"text": ..., "phonemes": ...}`.
+   `python3 $T/tts.py $W words.json` — печатает фонемы для сверки с МФА.
+4. **Проверка хвостов.** `python3 $T/tail_check.py $W <ключи слов на m/n/l/r/b/d/g>` (как читать — в шапке скрипта).
+5. **Обработка звука.** `python3 $T/proc_audio.py $W words.json --stop <слова на b/d/g с хвостом через запятую>`
+6. **Конфиг видео** (пример — `examples/video_spices.json`): `topic`, `out` (`<WORK>/out/<имя>.mp4`) и `cards`:
+   `word`, `ipa`, `photo` (имя в `photos/sq` без .jpg), `audio` (ключ из words.json).
+7. **Превью:** `python3 $T/render.py $W video.json preview` → `<имя>_frames.jpg` и 2 крупных кадра; номер карточки для крупного кадра — поле `detail`.
+8. **Рендер:** `python3 $T/render.py $W video.json` (~1 мин на видео из 10 карточек).
+
+Карточка — 6 с: вопрос голосом (0,2 с), фото с «прыжком» (0,12 с), таймер 3-2-1 с бипами 440/440/880 Гц (1,5–4,5 с),
+слово с пружинкой (4,55 с) и голосом (4,65 с), МФА (4,8 с); размытие 0,2 с на стыках карточек.
