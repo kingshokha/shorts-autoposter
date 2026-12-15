@@ -12,6 +12,11 @@
 Facebook: Reels на странице. Секреты FB_PAGE_ID и FB_PAGE_TOKEN (вечный токен
 страницы). Если их нет — Facebook просто пропускается. Ошибка Facebook не мешает
 Instagram и наоборот: текст ошибки кладётся в failed/<видео>.facebook.error.txt.
+
+Threads: видео-пост в профиле Threads. Секрет THREADS_TOKEN (долгоживущий токен
+Threads). Дальше он, как и токен Instagram, хранится зашифрованным в
+threads_token.enc и продлевается раз в неделю. Нет секрета и файла — Threads
+пропускается. Ошибки — в failed/<видео>.threads.error.txt.
 """
 import json
 import os
@@ -37,6 +42,9 @@ FB_API = "https://graph.facebook.com/v24.0"
 FB_RUPLOAD = "https://rupload.facebook.com/video-upload/v24.0"
 FB_PAGE_ID = os.environ.get("FB_PAGE_ID", "").strip()
 FB_TOKEN = os.environ.get("FB_PAGE_TOKEN", "").strip()
+TH_API = "https://graph.threads.net/v1.0"
+TH_TOKEN_FILE = ROOT / "threads_token.enc"
+TH_TEXT_LIMIT = 500
 
 
 def openssl(args, data):
@@ -46,14 +54,14 @@ def openssl(args, data):
         input=data, capture_output=True, check=True, text=True).stdout
 
 
-def load_token():
-    if TOKEN_FILE.exists():
-        return json.loads(openssl(["-d"], TOKEN_FILE.read_text().strip() + "\n"))
-    return {"token": os.environ["IG_TOKEN"], "refreshed": 0}
+def load_token(path=TOKEN_FILE, env="IG_TOKEN"):
+    if path.exists():
+        return json.loads(openssl(["-d"], path.read_text().strip() + "\n"))
+    return {"token": os.environ[env].strip(), "refreshed": 0}
 
 
-def save_token(t):
-    TOKEN_FILE.write_text(openssl([], json.dumps(t)) + "\n")
+def save_token(t, path=TOKEN_FILE):
+    path.write_text(openssl([], json.dumps(t)) + "\n")
 
 
 def api(method, path, **kw):
@@ -188,6 +196,83 @@ def publish_facebook(mp4, caption):
     return vid
 
 
+# ---------------------------------------------------------------- Threads
+def th_enabled():
+    return TH_TOKEN_FILE.exists() or bool(os.environ.get("THREADS_TOKEN", "").strip())
+
+
+def th_api(method, path, **kw):
+    r = requests.request(method, f"{TH_API}/{path}", timeout=120, **kw)
+    if r.status_code >= 400:
+        raise RuntimeError(f"Threads {path}: {r.status_code} {r.text}")
+    return r.json()
+
+
+def th_token():
+    """Токен Threads: из файла или секрета; раз в неделю продлевается (срок 60 дней)."""
+    t = load_token(TH_TOKEN_FILE, "THREADS_TOKEN")
+    if time.time() - t["refreshed"] >= 7 * 86400:
+        r = requests.get(f"{TH_API.rsplit('/', 1)[0]}/refresh_access_token",
+                         params={"grant_type": "th_refresh_token", "access_token": t["token"]},
+                         timeout=60)
+        if r.ok:
+            t = {"token": r.json()["access_token"], "refreshed": time.time()}
+            print("Threads: токен продлён", flush=True)
+        else:
+            # свежий токен (моложе суток) продлить нельзя — повторим через сутки
+            print("Threads: не удалось продлить токен:", r.text, flush=True)
+            t["refreshed"] = time.time() - 6 * 86400
+        save_token(t, TH_TOKEN_FILE)
+    return t["token"]
+
+
+def th_check():
+    if not th_enabled():
+        return "не настроен"
+    try:
+        me = th_api("GET", "me", params={"fields": "username", "access_token": th_token()})
+        return f"ok: {me.get('username')}"
+    except (RuntimeError, requests.RequestException, KeyError) as e:
+        return f"ошибка: {e}"[:300]
+
+
+def threads_text(caption):
+    """У Threads лимит 500 символов и одна тема на пост: убираем строки с хэштегами,
+    первый хэштег оставляем темой."""
+    lines, tags = [], []
+    for line in caption.splitlines():
+        words = line.split()
+        if words and all(w.startswith("#") for w in words):
+            tags += words
+        else:
+            lines.append(line)
+    text = "\n".join(lines).strip()
+    tag = f"\n\n{tags[0]}" if tags else ""
+    if len(text) + len(tag) > TH_TEXT_LIMIT:
+        text = text[:TH_TEXT_LIMIT - len(tag) - 1].rstrip() + "…"
+    return text + tag
+
+
+def publish_threads(mp4, caption):
+    """Видео-пост: контейнер по публичной ссылке -> дождаться обработки -> опубликовать."""
+    token = th_token()
+    url = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/queue/{mp4.name}"
+    c = th_api("POST", "me/threads", data={
+        "media_type": "VIDEO", "video_url": url, "text": threads_text(caption),
+        "access_token": token})
+    for _ in range(60):
+        time.sleep(10)
+        st = th_api("GET", c["id"], params={"fields": "status,error_message", "access_token": token})
+        if st.get("status") == "FINISHED":
+            break
+        if st.get("status") in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Threads обработка: {json.dumps(st, ensure_ascii=False)}")
+    else:
+        raise RuntimeError("Threads не обработал видео за 10 минут")
+    res = th_api("POST", "me/threads_publish", data={"creation_id": c["id"], "access_token": token})
+    return res["id"]
+
+
 FAILED = ROOT / "failed"
 MAX_RUN = 5.5 * 3600  # GitHub обрывает задание через 6 часов
 
@@ -198,7 +283,7 @@ def git(*args):
 
 def sync(message=None):
     """Закоммитить свои изменения и подтянуть новые видео из репозитория."""
-    paths = [p for p in ("queue", "posted", "failed", "token.enc", "status.json")
+    paths = [p for p in ("queue", "posted", "failed", "token.enc", "threads_token.enc", "status.json")
              if (ROOT / p).exists()]
     git("add", "-A", *paths)
     if message and git("diff", "--cached", "--quiet").returncode:
@@ -245,6 +330,14 @@ def publish(mp4, uid, token):
         except Exception as e:
             fail("facebook", e)
 
+    if th_enabled():
+        try:
+            tid = publish_threads(mp4, caption)
+            print("Threads: опубликовано, id:", tid, flush=True)
+            results["threads"] = "ok"
+        except Exception as e:
+            fail("threads", e)
+
     # Видео удаляем, чтобы репозиторий не разрастался; подпись оставляем как журнал
     dest = POSTED if "ok" in results.values() else FAILED
     dest.mkdir(exist_ok=True)
@@ -262,6 +355,8 @@ def main():
     print("Аккаунт:", me.get("username"), flush=True)
     fb_status = fb_check()
     print("Facebook:", fb_status, flush=True)
+    th_status = th_check()
+    print("Threads:", th_status, flush=True)
     while True:
         sync()
         queue = [m for m in sorted(QUEUE.glob("*.mp4")) if video_time(m)]
@@ -270,6 +365,7 @@ def main():
             "checked": datetime.now(TZ).strftime("%Y-%m-%d %H:%M"),
             "queue": len(queue),
             "facebook": fb_status,
+            "threads": th_status,
         }, ensure_ascii=False, indent=1) + "\n")
         if not queue:
             sync("Instagram: очередь пуста")
