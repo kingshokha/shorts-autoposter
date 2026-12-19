@@ -1,0 +1,4 @@
+2026-12-19 12:44
+Facebook: ok: Machovee English 1 (id 1547560105099128); токен страницы получен из токена пользователя Machovee English
+2026-12-18_1800_witc-vegetables-photos.mp4: опубликовано, video id 1699424881783552
+2026-12-18_2100_witc-farm-animals-photos.mp4: ошибка Facebook 1621297799766305: 400 {"error":{"message":"Unsupported get request. Object with ID '1621297799766305' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https:\/\/developers.facebook.com\/docs\/graph-api","type":"GraphMethodException","code":100,"error_subcode":33,"fbtrace_id":"AC4_kvuMlWrVdpztQ8VZCaT"}}
