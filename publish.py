@@ -9,8 +9,9 @@
 зашифрованным в token.enc (ключ — секрет IG_TOKEN_KEY) и сам продлевается
 раз в неделю, так что 60-дневный срок не наступает.
 
-Facebook: Reels на странице. Секреты FB_PAGE_ID и FB_PAGE_TOKEN (вечный токен
-страницы). Если их нет — Facebook просто пропускается. Ошибка Facebook не мешает
+Facebook: Reels на странице, в названии которой есть FB_PAGE_NAME (по умолчанию
+«machovee»). Секрет FB_PAGE_TOKEN — токен страницы или долгоживущий токен
+пользователя: из него токен страницы берётся сам. Нет секрета — Facebook пропускается. Ошибка Facebook не мешает
 Instagram и наоборот: текст ошибки кладётся в failed/<видео>.facebook.error.txt.
 
 Threads: видео-пост в профиле Threads. Секрет THREADS_TOKEN (долгоживущий токен
@@ -42,6 +43,8 @@ FB_API = "https://graph.facebook.com/v24.0"
 FB_RUPLOAD = "https://rupload.facebook.com/video-upload/v24.0"
 FB_PAGE_ID = os.environ.get("FB_PAGE_ID", "").strip()
 FB_TOKEN = os.environ.get("FB_PAGE_TOKEN", "").strip()
+# на какую страницу публиковать: часть названия, без учёта регистра и пробелов
+FB_PAGE_NAME = (os.environ.get("FB_PAGE_NAME", "").strip() or "machovee")
 TH_API = "https://graph.threads.net/v1.0"
 TH_TOKEN_FILE = ROOT / "threads_token.enc"
 TH_TEXT_LIMIT = 500
@@ -134,7 +137,7 @@ def create_container(mp4, caption, uid, token):
 
 # ---------------------------------------------------------------- Facebook
 def fb_enabled():
-    return bool(FB_PAGE_ID and FB_TOKEN)
+    return bool(FB_TOKEN)
 
 
 def fb_api(method, path, **kw):
@@ -144,47 +147,68 @@ def fb_api(method, path, **kw):
     return r.json()
 
 
+def _norm(name):
+    return "".join(str(name).lower().split())
+
+
+def fb_target():
+    """Найти страницу для публикации и её токен.
+
+    В секрете FB_PAGE_TOKEN может лежать токен страницы или токен пользователя.
+    Из токена пользователя токен страницы берётся через /me/accounts (если токен
+    пользователя долгоживущий, токен страницы получается бессрочным). Страница
+    выбирается по названию (FB_PAGE_NAME, по умолчанию «machovee»), чтобы ролики
+    не ушли на чужую страницу. Возвращает (id, название, токен, пояснение)."""
+    want = _norm(FB_PAGE_NAME)
+    me = fb_api("GET", "me", params={"fields": "id,name", "access_token": FB_TOKEN})
+    try:  # у токена пользователя есть список страниц, у токена страницы — нет
+        pages = fb_api("GET", "me/accounts", params={
+            "fields": "id,name,access_token", "limit": 100, "access_token": FB_TOKEN}).get("data", [])
+    except RuntimeError:
+        if want not in _norm(me.get("name", "")):
+            raise RuntimeError(f"в секрете токен страницы «{me.get('name')}», "
+                               f"а нужна страница с «{FB_PAGE_NAME}» в названии")
+        return me["id"], me.get("name"), FB_TOKEN, "токен страницы"
+    for pg in pages:
+        if want in _norm(pg.get("name", "")) and pg.get("access_token"):
+            return pg["id"], pg["name"], pg["access_token"], f"токен страницы получен из токена пользователя {me.get('name')}"
+    seen = ", ".join(pg.get("name", "?") for pg in pages) or "ни одной"
+    raise RuntimeError(f"страница с «{FB_PAGE_NAME}» в названии не найдена; токен пользователя "
+                       f"{me.get('name')} видит страницы: {seen}")
+
+
 def fb_check():
-    """Проверить токен: чей он (страница или пользователь) и какие у него права."""
     if not fb_enabled():
         return "не настроен"
     try:
-        p = fb_api("GET", FB_PAGE_ID, params={"fields": "name", "access_token": FB_TOKEN})
-        me = fb_api("GET", "me", params={"fields": "id,name", "access_token": FB_TOKEN})
-        kind = "токен страницы" if me.get("id") == FB_PAGE_ID else f"НЕ токен страницы (это {me.get('name')}, id {me.get('id')})"
-        info = f"ok: {p.get('name', FB_PAGE_ID)}; {kind}"
-        if kind != "токен страницы":
-            try:
-                perms = fb_api("GET", "me/permissions", params={"access_token": FB_TOKEN}).get("data", [])
-                info += "; права: " + ", ".join(x["permission"] for x in perms if x.get("status") == "granted")
-            except RuntimeError:
-                pass
-        return info
+        pid, name, _, how = fb_target()
+        return f"ok: {name} (id {pid}); {how}"
     except (RuntimeError, requests.RequestException) as e:
-        return f"ошибка: {e}"[:300]
+        return f"ошибка: {e}"[:400]
 
 
 def publish_facebook(mp4, caption):
     """Reels на странице: start -> загрузка файла -> finish (PUBLISHED)."""
-    start = fb_api("POST", f"{FB_PAGE_ID}/video_reels",
-                   data={"upload_phase": "start", "access_token": FB_TOKEN})
+    page_id, _, token, _ = fb_target()
+    start = fb_api("POST", f"{page_id}/video_reels",
+                   data={"upload_phase": "start", "access_token": token})
     vid = start["video_id"]
     size = mp4.stat().st_size
     r = requests.post(f"{FB_RUPLOAD}/{vid}", data=mp4.read_bytes(), timeout=600, headers={
-        "Authorization": f"OAuth {FB_TOKEN}", "offset": "0", "file_size": str(size)})
+        "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)})
     if r.status_code >= 400 or not r.json().get("success"):
         # запасной путь — пусть Facebook сам скачает файл из публичного репозитория
         url = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/queue/{mp4.name}"
         r = requests.post(f"{FB_RUPLOAD}/{vid}", timeout=600, headers={
-            "Authorization": f"OAuth {FB_TOKEN}", "file_url": url})
+            "Authorization": f"OAuth {token}", "file_url": url})
         if r.status_code >= 400 or not r.json().get("success"):
             raise RuntimeError(f"Facebook загрузка: {r.status_code} {r.text}")
-    fb_api("POST", f"{FB_PAGE_ID}/video_reels", data={
+    fb_api("POST", f"{page_id}/video_reels", data={
         "upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
-        "description": caption, "access_token": FB_TOKEN})
+        "description": caption, "access_token": token})
     # дождаться, пока Facebook обработает и опубликует ролик
     for _ in range(40):
-        st = fb_api("GET", vid, params={"fields": "status", "access_token": FB_TOKEN}).get("status", {})
+        st = fb_api("GET", vid, params={"fields": "status", "access_token": token}).get("status", {})
         if st.get("video_status") in ("error", "upload_failed", "expired"):
             raise RuntimeError(f"Facebook обработка: {json.dumps(st, ensure_ascii=False)}")
         pub = st.get("publishing_phase", {})
