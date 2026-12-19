@@ -1,7 +1,8 @@
 {
  "account": "machovee_eng",
- "checked": "2026-12-19 08:51",
+ "checked": "2026-12-19 14:21",
  "queue": 2,
- "facebook": "ok: WB Queen; НЕ токен страницы (это Machovee English, id 4305317536398101); права: pages_show_list, business_management, instagram_basic, instagram_content_publish, pages_read_engagement, pages_manage_posts, public_profile",
- "threads": "ok: machovee_eng"
+ "facebook": "ok: Machovee English 1 (id 1547560105099128); токен страницы получен из токена пользователя Machovee English",
+ "threads": "ok: machovee_eng",
+ "youtube": "не настроен"
 }
