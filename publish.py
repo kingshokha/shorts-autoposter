@@ -14,6 +14,10 @@ Facebook: Reels на странице, в названии которой ест
 пользователя: из него токен страницы берётся сам. Нет секрета — Facebook пропускается. Ошибка Facebook не мешает
 Instagram и наоборот: текст ошибки кладётся в failed/<видео>.facebook.error.txt.
 
+YouTube: Shorts на канале. Секрет YT_TOKEN — JSON с client_id, client_secret и
+refresh_token проекта Google (кладёт скрипт tools/yt_setup.py). Нет секрета —
+YouTube пропускается. Ошибки — в failed/<видео>.youtube.error.txt.
+
 Threads: видео-пост в профиле Threads. Секрет THREADS_TOKEN (долгоживущий токен
 Threads). Дальше он, как и токен Instagram, хранится зашифрованным в
 threads_token.enc и продлевается раз в неделю. Нет секрета и файла — Threads
@@ -45,6 +49,7 @@ FB_PAGE_ID = os.environ.get("FB_PAGE_ID", "").strip()
 FB_TOKEN = os.environ.get("FB_PAGE_TOKEN", "").strip()
 # на какую страницу публиковать: часть названия, без учёта регистра и пробелов
 FB_PAGE_NAME = (os.environ.get("FB_PAGE_NAME", "").strip() or "machovee")
+YT_TOKEN = os.environ.get("YT_TOKEN", "").strip()  # JSON: client_id, client_secret, refresh_token
 TH_API = "https://graph.threads.net/v1.0"
 TH_TOKEN_FILE = ROOT / "threads_token.enc"
 TH_TEXT_LIMIT = 500
@@ -226,6 +231,76 @@ def publish_facebook(mp4, caption):
     return vid
 
 
+# ---------------------------------------------------------------- YouTube
+def yt_enabled():
+    return bool(YT_TOKEN)
+
+
+def yt_access_token():
+    t = json.loads(YT_TOKEN)
+    r = requests.post("https://oauth2.googleapis.com/token", timeout=60, data={
+        "client_id": t["client_id"], "client_secret": t["client_secret"],
+        "refresh_token": t["refresh_token"], "grant_type": "refresh_token"})
+    if r.status_code >= 400:
+        raise RuntimeError(f"YouTube токен: {r.status_code} {r.text[:300]}")
+    return r.json()["access_token"]
+
+
+def yt_check():
+    if not yt_enabled():
+        return "не настроен"
+    try:
+        yt_access_token()
+        return "ok: токен действует"
+    except (RuntimeError, requests.RequestException, ValueError, KeyError) as e:
+        return f"ошибка: {e}"[:300]
+
+
+def yt_meta(caption):
+    """Заголовок — первая строка подписи (до 100 символов), описание — вся подпись,
+    теги — хэштеги. Угловые скобки YouTube не принимает."""
+    clean = caption.replace("<", "").replace(">", "")
+    lines = [l.strip() for l in clean.splitlines() if l.strip()]
+    title = next((l for l in lines if not l.startswith("#")), "What is this called?")
+    if "#shorts" not in clean.lower():
+        title = f"{title} #shorts" if len(title) <= 92 else title
+    title = title[:100]
+    tags, total = [], 0
+    for w in clean.split():
+        if w.startswith("#") and len(w) > 1:
+            tag = w[1:].strip(".,!?")
+            if tag and tag not in tags and total + len(tag) + 1 <= 450:
+                tags.append(tag)
+                total += len(tag) + 1
+    return title, clean[:4900], tags
+
+
+def publish_youtube(mp4, caption):
+    """Shorts: вертикальное видео до 3 минут YouTube сам относит к Shorts."""
+    token = yt_access_token()
+    title, desc, tags = yt_meta(caption)
+    size = mp4.stat().st_size
+    meta = {"snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "27"},
+            "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
+    r = requests.post(
+        "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+        json=meta, timeout=60, headers={
+            "Authorization": f"Bearer {token}", "X-Upload-Content-Type": "video/mp4",
+            "X-Upload-Content-Length": str(size)})
+    if r.status_code >= 400 or "Location" not in r.headers:
+        raise RuntimeError(f"YouTube начало загрузки: {r.status_code} {r.text[:300]}")
+    up = requests.put(r.headers["Location"], data=mp4.read_bytes(), timeout=900, headers={
+        "Authorization": f"Bearer {token}", "Content-Type": "video/mp4"})
+    if up.status_code >= 400:
+        raise RuntimeError(f"YouTube загрузка: {up.status_code} {up.text[:300]}")
+    v = up.json()
+    privacy = v.get("status", {}).get("privacyStatus")
+    if privacy and privacy != "public":
+        # непроверенный проект Google: YouTube блокирует видео как приватное
+        raise RuntimeError(f"YouTube загрузил видео {v.get('id')}, но оно «{privacy}» — проекту Google нужен аудит")
+    return v["id"]
+
+
 # ---------------------------------------------------------------- Threads
 def th_enabled():
     return TH_TOKEN_FILE.exists() or bool(os.environ.get("THREADS_TOKEN", "").strip())
@@ -360,6 +435,14 @@ def publish(mp4, uid, token):
         except Exception as e:
             fail("facebook", e)
 
+    if yt_enabled():
+        try:
+            yid = publish_youtube(mp4, caption)
+            print("YouTube: опубликовано, https://youtube.com/shorts/" + yid, flush=True)
+            results["youtube"] = "ok"
+        except Exception as e:
+            fail("youtube", e)
+
     if th_enabled():
         try:
             tid = publish_threads(mp4, caption)
@@ -387,6 +470,8 @@ def main():
     print("Facebook:", fb_status, flush=True)
     th_status = th_check()
     print("Threads:", th_status, flush=True)
+    yt_status = yt_check()
+    print("YouTube:", yt_status, flush=True)
     while True:
         sync()
         queue = [m for m in sorted(QUEUE.glob("*.mp4")) if video_time(m)]
@@ -396,6 +481,7 @@ def main():
             "queue": len(queue),
             "facebook": fb_status,
             "threads": th_status,
+            "youtube": yt_status,
         }, ensure_ascii=False, indent=1) + "\n")
         if not queue:
             sync("Instagram: очередь пуста")
