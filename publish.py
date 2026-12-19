@@ -208,7 +208,13 @@ def publish_facebook(mp4, caption):
         "description": caption, "access_token": token})
     # дождаться, пока Facebook обработает и опубликует ролик
     for _ in range(40):
-        st = fb_api("GET", vid, params={"fields": "status", "access_token": token}).get("status", {})
+        try:
+            st = fb_api("GET", vid, params={"fields": "status", "access_token": token}).get("status", {})
+        except RuntimeError as e:
+            # сразу после finish Facebook иногда ещё не отдаёт видео — подождать и спросить снова
+            print("Facebook: статус пока недоступен:", str(e)[:150], flush=True)
+            time.sleep(15)
+            continue
         if st.get("video_status") in ("error", "upload_failed", "expired"):
             raise RuntimeError(f"Facebook обработка: {json.dumps(st, ensure_ascii=False)}")
         pub = st.get("publishing_phase", {})
