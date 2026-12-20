@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Аналитика · machovee_eng</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f6f4;--surface:#ffffff;--line:#e4e4e0;--grid:#ececea;
+  --text:#191919;--text2:#666666;--text3:#8a8a8a;
+  --ig:#257de0;--fb:#f47230;--th:#00b894;
+  --ok:#0a7d33;--warn:#a86400;--bad:#c62828;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --bg:#111111;--surface:#191919;--line:#2c2c2c;--grid:#262626;
+  --text:#efefef;--text2:#9c9c9c;--text3:#7a7a7a;
+  --ig:#338ced;--fb:#e76624;--th:#00a888;
+  --ok:#3fb950;--warn:#d29922;--bad:#f85149;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:20px}
+h1{font-size:22px;margin:0;font-weight:650}
+h2{font-size:15px;margin:0 0 4px;font-weight:600}
+.sub{color:var(--text2);font-size:13px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.grid{display:grid;gap:12px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:12px}
+.kpi .label{color:var(--text2);font-size:13px;display:flex;align-items:center;gap:6px}
+.kpi .value{font-size:28px;font-weight:650;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.kpi .split{color:var(--text2);font-size:12px;font-variant-numeric:tabular-nums}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.nets{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:12px}
+.net-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.net-head b{font-size:15px}
+.badge{margin-left:auto;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid currentColor}
+.badge.ok{color:var(--ok)}.badge.warn{color:var(--warn)}.badge.bad{color:var(--bad)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-variant-numeric:tabular-nums}
+.stats div span{display:block;color:var(--text2);font-size:12px}
+.stats div b{font-size:17px;font-weight:600}
+.note{font-size:12px;color:var(--warn);margin-top:8px;word-break:break-word}
+.note.bad{color:var(--bad)}
+.chart-card{margin-bottom:12px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text2);margin:6px 0 4px}
+.legend span{display:flex;align-items:center;gap:6px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{fill:var(--text3);font-size:11px}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;
+  padding:8px 10px;font-size:12px;box-shadow:0 4px 16px rgba(0,0,0,.12);min-width:160px;display:none;z-index:2}
+.tip .t{font-weight:600;margin-bottom:4px;max-width:260px}
+.tip .r{display:flex;align-items:center;gap:6px;justify-content:space-between;font-variant-numeric:tabular-nums}
+.tip .r span:first-child{display:flex;align-items:center;gap:6px;color:var(--text2)}
+.empty{color:var(--text2);font-size:13px;padding:24px 0;text-align:center}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:5px 12px;font:inherit;font-size:13px;color:var(--text2);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--grid);color:var(--text);font-weight:600}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:12px;color:var(--text2);font-weight:500;cursor:pointer;user-select:none}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+td:nth-child(2){white-space:normal;min-width:220px}
+td a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--text3)}
+.table-wrap{overflow-x:auto}
+.muted{color:var(--text3)}
+footer{margin-top:20px;color:var(--text3);font-size:12px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Аналитика соцсетей</h1>
+    <span class="sub" id="updated">Загрузка…</span>
+  </header>
+
+  <section class="grid kpis" id="kpis"></section>
+  <section class="grid nets" id="nets"></section>
+
+  <section class="card chart-card">
+    <div class="toolbar">
+      <div><h2>Просмотры по роликам</h2><div class="sub">Каждый столбец — одно видео, сложены просмотры во всех сетях</div></div>
+      <div class="seg" id="range" style="margin-left:auto">
+        <button data-n="14">14</button><button data-n="30" aria-pressed="true">30</button><button data-n="0">Все</button>
+      </div>
+    </div>
+    <div class="legend" id="legend-views"></div>
+    <div class="chart" id="chart-views"></div>
+  </section>
+
+  <section class="card chart-card">
+    <h2>Подписчики</h2>
+    <div class="sub">Одна точка в день, копится с момента запуска сбора</div>
+    <div class="legend" id="legend-followers"></div>
+    <div class="chart" id="chart-followers"></div>
+  </section>
+
+  <section class="card">
+    <h2>Все ролики</h2>
+    <div class="sub" style="margin-bottom:8px">Нажмите на заголовок столбца, чтобы отсортировать</div>
+    <div class="table-wrap"><table id="tbl"></table></div>
+  </section>
+
+  <footer>Данные собирает analytics.py через официальные API Meta каждые 6 часов.</footer>
+</main>
+
+<script>
+const NETS = [
+  {key:"instagram", name:"Instagram", color:"var(--ig)"},
+  {key:"facebook",  name:"Facebook",  color:"var(--fb)"},
+  {key:"threads",   name:"Threads",   color:"var(--th)"},
+];
+const fmt = n => n == null ? "—" : n >= 1e6 ? (n/1e6).toFixed(1).replace(".0","")+" млн"
+  : n >= 1e4 ? (n/1e3).toFixed(1).replace(".0","")+" тыс" : Math.round(n).toLocaleString("ru-RU");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dot = c => `<i class="dot" style="background:${c}"></i>`;
+const sum = (a, f) => a.reduce((s, x) => s + (f(x) || 0), 0);
+const shortDate = s => new Date(s).toLocaleDateString("ru-RU", {day:"numeric", month:"short"});
+const cleanTitle = t => (t || "").replace(/^[\p{Extended_Pictographic}\p{Emoji_Component}\s]+/u, "").replace(/^What is this called\?\s*[—–-]?\s*/i, "") || t;
+
+let DATA, HIST, RANGE = 30;
+
+async function load(){
+  const bust = "?t=" + Date.now();
+  try {
+    [DATA, HIST] = await Promise.all([
+      fetch("analytics/data.json" + bust).then(r => { if(!r.ok) throw r.status; return r.json(); }),
+      fetch("analytics/history.json" + bust).then(r => r.ok ? r.json() : []).catch(() => []),
+    ]);
+  } catch(e) {
+    document.getElementById("updated").textContent = "Данных пока нет: сбор ещё не запускался.";
+    return;
+  }
+  document.getElementById("updated").textContent = `Обновлено ${DATA.updated} (Душанбе)`;
+  renderKpis(); renderNets(); renderViews(); renderFollowers(); renderTable();
+}
+
+function renderKpis(){
+  const n = DATA.networks, v = DATA.videos;
+  const fol = NETS.map(x => n[x.key]?.account?.followers);
+  const views = NETS.map(x => sum(n[x.key]?.posts || [], p => p.views));
+  const likes = NETS.map(x => sum(n[x.key]?.posts || [], p => p.likes));
+  const last7 = v.filter(x => Date.now() - new Date(x.time) < 7*864e5);
+  const split = arr => NETS.map((x,i) => arr[i] == null ? "" : `${x.name} ${fmt(arr[i])}`).filter(Boolean).join(" · ");
+  const tiles = [
+    ["Подписчики", sum(fol, x => x), split(fol)],
+    ["Просмотры роликов", sum(views, x => x), split(views)],
+    ["Лайки", sum(likes, x => x), split(likes)],
+    ["В среднем на ролик", v.length ? sum(v, x => x.views) / v.length : null,
+      `${v.length} видео; за 7 дней — ${last7.length}, ${fmt(sum(last7, x => x.views))} просмотров`],
+  ];
+  document.getElementById("kpis").innerHTML = tiles.map(([l, val, s]) =>
+    `<div class="card kpi"><div class="label">${l}</div><div class="value">${fmt(val)}</div><div class="split">${esc(s)}</div></div>`).join("");
+}
+
+function renderNets(){
+  document.getElementById("nets").innerHTML = NETS.map(x => {
+    const d = DATA.networks[x.key] || {};
+    const a = d.account || {}, posts = d.posts || [], l28 = a.last_28d || {};
+    let badge = `<span class="badge ok">работает</span>`;
+    if (d.error) badge = `<span class="badge bad">${d.error === "не настроен" ? "не подключён" : "ошибка"}</span>`;
+    else if (d.notes?.length) badge = `<span class="badge warn">частично</span>`;
+    const views = sum(posts, p => p.views);
+    const withViews = posts.filter(p => p.views != null);
+    const stats = [
+      ["Подписчики", a.followers],
+      ["Постов", a.posts ?? posts.length],
+      ["Просмотры", withViews.length ? views : null],
+      ["Средне на пост", withViews.length ? views / withViews.length : null],
+    ];
+    if (l28.views != null) stats.push(["Просмотры за 28 дн.", l28.views]);
+    if (l28.reach != null) stats.push(["Охват за 28 дн.", l28.reach]);
+    const notes = (d.error ? [d.error] : d.notes || []).map(t => `<div class="note ${d.error ? "bad" : ""}">${esc(t)}</div>`).join("");
+    return `<div class="card"><div class="net-head">${dot(x.color)}<b>${x.name}</b>
+      <span class="sub">${esc(a.username || "")}</span>${badge}</div>
+      <div class="stats">${stats.map(([k, v]) => `<div><span>${k}</span><b>${fmt(v)}</b></div>`).join("")}</div>${notes}</div>`;
+  }).join("");
+}
+
+function legend(id, nets){
+  document.getElementById(id).innerHTML = nets.map(x => `<span>${dot(x.color)}${x.name}</span>`).join("");
+}
+
+function tipHtml(title, rows, total){
+  return `<div class="t">${esc(title)}</div>` + rows.map(([c, n, v]) =>
+    `<div class="r"><span>${dot(c)}${n}</span><b>${fmt(v)}</b></div>`).join("") +
+    (total != null ? `<div class="r" style="margin-top:4px;border-top:1px solid var(--line);padding-top:4px"><span>Всего</span><b>${fmt(total)}</b></div>` : "");
+}
+
+function placeTip(box, tip, x, y){
+  tip.style.display = "block";
+  const w = box.clientWidth, tw = tip.offsetWidth;
+  tip.style.left = Math.min(Math.max(x - tw/2, 0), w - tw) + "px";
+  tip.style.top = Math.max(y - tip.offsetHeight - 12, 0) + "px";
+}
+
+function niceMax(v){
+  if (v <= 0) return 1;
+  const p = Math.pow(10, Math.floor(Math.log10(v))), m = v / p;
+  return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
+}
+
+function axis(W, H, L, T, max){
+  let g = "";
+  for (let i = 0; i <= 4; i++){
+    const y = T + H - H * i / 4;
+    g += `<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--grid)" />`;
+    g += `<text x="${L - 8}" y="${y + 4}" text-anchor="end">${fmt(max * i / 4)}</text>`;
+  }
+  return g;
+}
+
+function renderViews(){
+  const box = document.getElementById("chart-views");
+  const used = NETS.filter(x => DATA.videos.some(v => v.nets[x.key]?.views != null));
+  legend("legend-views", used);
+  let vids = DATA.videos.slice();
+  if (RANGE) vids = vids.slice(-RANGE);
+  if (!vids.length || !used.length){ box.innerHTML = `<div class="empty">Пока нет роликов со статистикой просмотров.</div>`; return; }
+  const W = 1000, H = 240, L = 56, T = 10, B = 28;
+  const max = niceMax(Math.max(...vids.map(v => sum(used, x => v.nets[x.key]?.views))));
+  const step = (W - L) / vids.length, bw = Math.max(Math.min(step - 2, 28), 2);
+  let s = axis(W, H, L, T, max), lastLabel = {d: "", x: -1e9};
+  vids.forEach((v, i) => {
+    const x = L + i * step + (step - bw) / 2;
+    let y = T + H;
+    used.forEach((n, k) => {
+      const val = v.nets[n.key]?.views || 0;
+      if (!val) return;
+      const h = H * val / max;
+      const top = k === used.length - 1 || !used.slice(k+1).some(m => v.nets[m.key]?.views);
+      const gap = y < T + H ? 2 : 0;  // 2px зазор между сегментами
+      const hh = Math.max(h - gap, 1);
+      const r = top ? Math.min(4, bw/2, hh) : 0;
+      y -= h;
+      s += `<path fill="${n.color}" d="${pathRect(x, y, bw, hh, r)}" />`;
+    });
+    s += `<rect x="${L + i*step}" y="${T}" width="${step}" height="${H}" fill="transparent" data-i="${i}" />`;
+    const d = shortDate(v.time);
+    if (d !== lastLabel.d && x - lastLabel.x > 70){ s += `<text x="${x + bw/2}" y="${T + H + 18}" text-anchor="middle">${d}</text>`; lastLabel = {d, x}; }
+  });
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H + T + B}" role="img" aria-label="Просмотры по роликам">${s}</svg><div class="tip"></div>`;
+  const tip = box.querySelector(".tip"), svg = box.querySelector("svg");
+  svg.addEventListener("mousemove", e => {
+    const i = e.target.dataset?.i; if (i == null){ tip.style.display = "none"; return; }
+    const v = vids[i], rect = svg.getBoundingClientRect();
+    tip.innerHTML = tipHtml(`${shortDate(v.time)} · ${cleanTitle(v.title)}`,
+      used.map(n => [n.color, n.name, v.nets[n.key]?.views]), v.views);
+    placeTip(box, tip, e.clientX - rect.left, e.clientY - rect.top);
+  });
+  svg.addEventListener("mouseleave", () => tip.style.display = "none");
+}
+
+function pathRect(x, y, w, h, r){
+  // прямоугольник со скруглённым верхом радиуса r
+  return `M${x},${y + h} L${x},${y + r} Q${x},${y} ${x + r},${y} L${x + w - r},${y} Q${x + w},${y} ${x + w},${y + r} L${x + w},${y + h} Z`;
+}
+
+function renderFollowers(){
+  const box = document.getElementById("chart-followers");
+  const used = NETS.filter(x => HIST.some(h => h[x.key]?.followers != null));
+  legend("legend-followers", used.length > 1 ? used : []);
+  if (HIST.length < 2 || !used.length){
+    const cur = NETS.map(x => [x, DATA.networks[x.key]?.account?.followers]).filter(([, f]) => f != null);
+    box.innerHTML = `<div class="empty">График появится, когда накопится хотя бы два дня данных.${
+      cur.length ? "<br>Сейчас: " + cur.map(([x, f]) => `${x.name} ${fmt(f)}`).join(" · ") : ""}</div>`;
+    return;
+  }
+  const W = 1000, H = 200, L = 56, T = 10, B = 28, R = 130;
+  const vals = HIST.flatMap(h => used.map(x => h[x.key]?.followers).filter(v => v != null));
+  const max = niceMax(Math.max(...vals));
+  const X = i => L + (W - L - R) * (HIST.length === 1 ? 0.5 : i / (HIST.length - 1));
+  const Y = v => T + H - H * v / max;
+  let s = axis(W - R, H, L, T, max);
+  const ends = [];
+  used.forEach(x => {
+    const pts = HIST.map((h, i) => [i, h[x.key]?.followers]).filter(([, v]) => v != null);
+    s += `<polyline fill="none" stroke="${x.color}" stroke-width="2" stroke-linejoin="round" points="${pts.map(([i, v]) => `${X(i)},${Y(v)}`).join(" ")}" />`;
+    const [li, lv] = pts[pts.length - 1];
+    s += `<circle cx="${X(li)}" cy="${Y(lv)}" r="4" fill="${x.color}" stroke="var(--surface)" stroke-width="2"/>`;
+    ends.push({x: X(li), y: Y(lv), t: `${x.name} ${fmt(lv)}`});
+  });
+  // подписи на концах линий раздвигаем, чтобы не налезали друг на друга
+  ends.sort((a, b) => a.y - b.y).forEach((e, k, arr) => { if (k && e.y - arr[k-1].ly < 14) e.ly = arr[k-1].ly + 14; else e.ly = e.y;
+    s += `<text x="${e.x + 10}" y="${e.ly + 4}" style="fill:var(--text2)">${e.t}</text>`; });
+  const every = Math.ceil(HIST.length / 8);
+  HIST.forEach((h, i) => { if (i % every === 0) s += `<text x="${X(i)}" y="${T + H + 18}" text-anchor="middle">${shortDate(h.date)}</text>`; });
+  s += `<line id="xh" y1="${T}" y2="${T + H}" stroke="var(--text3)" stroke-dasharray="3 3" style="display:none"/>`;
+  s += `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H}" fill="transparent" id="hit"/>`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H + T + B}" role="img" aria-label="Подписчики по дням">${s}</svg><div class="tip"></div>`;
+  const svg = box.querySelector("svg"), tip = box.querySelector(".tip"), xh = svg.querySelector("#xh");
+  svg.querySelector("#hit").addEventListener("mousemove", e => {
+    const rect = svg.getBoundingClientRect(), sx = (e.clientX - rect.left) * W / rect.width;
+    const i = Math.max(0, Math.min(HIST.length - 1, Math.round((sx - L) / (W - L - R) * (HIST.length - 1))));
+    xh.setAttribute("x1", X(i)); xh.setAttribute("x2", X(i)); xh.style.display = "";
+    tip.innerHTML = tipHtml(shortDate(HIST[i].date), used.map(x => [x.color, x.name, HIST[i][x.key]?.followers]));
+    placeTip(box, tip, X(i) * rect.width / W, e.clientY - rect.top);
+  });
+  svg.querySelector("#hit").addEventListener("mouseleave", () => { tip.style.display = "none"; xh.style.display = "none"; });
+}
+
+let SORT = {k: "time", dir: -1};
+function renderTable(){
+  const cols = [
+    ["time", "Дата", v => v.time, v => shortDate(v.time)],
+    ["title", "Видео", v => v.title, v => esc(cleanTitle(v.title))],
+    ...NETS.map(n => [n.key, n.name, v => v.nets[n.key]?.views ?? -1, v => {
+      const p = v.nets[n.key]; if (!p) return `<span class="muted">—</span>`;
+      const t = fmt(p.views); return p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${t}</a>` : t; }]),
+    ["views", "Всего просмотров", v => v.views, v => `<b>${fmt(v.views)}</b>`],
+    ["likes", "Лайки", v => v.likes, v => fmt(v.likes)],
+  ];
+  const rows = DATA.videos.slice().sort((a, b) => {
+    const f = cols.find(c => c[0] === SORT.k)[2], x = f(a), y = f(b);
+    return (x > y ? 1 : x < y ? -1 : 0) * SORT.dir;
+  });
+  const tbl = document.getElementById("tbl");
+  tbl.innerHTML = `<thead><tr>${cols.map(c => `<th data-k="${c[0]}">${c[1]}${SORT.k === c[0] ? (SORT.dir > 0 ? " ↑" : " ↓") : ""}</th>`).join("")}</tr></thead>
+    <tbody>${rows.length ? rows.map(v => `<tr>${cols.map(c => `<td>${c[3](v)}</td>`).join("")}</tr>`).join("")
+      : `<tr><td colspan="${cols.length}" class="muted" style="text-align:center">Нет данных</td></tr>`}</tbody>`;
+  tbl.querySelectorAll("th").forEach(th => th.onclick = () => {
+    SORT = {k: th.dataset.k, dir: SORT.k === th.dataset.k ? -SORT.dir : -1}; renderTable();
+  });
+}
+
+document.getElementById("range").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  RANGE = +b.dataset.n;
+  e.currentTarget.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderViews();
+});
+load();
+</script>
+</body>
+</html>
