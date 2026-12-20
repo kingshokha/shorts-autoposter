@@ -92,6 +92,12 @@ footer{margin-top:20px;color:var(--text3);font-size:12px}
   </section>
 
   <section class="card chart-card">
+    <h2>Охват Instagram по дням</h2>
+    <div class="sub">Сколько разных людей увидели аккаунт за день, последние 30 дней</div>
+    <div class="chart" id="chart-reach"></div>
+  </section>
+
+  <section class="card chart-card">
     <h2>Подписчики</h2>
     <div class="sub">Одна точка в день, копится с момента запуска сбора</div>
     <div class="legend" id="legend-followers"></div>
@@ -135,7 +141,7 @@ async function load(){
     return;
   }
   document.getElementById("updated").textContent = `Обновлено ${DATA.updated} (Душанбе)`;
-  renderKpis(); renderNets(); renderViews(); renderFollowers(); renderTable();
+  renderKpis(); renderNets(); renderViews(); renderReach(); renderFollowers(); renderTable();
 }
 
 function renderKpis(){
@@ -300,6 +306,35 @@ function renderFollowers(){
     placeTip(box, tip, X(i) * rect.width / W, e.clientY - rect.top);
   });
   svg.querySelector("#hit").addEventListener("mouseleave", () => { tip.style.display = "none"; xh.style.display = "none"; });
+}
+
+function renderReach(){
+  const box = document.getElementById("chart-reach");
+  const pts = DATA.networks.instagram?.account?.daily_reach || [];
+  if (pts.length < 2){ box.innerHTML = `<div class="empty">Instagram пока не отдал охват по дням.</div>`; return; }
+  const W = 1000, H = 180, L = 56, T = 10, B = 28, R = 20;
+  const max = niceMax(Math.max(...pts.map(p => p[1])));
+  const X = i => L + (W - L - R) * i / (pts.length - 1), Y = v => T + H - H * v / max;
+  let s = axis(W - R, H, L, T, max);
+  const line = pts.map((p, i) => `${X(i)},${Y(p[1])}`).join(" ");
+  s += `<polygon fill="var(--ig)" opacity=".12" points="${X(0)},${T + H} ${line} ${X(pts.length - 1)},${T + H}"/>`;
+  s += `<polyline fill="none" stroke="var(--ig)" stroke-width="2" stroke-linejoin="round" points="${line}"/>`;
+  const every = Math.ceil(pts.length / 8);
+  pts.forEach((p, i) => { if (i % every === 0) s += `<text x="${X(i)}" y="${T + H + 18}" text-anchor="middle">${shortDate(p[0])}</text>`; });
+  s += `<line id="xh" y1="${T}" y2="${T + H}" stroke="var(--text3)" stroke-dasharray="3 3" style="display:none"/>`;
+  s += `<circle id="pt" r="4" fill="var(--ig)" stroke="var(--surface)" stroke-width="2" style="display:none"/>`;
+  s += `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H}" fill="transparent" id="hit"/>`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H + T + B}" role="img" aria-label="Охват Instagram по дням">${s}</svg><div class="tip"></div>`;
+  const svg = box.querySelector("svg"), tip = box.querySelector(".tip"), xh = svg.querySelector("#xh"), pt = svg.querySelector("#pt");
+  svg.querySelector("#hit").addEventListener("mousemove", e => {
+    const rect = svg.getBoundingClientRect(), sx = (e.clientX - rect.left) * W / rect.width;
+    const i = Math.max(0, Math.min(pts.length - 1, Math.round((sx - L) / (W - L - R) * (pts.length - 1))));
+    xh.setAttribute("x1", X(i)); xh.setAttribute("x2", X(i)); xh.style.display = "";
+    pt.setAttribute("cx", X(i)); pt.setAttribute("cy", Y(pts[i][1])); pt.style.display = "";
+    tip.innerHTML = tipHtml(shortDate(pts[i][0]), [["var(--ig)", "Охват", pts[i][1]]]);
+    placeTip(box, tip, X(i) * rect.width / W, Y(pts[i][1]) * rect.height / (H + T + B));
+  });
+  svg.querySelector("#hit").addEventListener("mouseleave", () => { tip.style.display = "none"; xh.style.display = "none"; pt.style.display = "none"; });
 }
 
 let SORT = {k: "time", dir: -1};

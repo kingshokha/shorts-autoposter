@@ -85,8 +85,10 @@ def series(base, path, token, metric, days=30, **params):
     for m in data:
         for v in m.get("values", []):
             if isinstance(v.get("value"), (int, float)):
-                out.append([v["end_time"][:10], v["value"]])
-    return out
+                # end_time — конец дня, поэтому сам день на сутки раньше
+                day = datetime.strptime(v["end_time"][:10], "%Y-%m-%d") - timedelta(days=1)
+                out.append([day.strftime("%Y-%m-%d"), v["value"]])
+    return out[:-1]  # последний день ещё не закончился — его цифра занижена
 
 
 def first_line(text):
@@ -165,7 +167,16 @@ def facebook():
         except RuntimeError as e:
             ins = {}
             if not notes:
-                notes.append(f"статистика роликов: {e}"[:300])
+                notes.append("нет доступа к просмотрам роликов: токену нужно разрешение read_insights"
+                             if "read_insights" in str(e) else f"статистика роликов: {e}"[:300])
+        if "post_video_likes_by_reaction_type" not in ins:
+            # лайки и комментарии видны и без read_insights
+            try:
+                eng = get(base, v["id"], token, fields="likes.summary(true).limit(0),comments.summary(true).limit(0)")
+                ins["post_video_likes_by_reaction_type"] = eng.get("likes", {}).get("summary", {}).get("total_count")
+                ins["comments"] = eng.get("comments", {}).get("summary", {}).get("total_count")
+            except RuntimeError:
+                pass
         url = v.get("permalink_url") or ""
         if url.startswith("/"):
             url = "https://www.facebook.com" + url
@@ -175,7 +186,7 @@ def facebook():
             "views": ins.get("blue_reels_play_count") or ins.get("fb_reels_total_plays"),
             "reach": ins.get("post_impressions_unique"),
             "likes": ins.get("post_video_likes_by_reaction_type"),
-            "comments": None, "shares": None, "saves": None,
+            "comments": ins.get("comments"), "shares": None, "saves": None,
             "avg_watch_s": round(ins["post_video_avg_time_watched"] / 1000, 1)
             if ins.get("post_video_avg_time_watched") else None,
         })
