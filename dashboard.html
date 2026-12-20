@@ -67,6 +67,18 @@ td:nth-child(2){white-space:normal;min-width:220px}
 td a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--text3)}
 .table-wrap{overflow-x:auto}
 .muted{color:var(--text3)}
+.refresh{margin-left:auto;display:flex;align-items:center;gap:10px}
+.btn{white-space:nowrap;background:var(--text);color:var(--surface);border:0;border-radius:8px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:none;color:var(--text2);border:1px solid var(--line)}
+#rstatus.bad{color:var(--bad)}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);max-width:520px;padding:20px 22px}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog a{color:var(--ig)}
+dialog ol{padding-left:18px;line-height:1.6}
+dialog input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;margin:6px 0 14px}
+.dlg-btns{display:flex;gap:8px;align-items:center;justify-content:flex-end}
+.dlg-btns a{margin-right:auto}
 footer{margin-top:20px;color:var(--text3);font-size:12px}
 </style>
 </head>
@@ -75,7 +87,28 @@ footer{margin-top:20px;color:var(--text3);font-size:12px}
   <header>
     <h1>Аналитика соцсетей</h1>
     <span class="sub" id="updated">Загрузка…</span>
+    <span class="refresh"><span class="sub" id="rstatus"></span><button id="refresh" class="btn">Обновить</button></span>
   </header>
+
+  <dialog id="tokdlg">
+    <form method="dialog">
+      <h2>Ключ GitHub для кнопки «Обновить»</h2>
+      <p class="sub">Кнопка запускает сбор статистики в GitHub Actions. Для этого нужен ваш личный ключ GitHub.
+        Он хранится только в этом браузере и никуда, кроме GitHub, не отправляется.</p>
+      <ol class="sub">
+        <li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">создание ключа</a> (Fine-grained token).</li>
+        <li>Repository access → Only select repositories → <b>shorts-autoposter</b>.</li>
+        <li>Permissions → Repository permissions: <b>Actions — Read and write</b>, <b>Contents — Read-only</b>.</li>
+        <li>Нажмите Generate token и вставьте его сюда.</li>
+      </ol>
+      <input id="tokin" type="password" placeholder="github_pat_…" autocomplete="off">
+      <div class="dlg-btns">
+        <a class="sub" href="https://github.com/kingshokha/shorts-autoposter/actions/workflows/analytics.yml" target="_blank" rel="noopener">или запустить вручную на GitHub</a>
+        <button value="cancel" class="btn ghost">Отмена</button>
+        <button value="ok" class="btn">Сохранить и обновить</button>
+      </div>
+    </form>
+  </dialog>
 
   <section class="grid kpis" id="kpis"></section>
   <section class="grid nets" id="nets"></section>
@@ -110,7 +143,7 @@ footer{margin-top:20px;color:var(--text3);font-size:12px}
     <div class="table-wrap"><table id="tbl"></table></div>
   </section>
 
-  <footer>Данные собирает analytics.py через официальные API Meta каждые 6 часов.</footer>
+  <footer>Данные собирает analytics.py через официальные API Meta каждые 6 часов и по кнопке «Обновить». <a href="#" id="forget" style="color:inherit">Забыть ключ GitHub</a></footer>
 </main>
 
 <script>
@@ -140,9 +173,77 @@ async function load(){
     document.getElementById("updated").textContent = "Данных пока нет: сбор ещё не запускался.";
     return;
   }
+  // если в этом браузере есть ключ GitHub — берём файлы прямо из репозитория, без задержки GitHub Pages
+  if (localStorage.ghToken) {
+    try {
+      const fresh = await repoData();
+      if (fresh[0].updated > DATA.updated) [DATA, HIST] = fresh;
+    } catch(e) {}
+  }
+  render();
+}
+
+function render(){
   document.getElementById("updated").textContent = `Обновлено ${DATA.updated} (Душанбе)`;
   renderKpis(); renderNets(); renderViews(); renderReach(); renderFollowers(); renderTable();
 }
+
+// ---------------------------------------------------------------- кнопка «Обновить»
+const REPO = "kingshokha/shorts-autoposter", WF = "analytics.yml";
+async function gh(path, opts = {}, raw = false){
+  const r = await fetch(`https://api.github.com/repos/${REPO}/${path}`, {...opts, cache: "no-store", headers: {
+    Authorization: `Bearer ${localStorage.ghToken}`, "X-GitHub-Api-Version": "2022-11-28",
+    Accept: raw ? "application/vnd.github.raw+json" : "application/vnd.github+json", ...(opts.headers || {})}});
+  if (r.status === 401 || r.status === 403 || r.status === 404) { const e = new Error("token"); e.status = r.status; throw e; }
+  if (!r.ok) throw new Error(`GitHub ${r.status}`);
+  return r.status === 204 ? null : raw ? r.json() : r.json();
+}
+const repoData = () => Promise.all([gh("contents/analytics/data.json?ref=main", {}, true),
+  gh("contents/analytics/history.json?ref=main", {}, true).catch(() => [])]);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const btn = document.getElementById("refresh"), rst = document.getElementById("rstatus");
+const status = (t, bad) => { rst.textContent = t; rst.classList.toggle("bad", !!bad); };
+
+async function refresh(){
+  btn.disabled = true;
+  try {
+    status("Запускаю сбор…");
+    const started = new Date(Date.now() - 5000).toISOString();
+    await gh(`actions/workflows/${WF}/dispatches`, {method: "POST", body: JSON.stringify({ref: "main"})});
+    let run, t0 = Date.now();
+    while (Date.now() - t0 < 6 * 60e3) {
+      await sleep(5000);
+      const runs = await gh(`actions/workflows/${WF}/runs?event=workflow_dispatch&per_page=5&created=${encodeURIComponent(">=" + started)}`);
+      run = runs.workflow_runs[0];
+      const sec = Math.round((Date.now() - t0) / 1000);
+      if (!run) { status(`Ждём запуска… ${sec} с`); continue; }
+      if (run.status !== "completed") { status(`Собираю данные из API… ${sec} с`); continue; }
+      break;
+    }
+    if (!run || run.status !== "completed") throw new Error("Сбор идёт дольше обычного, обновите страницу позже");
+    if (run.conclusion !== "success") throw new Error(`Сбор завершился с ошибкой — подробности на GitHub`);
+    status("Загружаю свежие данные…");
+    [DATA, HIST] = await repoData();
+    render();
+    status("Готово");
+    setTimeout(() => status(""), 4000);
+  } catch(e) {
+    if (e.message === "token") {
+      delete localStorage.ghToken;
+      status(e.status === 404 || e.status === 403 ? "У ключа нет прав на Actions этого репозитория" : "Ключ GitHub не подошёл", true);
+      askToken();
+    } else status(e.message || "Не удалось обновить", true);
+  } finally { btn.disabled = false; }
+}
+
+const dlg = document.getElementById("tokdlg");
+function askToken(){ document.getElementById("tokin").value = ""; dlg.showModal(); }
+dlg.addEventListener("close", () => {
+  const v = document.getElementById("tokin").value.trim();
+  if (dlg.returnValue === "ok" && v) { localStorage.ghToken = v; refresh(); }
+});
+btn.addEventListener("click", () => localStorage.ghToken ? refresh() : askToken());
+document.getElementById("forget").onclick = e => { e.preventDefault(); delete localStorage.ghToken; status("Ключ удалён"); };
 
 function renderKpis(){
   const n = DATA.networks, v = DATA.videos;
