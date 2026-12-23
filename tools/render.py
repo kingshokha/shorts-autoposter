@@ -183,12 +183,17 @@ def paste_center(base, layer, cx, cy, scale=1.0, alpha=1.0):
     base.alpha_composite(layer, (int(cx - layer.width / 2), int(cy - layer.height / 2)))
 
 # ---------- build ----------
-topic = CFG['topic']; cards = CFG['cards']; out = CFG['out'].replace('<WORK>', S)
+topic = CFG['topic']; cards = [dict(c) for c in CFG['cards']]; out = CFG['out'].replace('<WORK>', S)
+# Последняя карточка: вместо названия — призыв (надпись и голос, ключ 'cta' в words.json), без МФА.
+# Отключить: "last_cta": "" в конфиге.
+CTA = CFG.get('last_cta', 'Write in the comments')
+if CTA:
+    cards[-1].update(word=CTA, ipa='', audio='cta')
 os.makedirs(os.path.dirname(out), exist_ok=True)
 BG = make_bg(topic)
 PH = [make_photo(f"{S}/photos/sq/{c['photo']}.jpg") for c in cards]
 WL = [word_layer(c['word']) for c in cards]
-IL = [ipa_layer(c['ipa']) for c in cards]
+IL = [ipa_layer(c['ipa']) if c['ipa'] else None for c in cards]
 for c, (wl, hgt, sz) in zip(cards, WL):
     print(c['word'], 'font', sz, 'layer', wl.size, 'text h', hgt)
 
@@ -198,7 +203,10 @@ def frame(ci, t):
     im = BG.copy()
     # photo
     tp = t - T_PHOTO
-    if tp > 0:
+    if ci == 0:
+        # первое фото видно с первого кадра — оно и становится обложкой рилса
+        paste_center(im, PH[0], W / 2, PHOTO_CY + 9, 1 + 0.012 * math.sin(2 * math.pi * max(0, t - 0.8) / 2.6))
+    elif tp > 0:
         sc = spring(tp, 7.5, 13.0)
         sc *= 1 + 0.012 * math.sin(2 * math.pi * max(0, t - 0.8) / 2.6)
         paste_center(im, PH[ci], W / 2, PHOTO_CY + 9, sc, min(1, tp / 0.1))
@@ -217,7 +225,7 @@ def frame(ci, t):
         wl, hgt, _ = WL[ci]
         paste_center(im, wl, W / 2, WORD_CY, spring(tw, 9.0, 14.0), min(1, tw / 0.08))
         ti = t - T_IPA
-        if ti > 0:
+        if ti > 0 and IL[ci] is not None:
             il = IL[ci]
             y = WORD_CY + hgt / 2 + 40 + il.height / 2 + 12 * max(0, 1 - ti / 0.25)
             paste_center(im, il, W / 2, y, 1.0, min(1, ti / 0.25))
