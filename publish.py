@@ -427,7 +427,10 @@ def publish(mp4, uid, token):
     except (SystemExit, Exception) as e:
         fail("instagram", e)
 
-    if fb_enabled():
+    if (ROOT / "fb_queue" / f"{mp4.stem}.posted").exists():
+        print("Facebook: ролик уже опубликован через fb_queue, пропускаю", flush=True)
+        results["facebook"] = "уже опубликован"
+    elif fb_enabled():
         try:
             vid = publish_facebook(mp4, caption)
             print("Facebook: опубликовано, video id:", vid, flush=True)

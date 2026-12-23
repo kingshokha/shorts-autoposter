@@ -1,7 +1,12 @@
 """Разовая публикация только в Facebook: видео из fb_queue/.
 
 Подпись берётся из posted/<имя>.txt (или fb_queue/<имя>.txt). После успешной
-публикации видео удаляется, итог пишется в fb_queue/result.txt.
+публикации видео удаляется, итог пишется в fb_queue/result.txt, а рядом остаётся
+метка fb_queue/<имя>.posted: по ней publish.py не выкладывает этот ролик в Facebook
+второй раз по расписанию.
+
+Ролик с такой же подписью, уже лежащий на странице, повторно не выкладывается.
+Чтобы выложить всё равно, положите рядом пустой файл fb_queue/<имя>.force.
 """
 import subprocess
 from datetime import datetime
@@ -34,12 +39,23 @@ def already_on_page(caption):
     return None
 
 
+def app_name():
+    """Каким приложением Meta выпущен токен (от его режима зависит, кто видит ролики)."""
+    try:
+        app = p.fb_api("GET", "app", params={"fields": "id,name", "access_token": p.FB_TOKEN})
+        return f"{app.get('name')} (id {app.get('id')})"
+    except Exception as e:
+        return f"не удалось узнать: {e}"[:300]
+
+
 def main():
-    lines = [f"{datetime.now(p.TZ):%Y-%m-%d %H:%M}", "Facebook: " + p.fb_check()]
+    lines = [f"{datetime.now(p.TZ):%Y-%m-%d %H:%M}", "Facebook: " + p.fb_check(),
+             "Приложение: " + app_name()]
     for mp4 in sorted(Q.glob("*.mp4")):
         txt = next((t for t in (Q / f"{mp4.stem}.txt", p.POSTED / f"{mp4.stem}.txt") if t.exists()), None)
         caption = txt.read_text(encoding="utf-8").strip() if txt else ""
-        found = already_on_page(caption)
+        force = Q / f"{mp4.stem}.force"
+        found = None if force.exists() else already_on_page(caption)
         if found:
             lines.append(f"{mp4.name}: уже есть на странице, video id {found}")
             mp4.unlink()
@@ -47,7 +63,9 @@ def main():
         try:
             vid = p.publish_facebook(mp4, caption)
             lines.append(f"{mp4.name}: опубликовано, video id {vid}")
+            (Q / f"{mp4.stem}.posted").write_text(f"{vid}\n", encoding="utf-8")
             mp4.unlink()
+            force.unlink(missing_ok=True)
         except Exception as e:  # видео остаётся в очереди для повтора
             lines.append(f"{mp4.name}: ошибка {e}")
     print("\n".join(lines), flush=True)
