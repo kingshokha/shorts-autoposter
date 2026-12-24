@@ -81,7 +81,7 @@ def make_bg(topic):
     bg.alpha_composite(sh, (fx - pad, fy - pad + 6)); bg.alpha_composite(flag, (fx, fy))
     d = ImageDraw.Draw(bg)
     f = figtree(86, 800)
-    d.text((W // 2, fy + flag.height + 78), "What is this called?", font=f, fill='#16294A', anchor='mm')
+    d.text((W // 2, fy + flag.height + 78), CFG.get("question", "What is this called?"), font=f, fill='#16294A', anchor='mm')
     # topic plaque
     ft = figtree(44, 700)
     tw = d.textlength(topic, font=ft)
@@ -96,7 +96,7 @@ def make_bg(topic):
 
 PHOTO_CY = 790
 def make_photo(path):
-    ph = Image.open(path).convert('RGB').resize((600, 600), Image.LANCZOS)
+    ph = (path if isinstance(path, Image.Image) else Image.open(path)).convert('RGB').resize((600, 600), Image.LANCZOS)
     B, R = 10, 40
     fr = Image.new('RGBA', (620, 620), (0, 0, 0, 0))
     m = Image.new('L', (620, 620), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, 619, 619], radius=R, fill=255)
@@ -107,6 +107,23 @@ def make_photo(path):
     comp = Image.new('RGBA', (sh.width, sh.height + 18), (0, 0, 0, 0))
     comp.alpha_composite(sh, (0, 18)); comp.alpha_composite(fr, (pad, pad))
     return comp
+
+# Видео-карточки: поле "video" (имя в <WORK>/clips без .mp4) — квадратный клип 600x600, 30 fps,
+# подготовленный заранее (ffmpeg crop+scale). Клип играет с начала карточки и зацикливается.
+PH_PAD = 22 * 3 + 10
+PH_MASK = Image.new('L', (600, 600), 0); ImageDraw.Draw(PH_MASK).rounded_rectangle([0, 0, 599, 599], radius=30, fill=255)
+def read_clip(name):
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f"{S}/clips/{name}.mp4", '-f', 'rawvideo', '-pix_fmt', 'rgb24',
+                          '-s', '600x600', '-r', str(FPS), '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.uint8).reshape(-1, 600, 600, 3)
+_clip = {}
+def photo_at(ci, t):
+    c = cards[ci]
+    if 'video' not in c: return PH[ci]
+    if ci not in _clip: _clip.clear(); _clip[ci] = read_clip(c['video'])
+    fr = _clip[ci]; img = PH[ci].copy()
+    img.paste(Image.fromarray(fr[int(t * FPS) % len(fr)]), (PH_PAD, PH_PAD), PH_MASK)
+    return img
 
 WORD_CY = 1335
 MAXW = 880
@@ -191,7 +208,7 @@ if CTA:
     cards[-1].update(word=CTA, ipa='', audio='cta')
 os.makedirs(os.path.dirname(out), exist_ok=True)
 BG = make_bg(topic)
-PH = [make_photo(f"{S}/photos/sq/{c['photo']}.jpg") for c in cards]
+PH = [make_photo(f"{S}/photos/sq/{c['photo']}.jpg") if 'video' not in c else make_photo(Image.new('RGB', (600, 600))) for c in cards]
 WL = [word_layer(c['word']) for c in cards]
 IL = [ipa_layer(c['ipa']) if c['ipa'] else None for c in cards]
 for c, (wl, hgt, sz) in zip(cards, WL):
@@ -205,11 +222,11 @@ def frame(ci, t):
     tp = t - T_PHOTO
     if ci == 0:
         # первое фото видно с первого кадра — оно и становится обложкой рилса
-        paste_center(im, PH[0], W / 2, PHOTO_CY + 9, 1 + 0.012 * math.sin(2 * math.pi * max(0, t - 0.8) / 2.6))
+        paste_center(im, photo_at(0, t), W / 2, PHOTO_CY + 9, 1 + 0.012 * math.sin(2 * math.pi * max(0, t - 0.8) / 2.6))
     elif tp > 0:
         sc = spring(tp, 7.5, 13.0)
         sc *= 1 + 0.012 * math.sin(2 * math.pi * max(0, t - 0.8) / 2.6)
-        paste_center(im, PH[ci], W / 2, PHOTO_CY + 9, sc, min(1, tp / 0.1))
+        paste_center(im, photo_at(ci, t), W / 2, PHOTO_CY + 9, sc, min(1, tp / 0.1))
     # timer
     if T_TIMER <= t < T_WORD + 0.12:
         lt = t - 1.5
@@ -260,7 +277,7 @@ def load(k):
     return resample_poly(a, SR // 8000, sr // 8000) if sr != SR else a
 def add(a, t, g=1.0):
     i = int(t * SR); mix[i:i + len(a)] += a * g
-q = load('q')
+q = load(CFG.get('q_audio', 'q'))
 def beep(f):
     n = int(0.14 * SR); tt = np.arange(n) / SR
     env = np.minimum(1, tt / 0.005) * np.exp(-tt * 18)
