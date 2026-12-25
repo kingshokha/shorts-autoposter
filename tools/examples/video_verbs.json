@@ -1,0 +1,74 @@
+{
+ "topic": "In the kitchen",
+ "question": "What am I doing?",
+ "q_audio": "qv",
+ "card": 7,
+ "clip": [
+  920,
+  690
+ ],
+ "photo_cy": 745,
+ "sent_cy": 1195,
+ "word_cy": 1415,
+ "cards": [
+  {
+   "word": "Washing",
+   "ipa": "/ˈwɑːʃɪŋ/",
+   "video": "washing",
+   "audio": "washing",
+   "sentence": "I am ___ the dishes."
+  },
+  {
+   "word": "Cutting",
+   "ipa": "/ˈkʌtɪŋ/",
+   "video": "cutting",
+   "audio": "cutting",
+   "sentence": "I am ___ the bread."
+  },
+  {
+   "word": "Pouring",
+   "ipa": "/ˈpɔːrɪŋ/",
+   "video": "pouring",
+   "audio": "pouring",
+   "sentence": "I am ___ the water."
+  },
+  {
+   "word": "Stirring",
+   "ipa": "/ˈstɜːrɪŋ/",
+   "video": "stirring",
+   "audio": "stirring",
+   "sentence": "I am ___ the rice."
+  },
+  {
+   "word": "Cracking",
+   "ipa": "/ˈkrækɪŋ/",
+   "video": "cracking",
+   "audio": "cracking",
+   "sentence": "I am ___ the egg."
+  },
+  {
+   "word": "Peeling",
+   "ipa": "/ˈpiːlɪŋ/",
+   "video": "peeling",
+   "audio": "peeling",
+   "sentence": "I am ___ the vegetable."
+  },
+  {
+   "word": "Grating",
+   "ipa": "/ˈɡreɪtɪŋ/",
+   "video": "grating",
+   "audio": "grating",
+   "sentence": "I am ___ the cheese."
+  },
+  {
+   "word": "Kneading",
+   "ipa": "/ˈniːdɪŋ/",
+   "video": "kneading",
+   "audio": "kneading",
+   "sentence": "I am ___ the dough."
+  }
+ ],
+ "out": "<WORK>/out/verbs-kitchen.mp4",
+ "detail": 3,
+ "ipa_bold": true
+}

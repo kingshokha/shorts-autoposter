@@ -1,0 +1,56 @@
+{
+ "size": [
+  920,
+  690
+ ],
+ "dur": 7.2,
+ "clips": {
+  "washing": {
+   "src": "washing4_9462917",
+   "ss": 1,
+   "cy": 0.41
+  },
+  "cutting": {
+   "src": "cutting_9020660",
+   "ss": 5,
+   "cx": 0.55
+  },
+  "pouring": {
+   "src": "pouring2_853752",
+   "ss": 2.5,
+   "cx": 0.36,
+   "cy": 0.3,
+   "zoom": 1.7
+  },
+  "stirring": {
+   "src": "stirring_10200305",
+   "ss": 0.8,
+   "cy": 0.24
+  },
+  "cracking": {
+   "src": "cracking_4555814",
+   "ss": 0,
+   "speed": 0.86,
+   "zoom": 1.12,
+   "cx": 0.55
+  },
+  "peeling": {
+   "src": "peeling_4038996",
+   "ss": 0,
+   "speed": 0.86,
+   "cy": 0.8
+  },
+  "grating": {
+   "src": "grating_3196601",
+   "ss": 0,
+   "cx": 0.36,
+   "cy": 0.33,
+   "zoom": 1.6
+  },
+  "kneading": {
+   "src": "kneading_8180554",
+   "ss": 17,
+   "cx": 0.4
+  }
+ }
+}

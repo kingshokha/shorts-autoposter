@@ -12,7 +12,8 @@ S = sys.argv[1]
 CFG = json.load(open(sys.argv[2]))
 MODE = sys.argv[3] if len(sys.argv) > 3 else 'full'   # full | preview
 W, H, FPS = 1080, 1920, 30
-CARD = 6.0
+CARD = float(CFG.get('card', 6.0))          # длительность карточки, с
+CW, CH = CFG.get('clip', [600, 600])       # размер видео/фото в кадре
 FONTS = f"{S}/fonts"
 
 def figtree(sz, wght=800):
@@ -94,28 +95,29 @@ def make_bg(topic):
     bg.alpha_composite(sh, (px - pad, py - pad + 4)); bg.alpha_composite(pl, (px, py))
     return bg
 
-PHOTO_CY = 790
+PHOTO_CY = CFG.get('photo_cy', 790)
 def make_photo(path):
-    ph = (path if isinstance(path, Image.Image) else Image.open(path)).convert('RGB').resize((600, 600), Image.LANCZOS)
+    ph = (path if isinstance(path, Image.Image) else Image.open(path)).convert('RGB').resize((CW, CH), Image.LANCZOS)
     B, R = 10, 40
-    fr = Image.new('RGBA', (620, 620), (0, 0, 0, 0))
-    m = Image.new('L', (620, 620), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, 619, 619], radius=R, fill=255)
-    white = Image.new('RGBA', (620, 620), (255, 255, 255, 255)); fr.paste(white, (0, 0), m)
-    pm = Image.new('L', (600, 600), 0); ImageDraw.Draw(pm).rounded_rectangle([0, 0, 599, 599], radius=R - B, fill=255)
+    fw, fh = CW + 2 * B, CH + 2 * B
+    fr = Image.new('RGBA', (fw, fh), (0, 0, 0, 0))
+    m = Image.new('L', (fw, fh), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, fw - 1, fh - 1], radius=R, fill=255)
+    white = Image.new('RGBA', (fw, fh), (255, 255, 255, 255)); fr.paste(white, (0, 0), m)
+    pm = Image.new('L', (CW, CH), 0); ImageDraw.Draw(pm).rounded_rectangle([0, 0, CW - 1, CH - 1], radius=R - B, fill=255)
     fr.paste(ph, (B, B), pm)
     sh, pad = shadow_of(fr, 22, 120)
     comp = Image.new('RGBA', (sh.width, sh.height + 18), (0, 0, 0, 0))
     comp.alpha_composite(sh, (0, 18)); comp.alpha_composite(fr, (pad, pad))
     return comp
 
-# Видео-карточки: поле "video" (имя в <WORK>/clips без .mp4) — квадратный клип 600x600, 30 fps,
+# Видео-карточки: поле "video" (имя в <WORK>/clips без .mp4) — клип размера "clip" (по умолчанию 600x600), 30 fps,
 # подготовленный заранее (ffmpeg crop+scale). Клип играет с начала карточки и зацикливается.
 PH_PAD = 22 * 3 + 10
-PH_MASK = Image.new('L', (600, 600), 0); ImageDraw.Draw(PH_MASK).rounded_rectangle([0, 0, 599, 599], radius=30, fill=255)
+PH_MASK = Image.new('L', (CW, CH), 0); ImageDraw.Draw(PH_MASK).rounded_rectangle([0, 0, CW - 1, CH - 1], radius=30, fill=255)
 def read_clip(name):
     raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f"{S}/clips/{name}.mp4", '-f', 'rawvideo', '-pix_fmt', 'rgb24',
-                          '-s', '600x600', '-r', str(FPS), '-'], capture_output=True, check=True).stdout
-    return np.frombuffer(raw, np.uint8).reshape(-1, 600, 600, 3)
+                          '-s', f'{CW}x{CH}', '-r', str(FPS), '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.uint8).reshape(-1, CH, CW, 3)
 _clip = {}
 def photo_at(ci, t):
     c = cards[ci]
@@ -125,7 +127,7 @@ def photo_at(ci, t):
     img.paste(Image.fromarray(fr[int(t * FPS) % len(fr)]), (PH_PAD, PH_PAD), PH_MASK)
     return img
 
-WORD_CY = 1335
+WORD_CY = CFG.get('word_cy', 1335)
 MAXW = 880
 def word_layer(text):
     lines = [text]
@@ -158,6 +160,7 @@ def word_layer(text):
 
 def ipa_layer(ipa):
     f = noto(58, 600)
+    if CFG.get('ipa_bold'): f.set_variation_by_axes([600, 100])   # оси шрифта: wght, wdth
     d = ImageDraw.Draw(Image.new('L', (1, 1)))
     bb = d.textbbox((0, 0), ipa, font=f)
     tw = bb[2] - bb[0]
@@ -166,6 +169,32 @@ def ipa_layer(ipa):
     dd.rounded_rectangle([0, 0, pw - 1, ph - 1], radius=30, fill=(255, 255, 255, 190))
     dd.text((pw // 2, ph // 2), ipa, font=f, fill='#16294A', anchor='mm')
     return im
+
+# Фраза с пропуском (видео с глаголами): поле "sentence" у карточки, пропуск — "___", ответ — "answer"
+# (по умолчанию word строчными). До ответа — подчёркнутый пропуск, после — слово в нём красным.
+SENT_CY = CFG.get('sent_cy', 1185)
+def sentence_layers(text, answer):
+    pre, post = text.split('___')
+    size = 70
+    while True:
+        f = figtree(size, 700); d = ImageDraw.Draw(Image.new('L', (1, 1)))
+        a, c, g = d.textlength(pre, font=f), d.textlength(post, font=f), max(d.textlength(answer, font=f) + 16, 200)
+        if a + g + c <= 880 or size <= 36: break
+        size -= 2
+    pw, ph = int(a + g + c + 80), 122
+    res = []
+    for filled in (False, True):
+        im = Image.new('RGBA', (pw, ph), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle([0, 0, pw - 1, ph - 1], radius=36, fill=(255, 255, 255, 240))
+        y = ph // 2 + int(size * .33)
+        d.text((40, y), pre, font=f, fill='#16294A', anchor='ls')
+        d.text((40 + a + g, y), post, font=f, fill='#16294A', anchor='ls')
+        if filled: d.text((40 + a + g / 2, y), answer, font=f, fill='#C81E1E', anchor='ms')
+        else: d.rounded_rectangle([40 + a + 2, y + 6, 40 + a + g - 2, y + 11], radius=2, fill='#C81E1E')
+        sh, pad = shadow_of(im, 10, 70)
+        comp = Image.new('RGBA', sh.size, (0, 0, 0, 0)); comp.alpha_composite(sh, (0, 5)); comp.alpha_composite(im, (pad, pad))
+        res.append(comp)
+    return res
 
 TIM_R = 118
 def timer_img(digit, p, scale=1.0):
@@ -200,7 +229,7 @@ def paste_center(base, layer, cx, cy, scale=1.0, alpha=1.0):
     base.alpha_composite(layer, (int(cx - layer.width / 2), int(cy - layer.height / 2)))
 
 # ---------- build ----------
-topic = CFG['topic']; cards = [dict(c) for c in CFG['cards']]; out = CFG['out'].replace('<WORK>', S)
+topic = CFG['topic']; cards = [dict(c) for c in CFG['cards']]; SL = [sentence_layers(c['sentence'], c.get('answer', c['word'].lower())) if c.get('sentence') else None for c in cards]; out = CFG['out'].replace('<WORK>', S)
 # Последняя карточка: вместо названия — призыв (надпись и голос, ключ 'cta' в words.json), без МФА.
 # Отключить: "last_cta": "" в конфиге.
 CTA = CFG.get('last_cta', 'Write in the comments')
@@ -208,7 +237,7 @@ if CTA:
     cards[-1].update(word=CTA, ipa='', audio='cta')
 os.makedirs(os.path.dirname(out), exist_ok=True)
 BG = make_bg(topic)
-PH = [make_photo(f"{S}/photos/sq/{c['photo']}.jpg") if 'video' not in c else make_photo(Image.new('RGB', (600, 600))) for c in cards]
+PH = [make_photo(f"{S}/photos/sq/{c['photo']}.jpg") if 'video' not in c else make_photo(Image.new('RGB', (CW, CH))) for c in cards]
 WL = [word_layer(c['word']) for c in cards]
 IL = [ipa_layer(c['ipa']) if c['ipa'] else None for c in cards]
 for c, (wl, hgt, sz) in zip(cards, WL):
@@ -225,8 +254,13 @@ def frame(ci, t):
         paste_center(im, photo_at(0, t), W / 2, PHOTO_CY + 9, 1 + 0.012 * math.sin(2 * math.pi * max(0, t - 0.8) / 2.6))
     elif tp > 0:
         sc = spring(tp, 7.5, 13.0)
+        if CW > 700: sc = 1 - 0.12 * math.exp(-14 * tp)   # широкое видео: мягкое появление, не задевает заголовок
         sc *= 1 + 0.012 * math.sin(2 * math.pi * max(0, t - 0.8) / 2.6)
         paste_center(im, photo_at(ci, t), W / 2, PHOTO_CY + 9, sc, min(1, tp / 0.1))
+    # фраза с пропуском; на последней карточке пропуск не раскрывается
+    if SL[ci]:
+        done = t >= T_WORD and not (CTA and ci == len(cards) - 1)
+        paste_center(im, SL[ci][done], W / 2, SENT_CY, 1.0, 1.0 if ci == 0 else min(1, t / 0.25))
     # timer
     if T_TIMER <= t < T_WORD + 0.12:
         lt = t - 1.5

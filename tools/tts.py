@@ -25,6 +25,7 @@ for key, v in items.items():
     else:
         t = text if text[-1] in ".!?" else text + "."
         shown = k.tokenizer.phonemize(t, "en-us")
-        a, sr = k.create(t, voice="af_heart", speed=speed, lang="en-us")
+        shown = shown.replace("aɪɐm", "aɪ æm")   # «I am …» чётко, а не «I um …»
+        a, sr = k.create(shown, voice="af_heart", speed=speed, is_phonemes=True)
     sf.write(f"{W}/audio/raw_{key}.wav", a, sr)
     print(f"{key:14s} {text!r:22s} {shown}  {len(a)/sr:.2f}s")
