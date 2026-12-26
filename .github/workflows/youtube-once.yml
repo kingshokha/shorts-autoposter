@@ -1,0 +1,38 @@
+name: YouTube once
+
+# Разовая публикация только в YouTube ролика, уже вышедшего в других сетях.
+on:
+  workflow_dispatch:
+    inputs:
+      stem:
+        description: "Имя ролика без .mp4, например 2026-12-26_2100_witc-garden-photos"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-once
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Publish to YouTube
+        env:
+          STEM: ${{ inputs.stem }}
+          IG_TOKEN_KEY: ${{ secrets.IG_TOKEN_KEY }}
+          YT_TOKEN: ${{ secrets.YT_TOKEN }}
+        run: |
+          git config user.name "ig-autopost"
+          git config user.email "actions@users.noreply.github.com"
+          python yt_once.py
