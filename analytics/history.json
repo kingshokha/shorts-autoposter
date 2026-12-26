@@ -124,5 +124,23 @@
    "views": 365,
    "posts": 38
   }
+ },
+ {
+  "date": "2026-12-27",
+  "instagram": {
+   "followers": 989,
+   "views": 428946,
+   "posts": 100
+  },
+  "facebook": {
+   "followers": 15,
+   "views": 6472,
+   "posts": 20
+  },
+  "threads": {
+   "followers": 3,
+   "views": 366,
+   "posts": 39
+  }
  }
 ]
