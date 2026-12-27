@@ -1,0 +1,4 @@
+YouTube токен: 400 {
+  "error": "invalid_grant",
+  "error_description": "Token has been expired or revoked."
+}
