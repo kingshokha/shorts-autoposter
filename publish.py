@@ -15,7 +15,8 @@ Facebook: Reels на странице, в названии которой ест
 Instagram и наоборот: текст ошибки кладётся в failed/<видео>.facebook.error.txt.
 
 YouTube: Shorts на канале. Секрет YT_TOKEN — JSON с client_id, client_secret и
-refresh_token проекта Google (кладёт скрипт tools/yt_setup.py). Нет секрета —
+refresh_token проекта Google. Если есть yt_token.enc (кладёт yt_connect.py), вход
+в канал берётся оттуда, а из секрета — только client_id и client_secret. Нет секрета —
 YouTube пропускается. Ошибки — в failed/<видео>.youtube.error.txt.
 
 Threads: видео-пост в профиле Threads. Секрет THREADS_TOKEN (долгоживущий токен
@@ -50,6 +51,7 @@ FB_TOKEN = os.environ.get("FB_PAGE_TOKEN", "").strip()
 # на какую страницу публиковать: часть названия, без учёта регистра и пробелов
 FB_PAGE_NAME = (os.environ.get("FB_PAGE_NAME", "").strip() or "machovee")
 YT_TOKEN = os.environ.get("YT_TOKEN", "").strip()  # JSON: client_id, client_secret, refresh_token
+YT_TOKEN_FILE = ROOT / "yt_token.enc"
 TH_API = "https://graph.threads.net/v1.0"
 TH_TOKEN_FILE = ROOT / "threads_token.enc"
 TH_TEXT_LIMIT = 500
@@ -237,13 +239,22 @@ def yt_enabled():
 
 
 def yt_access_token():
+    """Access token по refresh token: сначала из yt_token.enc, затем из секрета."""
     t = json.loads(YT_TOKEN)
-    r = requests.post("https://oauth2.googleapis.com/token", timeout=60, data={
-        "client_id": t["client_id"], "client_secret": t["client_secret"],
-        "refresh_token": t["refresh_token"], "grant_type": "refresh_token"})
-    if r.status_code >= 400:
-        raise RuntimeError(f"YouTube токен: {r.status_code} {r.text[:300]}")
-    return r.json()["access_token"]
+    saved = []
+    if YT_TOKEN_FILE.exists():
+        saved.append(load_token(YT_TOKEN_FILE)["token"])
+    error = "нет refresh_token"
+    for refresh in [*saved, t.get("refresh_token")]:
+        if not refresh:
+            continue
+        r = requests.post("https://oauth2.googleapis.com/token", timeout=60, data={
+            "client_id": t["client_id"], "client_secret": t["client_secret"],
+            "refresh_token": refresh, "grant_type": "refresh_token"})
+        if r.status_code < 400:
+            return r.json()["access_token"]
+        error = f"{r.status_code} {r.text[:300]}"
+    raise RuntimeError(f"YouTube токен: {error}")
 
 
 def yt_check():
