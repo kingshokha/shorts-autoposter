@@ -1,9 +1,9 @@
 name: Analytics
 
-# Собирает статистику Instagram, Facebook и Threads в analytics/*.json для dashboard.html.
+# Раз в час собирает статистику Instagram, Facebook и Threads в analytics/*.json для дашбордов.
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 * * * *"
   push:
     branches: [main]
     paths: ["analytics.py", ".github/workflows/analytics.yml"]

@@ -518,6 +518,7 @@ export default function Dashboard() {
   const [token, setToken] = useState('');
 
   useEffect(() => {
+    const load = () => {
     const bust = `?t=${Date.now()}`;
     Promise.all([
       fetch(`analytics/data.json${bust}`).then(r => {
@@ -541,7 +542,12 @@ export default function Dashboard() {
         setData(d);
         setHist(h);
       })
-      .catch(() => setFailed(true));
+      .catch(() => setFailed(f => f || true));
+    };
+    load();
+    // открытая страница сама подтягивает свежие данные раз в 10 минут
+    const id = setInterval(load, 10 * 60e3);
+    return () => clearInterval(id);
   }, []);
 
   const refresh = useCallback(async () => {
@@ -640,7 +646,7 @@ export default function Dashboard() {
             <Divider />
             <HStack gap={4} hAlign="between" wrap="wrap">
               <Text type="supporting" color="secondary">
-                Данные собирает analytics.py через официальные API Meta каждые 6 часов и по кнопке «Обновить».
+                Данные собирает analytics.py через официальные API Meta каждый час и по кнопке «Обновить».
               </Text>
               <Link
                 href="#"

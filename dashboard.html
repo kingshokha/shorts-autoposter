@@ -143,7 +143,7 @@ footer{margin-top:20px;color:var(--text3);font-size:12px}
     <div class="table-wrap"><table id="tbl"></table></div>
   </section>
 
-  <footer>Данные собирает analytics.py через официальные API Meta каждые 6 часов и по кнопке «Обновить». <a href="#" id="forget" style="color:inherit">Забыть ключ GitHub</a></footer>
+  <footer>Данные собирает analytics.py через официальные API Meta каждый час и по кнопке «Обновить». <a href="#" id="forget" style="color:inherit">Забыть ключ GitHub</a></footer>
 </main>
 
 <script>
@@ -170,7 +170,7 @@ async function load(){
       fetch("analytics/history.json" + bust).then(r => r.ok ? r.json() : []).catch(() => []),
     ]);
   } catch(e) {
-    document.getElementById("updated").textContent = "Данных пока нет: сбор ещё не запускался.";
+    if (!DATA) document.getElementById("updated").textContent = "Данных пока нет: сбор ещё не запускался.";
     return;
   }
   // если в этом браузере есть ключ GitHub — берём файлы прямо из репозитория, без задержки GitHub Pages
@@ -469,6 +469,8 @@ document.getElementById("range").addEventListener("click", e => {
   renderViews();
 });
 load();
+// открытая страница сама подтягивает свежие данные раз в 10 минут
+setInterval(load, 10 * 60e3);
 </script>
 </body>
 </html>
