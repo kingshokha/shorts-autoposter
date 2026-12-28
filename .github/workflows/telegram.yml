@@ -1,0 +1,39 @@
+name: Telegram bot
+
+# Задания по английскому в Telegram-канал. Время постов — telegram/config.json.
+# Запуски чаще, чем посты: GitHub часть из них пропускает или задерживает.
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+    inputs:
+      now:
+        description: "Опубликовать один пост прямо сейчас"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: telegram
+      - name: Post
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHANNEL: ${{ secrets.TG_CHANNEL }}
+          POST_NOW: ${{ inputs.now }}
+        run: |
+          git config user.name "ig-autopost"
+          git config user.email "actions@users.noreply.github.com"
+          python3 telegram/bot.py
