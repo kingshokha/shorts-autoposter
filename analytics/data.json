@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-28 16:38",
+ "updated": "2026-12-29 03:31",
  "tz": "UTC+5",
  "networks": {
   "instagram": {
    "account": {
     "username": "machovee_eng",
-    "followers": 1332,
+    "followers": 1441,
     "following": 134,
-    "posts": 135,
+    "posts": 137,
     "last_28d": {
-     "views": 476874,
-     "reach": 311368,
-     "accounts_engaged": 12297,
-     "total_interactions": 15587,
-     "likes": 9100,
-     "comments": 81,
-     "shares": 1238,
-     "saves": 4041
+     "views": 516513,
+     "reach": 330920,
+     "accounts_engaged": 13088,
+     "total_interactions": 17093,
+     "likes": 10036,
+     "comments": 108,
+     "shares": 1350,
+     "saves": 4387
     },
     "daily_reach": [
      [
@@ -133,7 +133,7 @@
      ],
      [
       "2026-12-26",
-      34002
+      34038
      ]
     ],
     "daily_follower_count": [
@@ -251,24 +251,52 @@
      ],
      [
       "2026-12-26",
-      0
+      219
      ]
     ]
    },
    "posts": [
+    {
+     "id": "18124348637326036",
+     "time": "2026-12-28T16:01:33+0000",
+     "title": "🌲 Forest Animals — What is this called? 🇺🇸",
+     "url": "https://www.instagram.com/reel/Dhf4hzXh9Hx/",
+     "type": "REELS",
+     "views": 271,
+     "reach": 190,
+     "likes": 3,
+     "comments": 1,
+     "shares": 0,
+     "saves": 1,
+     "avg_watch_s": 82.2
+    },
+    {
+     "id": "18125159491989484",
+     "time": "2026-12-28T13:01:14+0000",
+     "title": "🍭 Sweets — What is this called? 🇺🇸",
+     "url": "https://www.instagram.com/reel/Dhfj4Chpksb/",
+     "type": "REELS",
+     "views": 8268,
+     "reach": 5962,
+     "likes": 205,
+     "comments": 5,
+     "shares": 12,
+     "saves": 55,
+     "avg_watch_s": 21.3
+    },
     {
      "id": "17982681627150783",
      "time": "2026-12-28T10:01:44+0000",
      "title": "☀️ Morning routine — What am I doing? 🇺🇸",
      "url": "https://www.instagram.com/reel/DhfPUG-BMnF/",
      "type": "REELS",
-     "views": 1802,
-     "reach": 1200,
-     "likes": 33,
-     "comments": 1,
-     "shares": 0,
-     "saves": 15,
-     "avg_watch_s": 15.1
+     "views": 18428,
+     "reach": 14250,
+     "likes": 411,
+     "comments": 14,
+     "shares": 62,
+     "saves": 215,
+     "avg_watch_s": 15.9
     },
     {
      "id": "18142516423798292",
@@ -276,13 +304,13 @@
      "title": "🛏️ What is this called? — Bedroom 🌙",
      "url": "https://www.instagram.com/reel/DhdTtdVhGgW/",
      "type": "REELS",
-     "views": 1736,
-     "reach": 1390,
-     "likes": 28,
+     "views": 1978,
+     "reach": 1560,
+     "likes": 37,
      "comments": 1,
-     "shares": 1,
+     "shares": 2,
      "saves": 16,
-     "avg_watch_s": 13.8
+     "avg_watch_s": 15.2
     },
     {
      "id": "17869280751695186",
@@ -304,13 +332,13 @@
      "title": "🌊 What is this called? — Sea Animals 🐬",
      "url": "https://www.instagram.com/reel/Dhc_ElihaJ1/",
      "type": "REELS",
-     "views": 2436,
-     "reach": 1794,
-     "likes": 62,
+     "views": 2702,
+     "reach": 2003,
+     "likes": 71,
      "comments": 2,
-     "shares": 12,
-     "saves": 16,
-     "avg_watch_s": 18.9
+     "shares": 13,
+     "saves": 17,
+     "avg_watch_s": 19.5
     },
     {
      "id": "18123826063781529",
@@ -318,12 +346,12 @@
      "title": "🌱 What am I doing? — In the garden 🌿",
      "url": "https://www.instagram.com/reel/DhcqegpgXA4/",
      "type": "REELS",
-     "views": 8836,
-     "reach": 6876,
-     "likes": 254,
-     "comments": 9,
-     "shares": 22,
-     "saves": 215,
+     "views": 9196,
+     "reach": 7185,
+     "likes": 264,
+     "comments": 11,
+     "shares": 24,
+     "saves": 219,
      "avg_watch_s": 17.4
     },
     {
@@ -332,13 +360,13 @@
      "title": "🌷 What is this called? Garden words in English 🏡",
      "url": "https://www.instagram.com/reel/Dhau57nhZVo/",
      "type": "REELS",
-     "views": 1761,
-     "reach": 1466,
-     "likes": 25,
+     "views": 1841,
+     "reach": 1524,
+     "likes": 27,
      "comments": 2,
      "shares": 4,
-     "saves": 5,
-     "avg_watch_s": 14.5
+     "saves": 6,
+     "avg_watch_s": 14.6
     },
     {
      "id": "18082735061445618",
@@ -346,13 +374,13 @@
      "title": "🐞 What is this called? Insects in English 🦋",
      "url": "https://www.instagram.com/reel/DhaaR3ThpNt/",
      "type": "REELS",
-     "views": 572,
-     "reach": 401,
-     "likes": 7,
-     "comments": 0,
+     "views": 625,
+     "reach": 443,
+     "likes": 8,
+     "comments": 1,
      "shares": 2,
      "saves": 2,
-     "avg_watch_s": 22.5
+     "avg_watch_s": 22.6
     },
     {
      "id": "18512319358104195",
@@ -360,13 +388,13 @@
      "title": "🧹 What am I doing? English verbs: cleaning the house 🏠",
      "url": "https://www.instagram.com/reel/DhaFrgxhyAl/",
      "type": "REELS",
-     "views": 38543,
-     "reach": 30589,
-     "likes": 803,
-     "comments": 6,
-     "shares": 189,
-     "saves": 823,
-     "avg_watch_s": 17.4
+     "views": 40062,
+     "reach": 31616,
+     "likes": 845,
+     "comments": 8,
+     "shares": 199,
+     "saves": 855,
+     "avg_watch_s": 17.5
     },
     {
      "id": "17993416223878775",
@@ -374,13 +402,13 @@
      "title": "👜 What is this called? Accessories edition ⌚",
      "url": "https://www.instagram.com/reel/DhYKFicz3s1/",
      "type": "REELS",
-     "views": 8352,
-     "reach": 6420,
-     "likes": 137,
-     "comments": 5,
+     "views": 8646,
+     "reach": 6622,
+     "likes": 144,
+     "comments": 6,
      "shares": 24,
-     "saves": 65,
-     "avg_watch_s": 18.6
+     "saves": 69,
+     "avg_watch_s": 18.8
     },
     {
      "id": "18026343296985623",
@@ -388,13 +416,13 @@
      "title": "🐶 What is this called? Pets edition 🐱",
      "url": "https://www.instagram.com/reel/DhX1eziRWXx/",
      "type": "REELS",
-     "views": 2252,
-     "reach": 1668,
-     "likes": 25,
+     "views": 2299,
+     "reach": 1707,
+     "likes": 26,
      "comments": 5,
      "shares": 2,
      "saves": 7,
-     "avg_watch_s": 16.4
+     "avg_watch_s": 16.7
     },
     {
      "id": "18021913682972593",
@@ -402,12 +430,12 @@
      "title": "👩‍🍳 What am I doing? Kitchen edition 🍞",
      "url": "https://www.instagram.com/reel/DhXm3m9zsF7/",
      "type": "REELS",
-     "views": 86006,
-     "reach": 70109,
-     "likes": 2037,
-     "comments": 22,
-     "shares": 407,
-     "saves": 1433,
+     "views": 86905,
+     "reach": 70788,
+     "likes": 2076,
+     "comments": 23,
+     "shares": 415,
+     "saves": 1451,
      "avg_watch_s": 18.2
     },
     {
@@ -416,10 +444,10 @@
      "title": "🐦 What is this called? Birds in English!",
      "url": "https://www.instagram.com/reel/DhVlSbqBTCx/",
      "type": "REELS",
-     "views": 2004,
-     "reach": 1547,
-     "likes": 21,
-     "comments": 1,
+     "views": 2037,
+     "reach": 1573,
+     "likes": 22,
+     "comments": 2,
      "shares": 1,
      "saves": 6,
      "avg_watch_s": 15.9
@@ -430,13 +458,13 @@
      "title": "🎄 What is this called? Christmas words in English!",
      "url": "https://www.instagram.com/reel/DhVQvbDK0bF/",
      "type": "REELS",
-     "views": 2413,
-     "reach": 1895,
-     "likes": 31,
+     "views": 2449,
+     "reach": 1928,
+     "likes": 32,
      "comments": 2,
      "shares": 2,
      "saves": 6,
-     "avg_watch_s": 15.1
+     "avg_watch_s": 15.2
     },
     {
      "id": "17970153414038796",
@@ -444,8 +472,8 @@
      "title": "🎸 What is this called? — Music 🎹",
      "url": "https://www.instagram.com/reel/DhTAfl9hvuF/",
      "type": "REELS",
-     "views": 596,
-     "reach": 449,
+     "views": 621,
+     "reach": 471,
      "likes": 8,
      "comments": 0,
      "shares": 0,
@@ -458,13 +486,13 @@
      "title": "🦁 What is this called? — Zoo Animals 🦒",
      "url": "https://www.instagram.com/reel/DhSsASxvmpt/",
      "type": "REELS",
-     "views": 717,
-     "reach": 480,
-     "likes": 5,
+     "views": 748,
+     "reach": 497,
+     "likes": 6,
      "comments": 0,
      "shares": 7,
      "saves": 1,
-     "avg_watch_s": 23.1
+     "avg_watch_s": 23.8
     },
     {
      "id": "18143242723649827",
@@ -472,8 +500,8 @@
      "title": "⚽ What is this called? — Sports 🏆",
      "url": "https://www.instagram.com/reel/DhQbsvMuMEN/",
      "type": "REELS",
-     "views": 2573,
-     "reach": 2049,
+     "views": 2599,
+     "reach": 2066,
      "likes": 42,
      "comments": 0,
      "shares": 3,
@@ -486,13 +514,13 @@
      "title": "🖥️ What is this called? — Office 📎",
      "url": "https://www.instagram.com/reel/DhQHGQyBXDQ/",
      "type": "REELS",
-     "views": 1837,
-     "reach": 1470,
+     "views": 1857,
+     "reach": 1489,
      "likes": 16,
      "comments": 0,
      "shares": 2,
      "saves": 6,
-     "avg_watch_s": 14.4
+     "avg_watch_s": 14.5
     },
     {
      "id": "18005287935031776",
@@ -500,13 +528,13 @@
      "title": "🌈 What is this called? Nature words in English! 🌳",
      "url": "https://www.instagram.com/reel/DhN2592AI51/",
      "type": "REELS",
-     "views": 6211,
-     "reach": 4534,
-     "likes": 107,
+     "views": 6265,
+     "reach": 4567,
+     "likes": 112,
      "comments": 2,
      "shares": 12,
-     "saves": 38,
-     "avg_watch_s": 21.9
+     "saves": 39,
+     "avg_watch_s": 22.0
     },
     {
      "id": "18146662219622045",
@@ -514,13 +542,13 @@
      "title": "🍕 What is this called? Everyday food in English! 🥪",
      "url": "https://www.instagram.com/reel/DhNiXMzIRIE/",
      "type": "REELS",
-     "views": 3551,
-     "reach": 2464,
-     "likes": 73,
+     "views": 3573,
+     "reach": 2484,
+     "likes": 74,
      "comments": 0,
      "shares": 2,
      "saves": 9,
-     "avg_watch_s": 21.8
+     "avg_watch_s": 21.9
     },
     {
      "id": "18006629988007999",
@@ -528,8 +556,8 @@
      "title": "🔨🪛 What is this called? Tools edition!",
      "url": "https://www.instagram.com/reel/DhLSG9VBaF8/",
      "type": "REELS",
-     "views": 2944,
-     "reach": 2325,
+     "views": 2961,
+     "reach": 2347,
      "likes": 47,
      "comments": 0,
      "shares": 7,
@@ -542,9 +570,9 @@
      "title": "✏️🎒 What is this called? School Supplies edition!",
      "url": "https://www.instagram.com/reel/DhK9gxdCNmq/",
      "type": "REELS",
-     "views": 2755,
-     "reach": 2104,
-     "likes": 30,
+     "views": 2772,
+     "reach": 2118,
+     "likes": 31,
      "comments": 0,
      "shares": 1,
      "saves": 9,
@@ -556,13 +584,13 @@
      "title": "🛋️🪑 What is this called? — Furniture",
      "url": "https://www.instagram.com/reel/DhItUDwhT9U/",
      "type": "REELS",
-     "views": 2519,
-     "reach": 1842,
-     "likes": 43,
+     "views": 2534,
+     "reach": 1847,
+     "likes": 44,
      "comments": 0,
      "shares": 6,
      "saves": 10,
-     "avg_watch_s": 18.7
+     "avg_watch_s": 18.8
     },
     {
      "id": "18353930812254697",
@@ -570,13 +598,13 @@
      "title": "🚗✈️ What is this called? — Transport",
      "url": "https://www.instagram.com/reel/DhIYtl3BxyS/",
      "type": "REELS",
-     "views": 2169,
-     "reach": 1634,
-     "likes": 37,
+     "views": 2187,
+     "reach": 1648,
+     "likes": 38,
      "comments": 0,
      "shares": 1,
      "saves": 4,
-     "avg_watch_s": 18.7
+     "avg_watch_s": 18.8
     },
     {
      "id": "18086991893726329",
@@ -584,8 +612,8 @@
      "title": "Subscribe for more @machovee_eng #learnenglish",
      "url": "https://www.instagram.com/p/DhIOo8EIaXu/",
      "type": "FEED",
-     "views": 243,
-     "reach": 136,
+     "views": 249,
+     "reach": 139,
      "likes": 1,
      "comments": 0,
      "shares": 0,
@@ -598,13 +626,13 @@
      "title": "🐄 What is this called? Farm Animals edition!",
      "url": "https://www.instagram.com/reel/DhGIn01hKAV/",
      "type": "REELS",
-     "views": 986,
-     "reach": 631,
-     "likes": 15,
+     "views": 1007,
+     "reach": 646,
+     "likes": 16,
      "comments": 0,
      "shares": 2,
      "saves": 4,
-     "avg_watch_s": 29.2
+     "avg_watch_s": 29.1
     },
     {
      "id": "18118422794127979",
@@ -612,12 +640,12 @@
      "title": "🥕 What is this called? Vegetables edition!",
      "url": "https://www.instagram.com/reel/DhFz6_SOH1a/",
      "type": "REELS",
-     "views": 231788,
-     "reach": 165818,
-     "likes": 4116,
+     "views": 242392,
+     "reach": 173234,
+     "likes": 4316,
      "comments": 7,
-     "shares": 398,
-     "saves": 801,
+     "shares": 416,
+     "saves": 824,
      "avg_watch_s": 22.5
     },
     {
@@ -626,9 +654,9 @@
      "title": "👕 What is this called? Clothes edition!",
      "url": "https://www.instagram.com/reel/DhDjucCBkN_/",
      "type": "REELS",
-     "views": 2205,
-     "reach": 1606,
-     "likes": 23,
+     "views": 2218,
+     "reach": 1621,
+     "likes": 24,
      "comments": 0,
      "shares": 3,
      "saves": 12,
@@ -640,9 +668,9 @@
      "title": "🍳 What is this called? Kitchen edition!",
      "url": "https://www.instagram.com/reel/DhDPIKziTbH/",
      "type": "REELS",
-     "views": 2103,
-     "reach": 1625,
-     "likes": 28,
+     "views": 2113,
+     "reach": 1633,
+     "likes": 29,
      "comments": 0,
      "shares": 2,
      "saves": 10,
@@ -654,9 +682,9 @@
      "title": "🛁🪥🧼 What is this called? — Bathroom",
      "url": "https://www.instagram.com/reel/DhA-7ecMx6J/",
      "type": "REELS",
-     "views": 2469,
-     "reach": 1782,
-     "likes": 35,
+     "views": 2483,
+     "reach": 1784,
+     "likes": 36,
      "comments": 0,
      "shares": 4,
      "saves": 12,
@@ -668,13 +696,13 @@
      "title": "🍎🍌🍊 What is this called? — Fruits",
      "url": "https://www.instagram.com/reel/DhAqU-oR3xp/",
      "type": "REELS",
-     "views": 2318,
-     "reach": 1569,
-     "likes": 46,
+     "views": 2328,
+     "reach": 1578,
+     "likes": 47,
      "comments": 0,
      "shares": 3,
      "saves": 9,
-     "avg_watch_s": 23.2
+     "avg_watch_s": 23.3
     },
     {
      "id": "18094102061279595",
@@ -682,8 +710,8 @@
      "title": "🍳 What is this called? Kitchen tools in English! 🥄",
      "url": "https://www.instagram.com/reel/Dg-mzzfBU9O/",
      "type": "REELS",
-     "views": 1969,
-     "reach": 1450,
+     "views": 1979,
+     "reach": 1456,
      "likes": 20,
      "comments": 0,
      "shares": 7,
@@ -696,13 +724,13 @@
      "title": "🐦 What is this called? Birds in English! 🦜",
      "url": "https://www.instagram.com/reel/Dg-aLhfhRRa/",
      "type": "REELS",
-     "views": 1680,
-     "reach": 1334,
-     "likes": 25,
+     "views": 1692,
+     "reach": 1344,
+     "likes": 26,
      "comments": 0,
      "shares": 7,
      "saves": 9,
-     "avg_watch_s": 13.7
+     "avg_watch_s": 13.6
     },
     {
      "id": "18131358304857786",
@@ -710,13 +738,13 @@
      "title": "🌶️ What is this called? Spices in English! 🫚",
      "url": "https://www.instagram.com/reel/Dg-FiRqBoac/",
      "type": "REELS",
-     "views": 2540,
-     "reach": 1837,
-     "likes": 57,
+     "views": 2551,
+     "reach": 1850,
+     "likes": 58,
      "comments": 0,
      "shares": 11,
      "saves": 40,
-     "avg_watch_s": 20.2
+     "avg_watch_s": 20.1
     },
     {
      "id": "18113132876622939",
@@ -724,8 +752,8 @@
      "title": "🧹 What is this called? Cleaning & laundry in English! 🧺",
      "url": "https://www.instagram.com/reel/Dg71Vi9uLyM/",
      "type": "REELS",
-     "views": 1467,
-     "reach": 1148,
+     "views": 1471,
+     "reach": 1150,
      "likes": 22,
      "comments": 0,
      "shares": 1,
@@ -738,13 +766,13 @@
      "title": "🥜 What is this called? Nuts & seeds in English! 🌰",
      "url": "https://www.instagram.com/reel/Dg7gvTAhCsj/",
      "type": "REELS",
-     "views": 3049,
-     "reach": 2135,
-     "likes": 79,
+     "views": 3079,
+     "reach": 2149,
+     "likes": 84,
      "comments": 0,
-     "shares": 11,
-     "saves": 42,
-     "avg_watch_s": 23.0
+     "shares": 12,
+     "saves": 43,
+     "avg_watch_s": 23.1
     },
     {
      "id": "17881626255572908",
@@ -752,8 +780,8 @@
      "title": "🏛️ What is this called? Buildings & landmarks in English! 🗼",
      "url": "https://www.instagram.com/reel/Dg5QjIOCeKy/",
      "type": "REELS",
-     "views": 1623,
-     "reach": 1267,
+     "views": 1629,
+     "reach": 1271,
      "likes": 23,
      "comments": 0,
      "shares": 3,
@@ -766,13 +794,13 @@
      "title": "🛋️ What is this called? Furniture in English! 🪑",
      "url": "https://www.instagram.com/reel/Dg5C0DogpNt/",
      "type": "REELS",
-     "views": 1648,
-     "reach": 1299,
+     "views": 1652,
+     "reach": 1301,
      "likes": 25,
      "comments": 0,
      "shares": 5,
      "saves": 9,
-     "avg_watch_s": 16.2
+     "avg_watch_s": 16.1
     },
     {
      "id": "18118612796128949",
@@ -780,8 +808,8 @@
      "title": "🥹 What is this called? Feelings & faces in English! 😤",
      "url": "https://www.instagram.com/reel/Dg25gCvpg7b/",
      "type": "REELS",
-     "views": 1545,
-     "reach": 1330,
+     "views": 1549,
+     "reach": 1334,
      "likes": 22,
      "comments": 0,
      "shares": 5,
@@ -794,8 +822,8 @@
      "title": "🐔 What is this called? Animals & animal parts in English! 🐾",
      "url": "https://www.instagram.com/reel/Dg2eG2dKnc9/",
      "type": "REELS",
-     "views": 1454,
-     "reach": 1272,
+     "views": 1458,
+     "reach": 1276,
      "likes": 15,
      "comments": 0,
      "shares": 0,
@@ -808,12 +836,12 @@
      "title": "🃏 What is this called? Cards & lucky charms in English! 🧿",
      "url": "https://www.instagram.com/reel/Dg0UsIOB_oU/",
      "type": "REELS",
-     "views": 1549,
-     "reach": 1330,
+     "views": 1554,
+     "reach": 1334,
      "likes": 18,
      "comments": 0,
      "shares": 1,
-     "saves": 10,
+     "saves": 11,
      "avg_watch_s": 12.9
     },
     {
@@ -822,8 +850,8 @@
      "title": "🎹 What is this called? Music & sound in English! 🔊",
      "url": "https://www.instagram.com/reel/Dgz5ODkTg3F/",
      "type": "REELS",
-     "views": 1487,
-     "reach": 1279,
+     "views": 1490,
+     "reach": 1282,
      "likes": 23,
      "comments": 0,
      "shares": 1,
@@ -836,13 +864,13 @@
      "title": "🌱 What is this called? Garden tools in English! 🧑‍🌾",
      "url": "https://www.instagram.com/reel/Dgx_4JoBmkM/",
      "type": "REELS",
-     "views": 1637,
-     "reach": 1297,
+     "views": 1641,
+     "reach": 1301,
      "likes": 43,
      "comments": 0,
      "shares": 9,
      "saves": 39,
-     "avg_watch_s": 15.5
+     "avg_watch_s": 15.4
     },
     {
      "id": "18042320417894442",
@@ -850,13 +878,13 @@
      "title": "⬆️ What is this called? Directions & arrows in English! 🔄",
      "url": "https://www.instagram.com/reel/DgxiKNjzxk-/",
      "type": "REELS",
-     "views": 1492,
-     "reach": 1193,
+     "views": 1495,
+     "reach": 1196,
      "likes": 24,
      "comments": 2,
      "shares": 1,
      "saves": 9,
-     "avg_watch_s": 17.0
+     "avg_watch_s": 16.9
     },
     {
      "id": "17983176350918963",
@@ -864,8 +892,8 @@
      "title": "👂 /ɪ/ – /iː/ – /aɪ/: hitters, heaters, hiders! Can you hear the difference? 🔥",
      "url": "https://www.instagram.com/reel/DgxUdf9xQIk/",
      "type": "REELS",
-     "views": 383,
-     "reach": 343,
+     "views": 387,
+     "reach": 346,
      "likes": 6,
      "comments": 0,
      "shares": 0,
@@ -878,8 +906,8 @@
      "title": "📅 Tue., Wed., Thu., Fri., Sat., Sun., wk., yr. — do you know them all? 🌮⚡🪐",
      "url": "https://www.instagram.com/reel/Dgw_081hpvu/",
      "type": "REELS",
-     "views": 348,
-     "reach": 288,
+     "views": 350,
+     "reach": 291,
      "likes": 1,
      "comments": 0,
      "shares": 1,
@@ -892,8 +920,8 @@
      "title": "🐝 bees, biz, buzz, bars, bears, beers, bows, buys, boys — same B_Z, different vowels! 🎧",
      "url": "https://www.instagram.com/reel/DgwrS0ghj53/",
      "type": "REELS",
-     "views": 347,
-     "reach": 317,
+     "views": 349,
+     "reach": 320,
      "likes": 3,
      "comments": 0,
      "shares": 0,
@@ -906,8 +934,8 @@
      "title": "🙋 What is this called? Body language in English! 🤷",
      "url": "https://www.instagram.com/reel/DgwWu2FhiqV/",
      "type": "REELS",
-     "views": 1313,
-     "reach": 1131,
+     "views": 1315,
+     "reach": 1134,
      "likes": 15,
      "comments": 0,
      "shares": 3,
@@ -920,8 +948,8 @@
      "title": "🚗 What is this called? Vehicles in English, part 3 🇺🇸",
      "url": "https://www.instagram.com/reel/Dgu9eH9B_3s/",
      "type": "REELS",
-     "views": 1338,
-     "reach": 1131,
+     "views": 1340,
+     "reach": 1133,
      "likes": 20,
      "comments": 0,
      "shares": 2,
@@ -934,8 +962,8 @@
      "title": "👂 /ɪ/ vs /iː/ vs /aɪ/ — can you hear the difference? 🇺🇸",
      "url": "https://www.instagram.com/reel/DguvvK_hobY/",
      "type": "REELS",
-     "views": 252,
-     "reach": 215,
+     "views": 254,
+     "reach": 217,
      "likes": 2,
      "comments": 0,
      "shares": 0,
@@ -948,8 +976,8 @@
      "title": "🎓 What does it stand for? 8 school & college abbreviations 🇺🇸",
      "url": "https://www.instagram.com/reel/DgubHPEiN66/",
      "type": "REELS",
-     "views": 384,
-     "reach": 333,
+     "views": 386,
+     "reach": 334,
      "likes": 3,
      "comments": 0,
      "shares": 1,
@@ -962,8 +990,8 @@
      "title": "🗣️ Minimal pairs: H_K 🇺🇸",
      "url": "https://www.instagram.com/reel/DguGblEtlzf/",
      "type": "REELS",
-     "views": 300,
-     "reach": 261,
+     "views": 302,
+     "reach": 263,
      "likes": 2,
      "comments": 0,
      "shares": 0,
@@ -976,8 +1004,8 @@
      "title": "🌙 What is this called? Moon phases in English 🇺🇸",
      "url": "https://www.instagram.com/reel/Dgtx1WGuin_/",
      "type": "REELS",
-     "views": 392,
-     "reach": 334,
+     "views": 394,
+     "reach": 336,
      "likes": 11,
      "comments": 0,
      "shares": 0,
@@ -990,8 +1018,8 @@
      "title": "😋 What is this called? Funny faces in English, part 2 🇺🇸",
      "url": "https://www.instagram.com/reel/DgsYkVhBpur/",
      "type": "REELS",
-     "views": 1272,
-     "reach": 1114,
+     "views": 1275,
+     "reach": 1117,
      "likes": 12,
      "comments": 0,
      "shares": 0,
@@ -1004,8 +1032,8 @@
      "title": "👂 /ɪ/ vs /iː/ vs /aɪ/ — can you hear the difference? 🇺🇸",
      "url": "https://www.instagram.com/reel/DgsK1efyAY7/",
      "type": "REELS",
-     "views": 260,
-     "reach": 228,
+     "views": 262,
+     "reach": 229,
      "likes": 9,
      "comments": 0,
      "shares": 1,
@@ -1018,8 +1046,8 @@
      "title": "🏙️ What does it stand for? 8 US address abbreviations 🇺🇸",
      "url": "https://www.instagram.com/reel/Dgr2PDiMiaO/",
      "type": "REELS",
-     "views": 457,
-     "reach": 374,
+     "views": 458,
+     "reach": 375,
      "likes": 5,
      "comments": 0,
      "shares": 0,
@@ -1032,8 +1060,8 @@
      "title": "🗣️ Minimal pairs: ST_K 🇺🇸",
      "url": "https://www.instagram.com/reel/Dgrhot5xTiD/",
      "type": "REELS",
-     "views": 480,
-     "reach": 419,
+     "views": 481,
+     "reach": 420,
      "likes": 12,
      "comments": 0,
      "shares": 0,
@@ -1046,7 +1074,7 @@
      "title": "🏆 What is this called? Prizes & winning in English 🇺🇸",
      "url": "https://www.instagram.com/reel/DgrNCdeKqUu/",
      "type": "REELS",
-     "views": 1354,
+     "views": 1355,
      "reach": 1085,
      "likes": 13,
      "comments": 0,
@@ -1060,8 +1088,8 @@
      "title": "♈ What is this called? The 12 zodiac signs in English 🇺🇸",
      "url": "https://www.instagram.com/reel/DgpzxgKOU71/",
      "type": "REELS",
-     "views": 1320,
-     "reach": 1053,
+     "views": 1321,
+     "reach": 1054,
      "likes": 19,
      "comments": 0,
      "shares": 0,
@@ -1074,13 +1102,13 @@
      "title": "🏆 What does it stand for? 8 sports abbreviations 🇺🇸",
      "url": "https://www.instagram.com/reel/DgpRcdMht8E/",
      "type": "REELS",
-     "views": 295,
-     "reach": 237,
+     "views": 296,
+     "reach": 238,
      "likes": 4,
      "comments": 0,
      "shares": 0,
      "saves": 2,
-     "avg_watch_s": 10.2
+     "avg_watch_s": 10.1
     },
     {
      "id": "17909563701671431",
@@ -1088,8 +1116,8 @@
      "title": "🗣️ Minimal pairs: W_ND 🇺🇸",
      "url": "https://www.instagram.com/reel/Dgo82XOx9su/",
      "type": "REELS",
-     "views": 308,
-     "reach": 269,
+     "views": 309,
+     "reach": 270,
      "likes": 6,
      "comments": 0,
      "shares": 0,
@@ -1102,7 +1130,7 @@
      "title": "🤨 What is this called? Feelings in English, part 4 🇺🇸",
      "url": "https://www.instagram.com/reel/DgooPnSK1r_/",
      "type": "REELS",
-     "views": 1013,
+     "views": 1014,
      "reach": 866,
      "likes": 23,
      "comments": 0,
@@ -1116,13 +1144,13 @@
      "title": "🛗 What is this called? Everyday things in English 🇺🇸",
      "url": "https://www.instagram.com/reel/DgnO-s1tN3R/",
      "type": "REELS",
-     "views": 1420,
-     "reach": 1157,
+     "views": 1421,
+     "reach": 1159,
      "likes": 18,
      "comments": 0,
      "shares": 5,
      "saves": 7,
-     "avg_watch_s": 15.5
+     "avg_watch_s": 15.4
     },
     {
      "id": "18160653304524747",
@@ -1130,8 +1158,8 @@
      "title": "👂 /ɪ/ vs /iː/ vs /aɪ/ — can you hear the difference? 🇺🇸",
      "url": "https://www.instagram.com/reel/DgnBPynBTR3/",
      "type": "REELS",
-     "views": 537,
-     "reach": 474,
+     "views": 538,
+     "reach": 475,
      "likes": 8,
      "comments": 0,
      "shares": 1,
@@ -1144,8 +1172,8 @@
      "title": "🗺️ What does it stand for? 8 US state abbreviations 🇺🇸",
      "url": "https://www.instagram.com/reel/DgmspaqBwz_/",
      "type": "REELS",
-     "views": 1397,
-     "reach": 1122,
+     "views": 1399,
+     "reach": 1124,
      "likes": 23,
      "comments": 0,
      "shares": 1,
@@ -1158,8 +1186,8 @@
      "title": "🗣️ Minimal pairs: M_K 🇺🇸",
      "url": "https://www.instagram.com/reel/DgmYC57O4xv/",
      "type": "REELS",
-     "views": 277,
-     "reach": 233,
+     "views": 278,
+     "reach": 234,
      "likes": 3,
      "comments": 0,
      "shares": 0,
@@ -1172,7 +1200,7 @@
      "title": "😮‍💨 What is this called? Feelings in English, part 3 🇺🇸",
      "url": "https://www.instagram.com/reel/DgmDcqosUuc/",
      "type": "REELS",
-     "views": 1470,
+     "views": 1471,
      "reach": 1216,
      "likes": 31,
      "comments": 12,
@@ -1186,13 +1214,13 @@
      "title": "🫙 What is this called? Containers in English 🇺🇸",
      "url": "https://www.instagram.com/reel/DgkqSEKCcDQ/",
      "type": "REELS",
-     "views": 1487,
+     "views": 1488,
      "reach": 1214,
      "likes": 25,
      "comments": 0,
      "shares": 1,
      "saves": 7,
-     "avg_watch_s": 14.6
+     "avg_watch_s": 14.5
     },
     {
      "id": "18667159834061438",
@@ -1200,8 +1228,8 @@
      "title": "👂 /ɪ/ vs /iː/ vs /aɪ/ — can you hear the difference? 🇺🇸",
      "url": "https://www.instagram.com/reel/Dgkce_BPW0E/",
      "type": "REELS",
-     "views": 706,
-     "reach": 612,
+     "views": 707,
+     "reach": 613,
      "likes": 19,
      "comments": 0,
      "shares": 3,
@@ -1214,8 +1242,8 @@
      "title": "💬 What does it stand for? 8 tech abbreviations in English 🇺🇸",
      "url": "https://www.instagram.com/reel/DgkH2eWvs2-/",
      "type": "REELS",
-     "views": 635,
-     "reach": 518,
+     "views": 636,
+     "reach": 520,
      "likes": 10,
      "comments": 0,
      "shares": 2,
@@ -1228,8 +1256,8 @@
      "title": "🗣️ Minimal pairs: P_R 🇺🇸",
      "url": "https://www.instagram.com/reel/DgjzQMANbDI/",
      "type": "REELS",
-     "views": 814,
-     "reach": 744,
+     "views": 815,
+     "reach": 745,
      "likes": 15,
      "comments": 0,
      "shares": 0,
@@ -1242,13 +1270,13 @@
      "title": "🚸 What is this called? Public signs in English 🇺🇸",
      "url": "https://www.instagram.com/reel/Dgjep6uo9ze/",
      "type": "REELS",
-     "views": 1407,
-     "reach": 1164,
+     "views": 1408,
+     "reach": 1166,
      "likes": 27,
      "comments": 0,
      "shares": 1,
      "saves": 13,
-     "avg_watch_s": 14.5
+     "avg_watch_s": 14.4
     },
     {
      "id": "17882349294633638",
@@ -1256,8 +1284,8 @@
      "title": "🤒 What is this called? Health words in English 🇺🇸",
      "url": "https://www.instagram.com/reel/DgiFfkKiqKo/",
      "type": "REELS",
-     "views": 1292,
-     "reach": 1085,
+     "views": 1293,
+     "reach": 1086,
      "likes": 11,
      "comments": 0,
      "shares": 5,
@@ -1270,8 +1298,8 @@
      "title": "👂 /ɪ/ vs /iː/ vs /aɪ/ — can you hear the difference? 🇺🇸",
      "url": "https://www.instagram.com/reel/Dgh3vQ1KfQ_/",
      "type": "REELS",
-     "views": 243,
-     "reach": 205,
+     "views": 244,
+     "reach": 206,
      "likes": 4,
      "comments": 0,
      "shares": 0,
@@ -1284,13 +1312,13 @@
      "title": "💬 What does it stand for? 8 abbreviations in English 🇺🇸",
      "url": "https://www.instagram.com/reel/DghjIAiTytx/",
      "type": "REELS",
-     "views": 428,
-     "reach": 333,
+     "views": 429,
+     "reach": 334,
      "likes": 6,
      "comments": 0,
      "shares": 1,
      "saves": 3,
-     "avg_watch_s": 8.9
+     "avg_watch_s": 8.8
     },
     {
      "id": "17917882062513477",
@@ -1298,8 +1326,8 @@
      "title": "🗣️ Minimal pairs: M_L 🇺🇸",
      "url": "https://www.instagram.com/reel/DghOiK3OYSn/",
      "type": "REELS",
-     "views": 215,
-     "reach": 194,
+     "views": 216,
+     "reach": 195,
      "likes": 0,
      "comments": 0,
      "shares": 0,
@@ -1312,13 +1340,13 @@
      "title": "💘 What is this called? Love & hearts in English 🇺🇸",
      "url": "https://www.instagram.com/reel/Dgg526Ltqvq/",
      "type": "REELS",
-     "views": 1344,
-     "reach": 1141,
+     "views": 1346,
+     "reach": 1145,
      "likes": 17,
      "comments": 0,
      "shares": 4,
      "saves": 18,
-     "avg_watch_s": 12.8
+     "avg_watch_s": 12.7
     },
     {
      "id": "18098149760671525",
@@ -1326,8 +1354,8 @@
      "title": "✋ What is this called? Hands & fingers in English 🇺🇸",
      "url": "https://www.instagram.com/reel/Dgfgl7JPDIV/",
      "type": "REELS",
-     "views": 1274,
-     "reach": 1079,
+     "views": 1278,
+     "reach": 1081,
      "likes": 4,
      "comments": 0,
      "shares": 1,
@@ -1627,34 +1655,6 @@
      "shares": 3,
      "saves": 5,
      "avg_watch_s": 20.2
-    },
-    {
-     "id": "18385207672238102",
-     "time": "2026-11-04T08:17:24+0000",
-     "title": "How many did you guess? 🤔",
-     "url": "https://www.instagram.com/reel/DfUAfZZMQwE/",
-     "type": "REELS",
-     "views": 2598,
-     "reach": 1905,
-     "likes": 54,
-     "comments": 0,
-     "shares": 1,
-     "saves": 8,
-     "avg_watch_s": 23.5
-    },
-    {
-     "id": "17919179868463643",
-     "time": "2026-11-03T17:55:38+0000",
-     "title": "How many did you guess? 🤔",
-     "url": "https://www.instagram.com/reel/DfSd2d9sv2e/",
-     "type": "REELS",
-     "views": 1672,
-     "reach": 1301,
-     "likes": 17,
-     "comments": 0,
-     "shares": 0,
-     "saves": 5,
-     "avg_watch_s": 14.0
     }
    ],
    "notes": []
@@ -1662,24 +1662,52 @@
   "facebook": {
    "account": {
     "username": "Machovee English 1",
-    "followers": 35,
-    "likes": 35,
+    "followers": 37,
+    "likes": 37,
     "url": "https://www.facebook.com/1547560105099128"
    },
    "posts": [
+    {
+     "id": "1878865233316749",
+     "time": "2026-12-28T16:01:38+0000",
+     "title": "🌲 Forest Animals — What is this called? 🇺🇸",
+     "url": "https://www.facebook.com/reel/1878865233316749/",
+     "type": "REELS",
+     "views": 234,
+     "reach": null,
+     "likes": 3,
+     "comments": null,
+     "shares": null,
+     "saves": null,
+     "avg_watch_s": 7.0
+    },
+    {
+     "id": "1724990405646267",
+     "time": "2026-12-28T13:01:20+0000",
+     "title": "🍭 Sweets — What is this called? 🇺🇸",
+     "url": "https://www.facebook.com/reel/1724990405646267/",
+     "type": "REELS",
+     "views": 195,
+     "reach": null,
+     "likes": 0,
+     "comments": null,
+     "shares": null,
+     "saves": null,
+     "avg_watch_s": 6.0
+    },
     {
      "id": "1596580770195987",
      "time": "2026-12-28T10:01:51+0000",
      "title": "☀️ Morning routine — What am I doing? 🇺🇸",
      "url": "https://www.facebook.com/reel/1596580770195987/",
      "type": "REELS",
-     "views": 17,
+     "views": 187,
      "reach": null,
-     "likes": 0,
+     "likes": 2,
      "comments": null,
      "shares": null,
      "saves": null,
-     "avg_watch_s": 10.4
+     "avg_watch_s": 9.7
     },
     {
      "id": "4733984273488238",
@@ -1687,7 +1715,7 @@
      "title": "🛏️ What is this called? — Bedroom 🌙",
      "url": "https://www.facebook.com/reel/4733984273488238/",
      "type": "REELS",
-     "views": 210,
+     "views": 211,
      "reach": null,
      "likes": 0,
      "comments": null,
@@ -1701,7 +1729,7 @@
      "title": "🌊 What is this called? — Sea Animals 🐬",
      "url": "https://www.facebook.com/reel/1039856439199755/",
      "type": "REELS",
-     "views": 190,
+     "views": 191,
      "reach": null,
      "likes": 1,
      "comments": null,
@@ -1729,7 +1757,7 @@
      "title": "🌷 What is this called? Garden words in English 🏡",
      "url": "https://www.facebook.com/reel/1910316603458590/",
      "type": "REELS",
-     "views": 5023,
+     "views": 5027,
      "reach": null,
      "likes": 14,
      "comments": null,
@@ -1757,7 +1785,7 @@
      "title": "🧹 What am I doing? English verbs: cleaning the house 🏠",
      "url": "https://www.facebook.com/reel/1482522110104429/",
      "type": "REELS",
-     "views": 5559,
+     "views": 5566,
      "reach": null,
      "likes": 35,
      "comments": null,
@@ -1771,7 +1799,7 @@
      "title": "👜 What is this called? Accessories edition ⌚",
      "url": "https://www.facebook.com/reel/1552160717974182/",
      "type": "REELS",
-     "views": 178,
+     "views": 179,
      "reach": null,
      "likes": 1,
      "comments": null,
@@ -2011,7 +2039,7 @@
     "username": "machovee_eng",
     "followers": 3,
     "last_28d": {
-     "views": 30,
+     "views": 67,
      "likes": 1,
      "replies": 8,
      "reposts": 0,
@@ -2133,6 +2161,34 @@
     ]
    },
    "posts": [
+    {
+     "id": "17931221955450345",
+     "time": "2026-12-28T16:02:53+0000",
+     "title": "🌲 Forest Animals — What is this called? 🇺🇸",
+     "url": "https://www.threads.com/@machovee_eng/post/Dhf4rURhfyi",
+     "type": "VIDEO",
+     "views": 0,
+     "reach": null,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": null,
+     "avg_watch_s": null
+    },
+    {
+     "id": "18087813914416395",
+     "time": "2026-12-28T13:02:34+0000",
+     "title": "🍭 Sweets — What is this called? 🇺🇸",
+     "url": "https://www.threads.com/@machovee_eng/post/DhfkCn1B8NM",
+     "type": "VIDEO",
+     "views": 0,
+     "reach": null,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": null,
+     "avg_watch_s": null
+    },
     {
      "id": "17926736487234237",
      "time": "2026-12-28T10:03:39+0000",
@@ -3031,13 +3087,13 @@
    "title": "✋ What is this called? Hands & fingers in English 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 1274,
+     "views": 1278,
      "likes": 4,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dgfgl7JPDIV/"
     }
    },
-   "views": 1274,
+   "views": 1278,
    "likes": 4
   },
   {
@@ -3046,13 +3102,13 @@
    "title": "💘 What is this called? Love & hearts in English 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 1344,
+     "views": 1346,
      "likes": 17,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dgg526Ltqvq/"
     }
    },
-   "views": 1344,
+   "views": 1346,
    "likes": 17
   },
   {
@@ -3061,13 +3117,13 @@
    "title": "🗣️ Minimal pairs: M_L 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 215,
+     "views": 216,
      "likes": 0,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DghOiK3OYSn/"
     }
    },
-   "views": 215,
+   "views": 216,
    "likes": 0
   },
   {
@@ -3076,13 +3132,13 @@
    "title": "💬 What does it stand for? 8 abbreviations in English 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 428,
+     "views": 429,
      "likes": 6,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DghjIAiTytx/"
     }
    },
-   "views": 428,
+   "views": 429,
    "likes": 6
   },
   {
@@ -3091,13 +3147,13 @@
    "title": "👂 /ɪ/ vs /iː/ vs /aɪ/ — can you hear the difference? 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 243,
+     "views": 244,
      "likes": 4,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dgh3vQ1KfQ_/"
     }
    },
-   "views": 243,
+   "views": 244,
    "likes": 4
   },
   {
@@ -3106,13 +3162,13 @@
    "title": "🤒 What is this called? Health words in English 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 1292,
+     "views": 1293,
      "likes": 11,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DgiFfkKiqKo/"
     }
    },
-   "views": 1292,
+   "views": 1293,
    "likes": 11
   },
   {
@@ -3121,13 +3177,13 @@
    "title": "🚸 What is this called? Public signs in English 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 1407,
+     "views": 1408,
      "likes": 27,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dgjep6uo9ze/"
     }
    },
-   "views": 1407,
+   "views": 1408,
    "likes": 27
   },
   {
@@ -3136,13 +3192,13 @@
    "title": "🗣️ Minimal pairs: P_R 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 814,
+     "views": 815,
      "likes": 15,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DgjzQMANbDI/"
     }
    },
-   "views": 814,
+   "views": 815,
    "likes": 15
   },
   {
@@ -3151,13 +3207,13 @@
    "title": "💬 What does it stand for? 8 tech abbreviations in English 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 635,
+     "views": 636,
      "likes": 10,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DgkH2eWvs2-/"
     }
    },
-   "views": 635,
+   "views": 636,
    "likes": 10
   },
   {
@@ -3166,13 +3222,13 @@
    "title": "👂 /ɪ/ vs /iː/ vs /aɪ/ — can you hear the difference? 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 706,
+     "views": 707,
      "likes": 19,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dgkce_BPW0E/"
     }
    },
-   "views": 706,
+   "views": 707,
    "likes": 19
   },
   {
@@ -3181,13 +3237,13 @@
    "title": "🫙 What is this called? Containers in English 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 1487,
+     "views": 1488,
      "likes": 25,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DgkqSEKCcDQ/"
     }
    },
-   "views": 1487,
+   "views": 1488,
    "likes": 25
   },
   {
@@ -3196,13 +3252,13 @@
    "title": "😮‍💨 What is this called? Feelings in English, part 3 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 1470,
+     "views": 1471,
      "likes": 31,
      "comments": 12,
      "url": "https://www.instagram.com/reel/DgmDcqosUuc/"
     }
    },
-   "views": 1470,
+   "views": 1471,
    "likes": 31
   },
   {
@@ -3211,13 +3267,13 @@
    "title": "🗣️ Minimal pairs: M_K 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 277,
+     "views": 278,
      "likes": 3,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DgmYC57O4xv/"
     }
    },
-   "views": 277,
+   "views": 278,
    "likes": 3
   },
   {
@@ -3226,13 +3282,13 @@
    "title": "🗺️ What does it stand for? 8 US state abbreviations 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 1397,
+     "views": 1399,
      "likes": 23,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DgmspaqBwz_/"
     }
    },
-   "views": 1397,
+   "views": 1399,
    "likes": 23
   },
   {
@@ -3241,13 +3297,13 @@
    "title": "👂 /ɪ/ vs /iː/ vs /aɪ/ — can you hear the difference? 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 537,
+     "views": 538,
      "likes": 8,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DgnBPynBTR3/"
     }
    },
-   "views": 537,
+   "views": 538,
    "likes": 8
   },
   {
@@ -3256,13 +3312,13 @@
    "title": "🛗 What is this called? Everyday things in English 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 1420,
+     "views": 1421,
      "likes": 18,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DgnO-s1tN3R/"
     }
    },
-   "views": 1420,
+   "views": 1421,
    "likes": 18
   },
   {
@@ -3271,13 +3327,13 @@
    "title": "🤨 What is this called? Feelings in English, part 4 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 1013,
+     "views": 1014,
      "likes": 23,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DgooPnSK1r_/"
     }
    },
-   "views": 1013,
+   "views": 1014,
    "likes": 23
   },
   {
@@ -3286,13 +3342,13 @@
    "title": "🗣️ Minimal pairs: W_ND 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 308,
+     "views": 309,
      "likes": 6,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dgo82XOx9su/"
     }
    },
-   "views": 308,
+   "views": 309,
    "likes": 6
   },
   {
@@ -3301,13 +3357,13 @@
    "title": "🏆 What does it stand for? 8 sports abbreviations 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 295,
+     "views": 296,
      "likes": 4,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DgpRcdMht8E/"
     }
    },
-   "views": 295,
+   "views": 296,
    "likes": 4
   },
   {
@@ -3316,13 +3372,13 @@
    "title": "♈ What is this called? The 12 zodiac signs in English 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 1320,
+     "views": 1321,
      "likes": 19,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DgpzxgKOU71/"
     }
    },
-   "views": 1320,
+   "views": 1321,
    "likes": 19
   },
   {
@@ -3331,13 +3387,13 @@
    "title": "🏆 What is this called? Prizes & winning in English 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 1354,
+     "views": 1355,
      "likes": 13,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DgrNCdeKqUu/"
     }
    },
-   "views": 1354,
+   "views": 1355,
    "likes": 13
   },
   {
@@ -3346,13 +3402,13 @@
    "title": "🗣️ Minimal pairs: ST_K 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 480,
+     "views": 481,
      "likes": 12,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dgrhot5xTiD/"
     }
    },
-   "views": 480,
+   "views": 481,
    "likes": 12
   },
   {
@@ -3361,13 +3417,13 @@
    "title": "🏙️ What does it stand for? 8 US address abbreviations 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 457,
+     "views": 458,
      "likes": 5,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dgr2PDiMiaO/"
     }
    },
-   "views": 457,
+   "views": 458,
    "likes": 5
   },
   {
@@ -3376,13 +3432,13 @@
    "title": "👂 /ɪ/ vs /iː/ vs /aɪ/ — can you hear the difference? 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 260,
+     "views": 262,
      "likes": 9,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DgsK1efyAY7/"
     }
    },
-   "views": 260,
+   "views": 262,
    "likes": 9
   },
   {
@@ -3391,13 +3447,13 @@
    "title": "😋 What is this called? Funny faces in English, part 2 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 1272,
+     "views": 1275,
      "likes": 12,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DgsYkVhBpur/"
     }
    },
-   "views": 1272,
+   "views": 1275,
    "likes": 12
   },
   {
@@ -3406,13 +3462,13 @@
    "title": "🌙 What is this called? Moon phases in English 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 392,
+     "views": 394,
      "likes": 11,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dgtx1WGuin_/"
     }
    },
-   "views": 392,
+   "views": 394,
    "likes": 11
   },
   {
@@ -3421,13 +3477,13 @@
    "title": "🗣️ Minimal pairs: H_K 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 300,
+     "views": 302,
      "likes": 2,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DguGblEtlzf/"
     }
    },
-   "views": 300,
+   "views": 302,
    "likes": 2
   },
   {
@@ -3436,13 +3492,13 @@
    "title": "🎓 What does it stand for? 8 school & college abbreviations 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 384,
+     "views": 386,
      "likes": 3,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DgubHPEiN66/"
     }
    },
-   "views": 384,
+   "views": 386,
    "likes": 3
   },
   {
@@ -3451,13 +3507,13 @@
    "title": "👂 /ɪ/ vs /iː/ vs /aɪ/ — can you hear the difference? 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 252,
+     "views": 254,
      "likes": 2,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DguvvK_hobY/"
     }
    },
-   "views": 252,
+   "views": 254,
    "likes": 2
   },
   {
@@ -3466,13 +3522,13 @@
    "title": "🚗 What is this called? Vehicles in English, part 3 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 1338,
+     "views": 1340,
      "likes": 20,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dgu9eH9B_3s/"
     }
    },
-   "views": 1338,
+   "views": 1340,
    "likes": 20
   },
   {
@@ -3481,13 +3537,13 @@
    "title": "🙋 What is this called? Body language in English! 🤷",
    "nets": {
     "instagram": {
-     "views": 1313,
+     "views": 1315,
      "likes": 15,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DgwWu2FhiqV/"
     }
    },
-   "views": 1313,
+   "views": 1315,
    "likes": 15
   },
   {
@@ -3496,13 +3552,13 @@
    "title": "🐝 bees, biz, buzz, bars, bears, beers, bows, buys, boys — same B_Z, different vowels! 🎧",
    "nets": {
     "instagram": {
-     "views": 347,
+     "views": 349,
      "likes": 3,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DgwrS0ghj53/"
     }
    },
-   "views": 347,
+   "views": 349,
    "likes": 3
   },
   {
@@ -3511,13 +3567,13 @@
    "title": "📅 Tue., Wed., Thu., Fri., Sat., Sun., wk., yr. — do you know them all? 🌮⚡🪐",
    "nets": {
     "instagram": {
-     "views": 348,
+     "views": 350,
      "likes": 1,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dgw_081hpvu/"
     }
    },
-   "views": 348,
+   "views": 350,
    "likes": 1
   },
   {
@@ -3526,13 +3582,13 @@
    "title": "👂 /ɪ/ – /iː/ – /aɪ/: hitters, heaters, hiders! Can you hear the difference? 🔥",
    "nets": {
     "instagram": {
-     "views": 383,
+     "views": 387,
      "likes": 6,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DgxUdf9xQIk/"
     }
    },
-   "views": 383,
+   "views": 387,
    "likes": 6
   },
   {
@@ -3541,13 +3597,13 @@
    "title": "⬆️ What is this called? Directions & arrows in English! 🔄",
    "nets": {
     "instagram": {
-     "views": 1492,
+     "views": 1495,
      "likes": 24,
      "comments": 2,
      "url": "https://www.instagram.com/reel/DgxiKNjzxk-/"
     }
    },
-   "views": 1492,
+   "views": 1495,
    "likes": 24
   },
   {
@@ -3556,13 +3612,13 @@
    "title": "🌱 What is this called? Garden tools in English! 🧑‍🌾",
    "nets": {
     "instagram": {
-     "views": 1637,
+     "views": 1641,
      "likes": 43,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dgx_4JoBmkM/"
     }
    },
-   "views": 1637,
+   "views": 1641,
    "likes": 43
   },
   {
@@ -3571,13 +3627,13 @@
    "title": "🎹 What is this called? Music & sound in English! 🔊",
    "nets": {
     "instagram": {
-     "views": 1487,
+     "views": 1490,
      "likes": 23,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dgz5ODkTg3F/"
     }
    },
-   "views": 1487,
+   "views": 1490,
    "likes": 23
   },
   {
@@ -3586,13 +3642,13 @@
    "title": "🃏 What is this called? Cards & lucky charms in English! 🧿",
    "nets": {
     "instagram": {
-     "views": 1549,
+     "views": 1554,
      "likes": 18,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dg0UsIOB_oU/"
     }
    },
-   "views": 1549,
+   "views": 1554,
    "likes": 18
   },
   {
@@ -3601,13 +3657,13 @@
    "title": "🐔 What is this called? Animals & animal parts in English! 🐾",
    "nets": {
     "instagram": {
-     "views": 1454,
+     "views": 1458,
      "likes": 15,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dg2eG2dKnc9/"
     }
    },
-   "views": 1454,
+   "views": 1458,
    "likes": 15
   },
   {
@@ -3616,13 +3672,13 @@
    "title": "🥹 What is this called? Feelings & faces in English! 😤",
    "nets": {
     "instagram": {
-     "views": 1545,
+     "views": 1549,
      "likes": 22,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dg25gCvpg7b/"
     }
    },
-   "views": 1545,
+   "views": 1549,
    "likes": 22
   },
   {
@@ -3631,13 +3687,13 @@
    "title": "🛋️ What is this called? Furniture in English! 🪑",
    "nets": {
     "instagram": {
-     "views": 1648,
+     "views": 1652,
      "likes": 25,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dg5C0DogpNt/"
     }
    },
-   "views": 1648,
+   "views": 1652,
    "likes": 25
   },
   {
@@ -3646,13 +3702,13 @@
    "title": "🏛️ What is this called? Buildings & landmarks in English! 🗼",
    "nets": {
     "instagram": {
-     "views": 1623,
+     "views": 1629,
      "likes": 23,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dg5QjIOCeKy/"
     }
    },
-   "views": 1623,
+   "views": 1629,
    "likes": 23
   },
   {
@@ -3661,14 +3717,14 @@
    "title": "🥜 What is this called? Nuts & seeds in English! 🌰",
    "nets": {
     "instagram": {
-     "views": 3049,
-     "likes": 79,
+     "views": 3079,
+     "likes": 84,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dg7gvTAhCsj/"
     }
    },
-   "views": 3049,
-   "likes": 79
+   "views": 3079,
+   "likes": 84
   },
   {
    "slug": "witc-cleaning-laundry-photos",
@@ -3676,13 +3732,13 @@
    "title": "🧹 What is this called? Cleaning & laundry in English! 🧺",
    "nets": {
     "instagram": {
-     "views": 1467,
+     "views": 1471,
      "likes": 22,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dg71Vi9uLyM/"
     }
    },
-   "views": 1467,
+   "views": 1471,
    "likes": 22
   },
   {
@@ -3691,14 +3747,14 @@
    "title": "🌶️ What is this called? Spices in English! 🫚",
    "nets": {
     "instagram": {
-     "views": 2540,
-     "likes": 57,
+     "views": 2551,
+     "likes": 58,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dg-FiRqBoac/"
     }
    },
-   "views": 2540,
-   "likes": 57
+   "views": 2551,
+   "likes": 58
   },
   {
    "slug": "witc-birds-photos",
@@ -3706,14 +3762,14 @@
    "title": "🐦 What is this called? Birds in English! 🦜",
    "nets": {
     "instagram": {
-     "views": 1680,
-     "likes": 25,
+     "views": 1692,
+     "likes": 26,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dg-aLhfhRRa/"
     }
    },
-   "views": 1680,
-   "likes": 25
+   "views": 1692,
+   "likes": 26
   },
   {
    "slug": "witc-kitchen-tools-photos",
@@ -3721,7 +3777,7 @@
    "title": "🍳 What is this called? Kitchen tools in English! 🥄",
    "nets": {
     "instagram": {
-     "views": 1969,
+     "views": 1979,
      "likes": 20,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dg-mzzfBU9O/"
@@ -3733,7 +3789,7 @@
      "url": "https://www.threads.com/@machovee_eng/post/Dg-m35iOtVQ"
     }
    },
-   "views": 1972,
+   "views": 1982,
    "likes": 20
   },
   {
@@ -3742,8 +3798,8 @@
    "title": "🍎🍌🍊 What is this called? — Fruits",
    "nets": {
     "instagram": {
-     "views": 2318,
-     "likes": 46,
+     "views": 2328,
+     "likes": 47,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DhAqU-oR3xp/"
     },
@@ -3754,8 +3810,8 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhAqccXqDAq"
     }
    },
-   "views": 2333,
-   "likes": 46
+   "views": 2343,
+   "likes": 47
   },
   {
    "slug": "witc-bathroom-photos",
@@ -3763,8 +3819,8 @@
    "title": "🛁🪥🧼 What is this called? — Bathroom",
    "nets": {
     "instagram": {
-     "views": 2469,
-     "likes": 35,
+     "views": 2483,
+     "likes": 36,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DhA-7ecMx6J/"
     },
@@ -3775,8 +3831,8 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhA_CqYv5AD"
     }
    },
-   "views": 2469,
-   "likes": 35
+   "views": 2483,
+   "likes": 36
   },
   {
    "slug": "witc-kitchen-photos",
@@ -3784,8 +3840,8 @@
    "title": "🍳 What is this called? Kitchen edition!",
    "nets": {
     "instagram": {
-     "views": 2103,
-     "likes": 28,
+     "views": 2113,
+     "likes": 29,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DhDPIKziTbH/"
     },
@@ -3796,8 +3852,8 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhDPPgTBPRA"
     }
    },
-   "views": 2105,
-   "likes": 28
+   "views": 2115,
+   "likes": 29
   },
   {
    "slug": "witc-clothes-photos",
@@ -3805,8 +3861,8 @@
    "title": "👕 What is this called? Clothes edition!",
    "nets": {
     "instagram": {
-     "views": 2205,
-     "likes": 23,
+     "views": 2218,
+     "likes": 24,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DhDjucCBkN_/"
     },
@@ -3817,8 +3873,8 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhDj1xbxs7T"
     }
    },
-   "views": 2211,
-   "likes": 23
+   "views": 2224,
+   "likes": 24
   },
   {
    "slug": "witc-vegetables-photos",
@@ -3826,8 +3882,8 @@
    "title": "🥕 What is this called? Vegetables edition!",
    "nets": {
     "instagram": {
-     "views": 231788,
-     "likes": 4116,
+     "views": 242392,
+     "likes": 4316,
      "comments": 7,
      "url": "https://www.instagram.com/reel/DhFz6_SOH1a/"
     },
@@ -3838,8 +3894,8 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhF0CJyhzeM"
     }
    },
-   "views": 231792,
-   "likes": 4116
+   "views": 242396,
+   "likes": 4316
   },
   {
    "slug": "witc-farm-animals-photos",
@@ -3847,8 +3903,8 @@
    "title": "🐄 What is this called? Farm Animals edition!",
    "nets": {
     "instagram": {
-     "views": 986,
-     "likes": 15,
+     "views": 1007,
+     "likes": 16,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DhGIn01hKAV/"
     },
@@ -3859,8 +3915,8 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhGIuzzBaCg"
     }
    },
-   "views": 992,
-   "likes": 15
+   "views": 1013,
+   "likes": 16
   },
   {
    "slug": "witc-transport-photos",
@@ -3868,8 +3924,8 @@
    "title": "🚗✈️ What is this called? — Transport",
    "nets": {
     "instagram": {
-     "views": 2169,
-     "likes": 37,
+     "views": 2187,
+     "likes": 38,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DhIYtl3BxyS/"
     },
@@ -3886,8 +3942,8 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhIY4giB9hX"
     }
    },
-   "views": 2170,
-   "likes": 37
+   "views": 2188,
+   "likes": 38
   },
   {
    "slug": "witc-furniture-photos",
@@ -3895,8 +3951,8 @@
    "title": "🛋️🪑 What is this called? — Furniture",
    "nets": {
     "instagram": {
-     "views": 2519,
-     "likes": 43,
+     "views": 2534,
+     "likes": 44,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DhItUDwhT9U/"
     },
@@ -3913,8 +3969,8 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhItgSKJdMH"
     }
    },
-   "views": 2521,
-   "likes": 43
+   "views": 2536,
+   "likes": 44
   },
   {
    "slug": "witc-school-supplies-photos",
@@ -3922,8 +3978,8 @@
    "title": "✏️🎒 What is this called? School Supplies edition!",
    "nets": {
     "instagram": {
-     "views": 2755,
-     "likes": 30,
+     "views": 2772,
+     "likes": 31,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DhK9gxdCNmq/"
     },
@@ -3940,8 +3996,8 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhK9sdsRav7"
     }
    },
-   "views": 2755,
-   "likes": 30
+   "views": 2772,
+   "likes": 31
   },
   {
    "slug": "witc-tools-photos",
@@ -3949,7 +4005,7 @@
    "title": "🔨🪛 What is this called? Tools edition!",
    "nets": {
     "instagram": {
-     "views": 2944,
+     "views": 2961,
      "likes": 47,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DhLSG9VBaF8/"
@@ -3967,7 +4023,7 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhLSV1HoIg2"
     }
    },
-   "views": 2952,
+   "views": 2969,
    "likes": 47
   },
   {
@@ -3976,8 +4032,8 @@
    "title": "🍕 What is this called? Everyday food in English! 🥪",
    "nets": {
     "instagram": {
-     "views": 3551,
-     "likes": 73,
+     "views": 3573,
+     "likes": 74,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DhNiXMzIRIE/"
     },
@@ -3994,8 +4050,8 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhNikulS0RX"
     }
    },
-   "views": 3560,
-   "likes": 73
+   "views": 3582,
+   "likes": 74
   },
   {
    "slug": "witc-nature-photos",
@@ -4003,8 +4059,8 @@
    "title": "🌈 What is this called? Nature words in English! 🌳",
    "nets": {
     "instagram": {
-     "views": 6211,
-     "likes": 107,
+     "views": 6265,
+     "likes": 112,
      "comments": 2,
      "url": "https://www.instagram.com/reel/DhN2592AI51/"
     },
@@ -4021,8 +4077,8 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhN3FJKRaWs"
     }
    },
-   "views": 6229,
-   "likes": 107
+   "views": 6283,
+   "likes": 112
   },
   {
    "slug": "witc-office-photos",
@@ -4030,7 +4086,7 @@
    "title": "🖥️ What is this called? — Office 📎",
    "nets": {
     "instagram": {
-     "views": 1837,
+     "views": 1857,
      "likes": 16,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DhQHGQyBXDQ/"
@@ -4048,7 +4104,7 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhQHWAuJ1CA"
     }
    },
-   "views": 1842,
+   "views": 1862,
    "likes": 16
   },
   {
@@ -4057,7 +4113,7 @@
    "title": "⚽ What is this called? — Sports 🏆",
    "nets": {
     "instagram": {
-     "views": 2573,
+     "views": 2599,
      "likes": 42,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DhQbsvMuMEN/"
@@ -4075,7 +4131,7 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhQb62BK4tw"
     }
    },
-   "views": 2584,
+   "views": 2610,
    "likes": 42
   },
   {
@@ -4084,8 +4140,8 @@
    "title": "🦁 What is this called? — Zoo Animals 🦒",
    "nets": {
     "instagram": {
-     "views": 717,
-     "likes": 5,
+     "views": 748,
+     "likes": 6,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DhSsASxvmpt/"
     },
@@ -4102,8 +4158,8 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhSsGsdPMpB"
     }
    },
-   "views": 843,
-   "likes": 6
+   "views": 874,
+   "likes": 7
   },
   {
    "slug": "witc-music-photos",
@@ -4111,7 +4167,7 @@
    "title": "🎸 What is this called? — Music 🎹",
    "nets": {
     "instagram": {
-     "views": 596,
+     "views": 621,
      "likes": 8,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DhTAfl9hvuF/"
@@ -4123,7 +4179,7 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhTAnD-pIwD"
     }
    },
-   "views": 597,
+   "views": 622,
    "likes": 8
   },
   {
@@ -4132,8 +4188,8 @@
    "title": "🎄 What is this called? Christmas words in English!",
    "nets": {
     "instagram": {
-     "views": 2413,
-     "likes": 31,
+     "views": 2449,
+     "likes": 32,
      "comments": 2,
      "url": "https://www.instagram.com/reel/DhVQvbDK0bF/"
     },
@@ -4150,8 +4206,8 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhVQ7AbyxCv"
     }
    },
-   "views": 2474,
-   "likes": 31
+   "views": 2510,
+   "likes": 32
   },
   {
    "slug": "witc-birds-photos",
@@ -4159,9 +4215,9 @@
    "title": "🐦 What is this called? Birds in English!",
    "nets": {
     "instagram": {
-     "views": 2004,
-     "likes": 21,
-     "comments": 1,
+     "views": 2037,
+     "likes": 22,
+     "comments": 2,
      "url": "https://www.instagram.com/reel/DhVlSbqBTCx/"
     },
     "facebook": {
@@ -4177,8 +4233,8 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhVlbh3M-Hd"
     }
    },
-   "views": 2202,
-   "likes": 23
+   "views": 2235,
+   "likes": 24
   },
   {
    "slug": "verbs-kitchen",
@@ -4186,9 +4242,9 @@
    "title": "👩‍🍳 What am I doing? Kitchen edition 🍞",
    "nets": {
     "instagram": {
-     "views": 86006,
-     "likes": 2037,
-     "comments": 22,
+     "views": 86905,
+     "likes": 2076,
+     "comments": 23,
      "url": "https://www.instagram.com/reel/DhXm3m9zsF7/"
     },
     "facebook": {
@@ -4204,8 +4260,8 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhXnEAOhPAL"
     }
    },
-   "views": 86328,
-   "likes": 2041
+   "views": 87227,
+   "likes": 2080
   },
   {
    "slug": "witc-pets-photos",
@@ -4213,8 +4269,8 @@
    "title": "🐶 What is this called? Pets edition 🐱",
    "nets": {
     "instagram": {
-     "views": 2252,
-     "likes": 25,
+     "views": 2299,
+     "likes": 26,
      "comments": 5,
      "url": "https://www.instagram.com/reel/DhX1eziRWXx/"
     },
@@ -4231,8 +4287,8 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhX1qyquP-f"
     }
    },
-   "views": 2344,
-   "likes": 26
+   "views": 2391,
+   "likes": 27
   },
   {
    "slug": "witc-accessories-photos",
@@ -4240,13 +4296,13 @@
    "title": "👜 What is this called? Accessories edition ⌚",
    "nets": {
     "instagram": {
-     "views": 8352,
-     "likes": 137,
-     "comments": 5,
+     "views": 8646,
+     "likes": 144,
+     "comments": 6,
      "url": "https://www.instagram.com/reel/DhYKFicz3s1/"
     },
     "facebook": {
-     "views": 178,
+     "views": 179,
      "likes": 1,
      "comments": null,
      "url": "https://www.facebook.com/reel/1552160717974182/"
@@ -4258,8 +4314,8 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhYKSDxK_8L"
     }
    },
-   "views": 8530,
-   "likes": 138
+   "views": 8825,
+   "likes": 145
   },
   {
    "slug": "verbs-cleaning",
@@ -4267,13 +4323,13 @@
    "title": "🧹 What am I doing? English verbs: cleaning the house 🏠",
    "nets": {
     "instagram": {
-     "views": 38543,
-     "likes": 803,
-     "comments": 6,
+     "views": 40062,
+     "likes": 845,
+     "comments": 8,
      "url": "https://www.instagram.com/reel/DhaFrgxhyAl/"
     },
     "facebook": {
-     "views": 5559,
+     "views": 5566,
      "likes": 35,
      "comments": null,
      "url": "https://www.facebook.com/reel/1482522110104429/"
@@ -4285,8 +4341,8 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhaF3VqtoU8"
     }
    },
-   "views": 44102,
-   "likes": 838
+   "views": 45628,
+   "likes": 880
   },
   {
    "slug": "witc-insects-photos",
@@ -4294,9 +4350,9 @@
    "title": "🐞 What is this called? Insects in English 🦋",
    "nets": {
     "instagram": {
-     "views": 572,
-     "likes": 7,
-     "comments": 0,
+     "views": 625,
+     "likes": 8,
+     "comments": 1,
      "url": "https://www.instagram.com/reel/DhaaR3ThpNt/"
     },
     "facebook": {
@@ -4312,8 +4368,8 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhaadeEungC"
     }
    },
-   "views": 780,
-   "likes": 7
+   "views": 833,
+   "likes": 8
   },
   {
    "slug": "witc-garden-photos",
@@ -4321,13 +4377,13 @@
    "title": "🌷 What is this called? Garden words in English 🏡",
    "nets": {
     "instagram": {
-     "views": 1761,
-     "likes": 25,
+     "views": 1841,
+     "likes": 27,
      "comments": 2,
      "url": "https://www.instagram.com/reel/Dhau57nhZVo/"
     },
     "facebook": {
-     "views": 5023,
+     "views": 5027,
      "likes": 14,
      "comments": null,
      "url": "https://www.facebook.com/reel/1910316603458590/"
@@ -4339,8 +4395,8 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhavGRZgBSK"
     }
    },
-   "views": 6784,
-   "likes": 39
+   "views": 6868,
+   "likes": 41
   },
   {
    "slug": "verbs-garden",
@@ -4348,9 +4404,9 @@
    "title": "🌱 What am I doing? — In the garden 🌿",
    "nets": {
     "instagram": {
-     "views": 8836,
-     "likes": 254,
-     "comments": 9,
+     "views": 9196,
+     "likes": 264,
+     "comments": 11,
      "url": "https://www.instagram.com/reel/DhcqegpgXA4/"
     },
     "facebook": {
@@ -4366,8 +4422,8 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhcqsYihE6n"
     }
    },
-   "views": 9062,
-   "likes": 257
+   "views": 9422,
+   "likes": 267
   },
   {
    "slug": "witc-sea-animals-photos",
@@ -4375,13 +4431,13 @@
    "title": "🌊 What is this called? — Sea Animals 🐬",
    "nets": {
     "instagram": {
-     "views": 2436,
-     "likes": 62,
+     "views": 2702,
+     "likes": 71,
      "comments": 2,
      "url": "https://www.instagram.com/reel/Dhc_ElihaJ1/"
     },
     "facebook": {
-     "views": 190,
+     "views": 191,
      "likes": 1,
      "comments": null,
      "url": "https://www.facebook.com/reel/1039856439199755/"
@@ -4393,8 +4449,8 @@
      "url": "https://www.threads.com/@machovee_eng/post/Dhc_Ogrpbyn"
     }
    },
-   "views": 2627,
-   "likes": 63
+   "views": 2894,
+   "likes": 72
   },
   {
    "slug": "witc-bedroom-photos",
@@ -4402,13 +4458,13 @@
    "title": "🛏️ What is this called? — Bedroom 🌙",
    "nets": {
     "instagram": {
-     "views": 1736,
-     "likes": 28,
+     "views": 1978,
+     "likes": 37,
      "comments": 1,
      "url": "https://www.instagram.com/reel/DhdTtdVhGgW/"
     },
     "facebook": {
-     "views": 210,
+     "views": 211,
      "likes": 0,
      "comments": null,
      "url": "https://www.facebook.com/reel/4733984273488238/"
@@ -4420,8 +4476,8 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhdT6BXtz3r"
     }
    },
-   "views": 1951,
-   "likes": 28
+   "views": 2194,
+   "likes": 37
   },
   {
    "slug": "verbs-morning-routine",
@@ -4429,14 +4485,14 @@
    "title": "☀️ Morning routine — What am I doing? 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 1802,
-     "likes": 33,
-     "comments": 1,
+     "views": 18428,
+     "likes": 411,
+     "comments": 14,
      "url": "https://www.instagram.com/reel/DhfPUG-BMnF/"
     },
     "facebook": {
-     "views": 17,
-     "likes": 0,
+     "views": 187,
+     "likes": 2,
      "comments": null,
      "url": "https://www.facebook.com/reel/1596580770195987/"
     },
@@ -4447,8 +4503,62 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhfPhwLyFdO"
     }
    },
-   "views": 1819,
-   "likes": 33
+   "views": 18615,
+   "likes": 413
+  },
+  {
+   "slug": "witc-sweets-photos",
+   "time": "2026-12-28T18:00:00+05:00",
+   "title": "🍭 Sweets — What is this called? 🇺🇸",
+   "nets": {
+    "instagram": {
+     "views": 8268,
+     "likes": 205,
+     "comments": 5,
+     "url": "https://www.instagram.com/reel/Dhfj4Chpksb/"
+    },
+    "facebook": {
+     "views": 195,
+     "likes": 0,
+     "comments": null,
+     "url": "https://www.facebook.com/reel/1724990405646267/"
+    },
+    "threads": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "url": "https://www.threads.com/@machovee_eng/post/DhfkCn1B8NM"
+    }
+   },
+   "views": 8463,
+   "likes": 205
+  },
+  {
+   "slug": "witc-forest-animals-photos",
+   "time": "2026-12-28T21:00:00+05:00",
+   "title": "🌲 Forest Animals — What is this called? 🇺🇸",
+   "nets": {
+    "instagram": {
+     "views": 271,
+     "likes": 3,
+     "comments": 1,
+     "url": "https://www.instagram.com/reel/Dhf4hzXh9Hx/"
+    },
+    "facebook": {
+     "views": 234,
+     "likes": 3,
+     "comments": null,
+     "url": "https://www.facebook.com/reel/1878865233316749/"
+    },
+    "threads": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "url": "https://www.threads.com/@machovee_eng/post/Dhf4rURhfyi"
+    }
+   },
+   "views": 505,
+   "likes": 6
   }
  ]
 }
