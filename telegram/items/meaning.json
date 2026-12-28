@@ -1,0 +1,5 @@
+[
+{"id": "meaning-001", "word": "exhausted", "example": "After the long trip, I was exhausted.", "answer": "very tired", "wrong": ["very happy", "very hungry", "very angry"], "why": "Exhausted = very, very tired, with no energy left."},
+{"id": "meaning-002", "word": "tiny", "example": "The kitten was tiny. It fit in my hand!", "answer": "very small", "wrong": ["very fast", "very soft", "very old"], "why": "Tiny = very small. The opposite is \"huge\"."},
+{"id": "meaning-003", "word": "improve", "example": "I read every day to improve my English.", "answer": "to make better", "wrong": ["to forget", "to finish", "to teach"], "why": "Improve = make something better, or become better."}
+]

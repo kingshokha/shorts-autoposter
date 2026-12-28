@@ -20,10 +20,15 @@ def at(s):
 
 class Pure(unittest.TestCase):
     def test_items(self):
-        items = bot.load_items()
+        self.assertLessEqual(set(bot.load("config.json")["formats"]), set(bot.FORMATS))
+        items = bot.load_items(bot.FORMATS)
         self.assertEqual(len({i["id"] for _, i in items}), len(items))
         for fmt, item in items:
-            _, p = bot.FORMATS[fmt](item)
+            method, p = bot.FORMATS[fmt](item)
+            self.assertNotRegex(json.dumps(p, ensure_ascii=False), "[а-яА-ЯёЁ]")
+            if method == "sendMessage":
+                self.assertLess(len(p["text"]), 4096)
+                continue
             self.assertEqual(p["options"][p["correct_option_ids"][0]]["text"], item["answer"])
 
     def test_slots(self):
@@ -118,6 +123,14 @@ class Publish(unittest.TestCase):
         self.mode = "garbage"
         self.assertEqual(self.run_bot().returncode, 1)
         self.assertEqual(len(self.remote_posted()), 1)
+
+    def test_chosen_formats(self):
+        r = self.run_bot(POST_FORMATS="word, idiom")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("Word of the day", self.sent[0]["text"])
+        self.assertIn("Idiom", self.sent[1]["question"])
+        self.assertEqual(len(self.remote_posted()), 2)
+        self.assertEqual(self.run_bot(POST_FORMATS="nope").returncode, 1)
 
     def test_no_secrets(self):
         self.assertEqual(self.run_bot(TG_BOT_TOKEN="").returncode, 0)

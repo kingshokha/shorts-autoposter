@@ -1,0 +1,5 @@
+[
+{"id": "mistake-001", "answer": "She don't like tea.", "wrong": ["He doesn't like milk.", "They don't eat meat.", "I don't drink coffee."], "why": "With he, she or it, use \"doesn't\": She doesn't like tea."},
+{"id": "mistake-002", "answer": "I am agree with you.", "wrong": ["I think you are right.", "I don't agree with him.", "She agrees with me."], "why": "\"Agree\" is a verb, so don't use \"am\": I agree with you."},
+{"id": "mistake-003", "answer": "He gave me an advice.", "wrong": ["He gave me some advice.", "He gave me a gift.", "He gave me an idea."], "why": "\"Advice\" is uncountable. Say \"some advice\" or \"a piece of advice\"."}
+]

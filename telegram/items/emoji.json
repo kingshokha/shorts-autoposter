@@ -1,0 +1,5 @@
+[
+{"id": "emoji-001", "emoji": "🌧 🐱 🐶", "answer": "It's raining cats and dogs", "wrong": ["Pets don't like water", "Every cloud has a silver lining", "Let the cat out of the bag"], "why": "It's raining cats and dogs = it's raining very hard."},
+{"id": "emoji-002", "emoji": "⏰ ✈️", "answer": "Time flies", "wrong": ["Better late than never", "Miss the boat", "Take your time"], "why": "Time flies = time passes very quickly. \"My son is 10 already. Time flies!\""},
+{"id": "emoji-003", "emoji": "🍎 📅 👩‍⚕️ 🚫", "answer": "An apple a day keeps the doctor away", "wrong": ["You are what you eat", "The apple of my eye", "Health is better than wealth"], "why": "This saying means: eat healthy food and you won't get sick often."}
+]

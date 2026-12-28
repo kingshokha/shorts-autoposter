@@ -1,13 +1,14 @@
 """Публикует задания по английскому в Telegram-канал.
 
-Запускается из .github/workflows/telegram.yml. Время постов — в config.json,
-по Душанбе (UTC+5). GitHub запускает расписание неточно, поэтому запуск, который
+Запускается из .github/workflows/telegram.yml. Время постов и форматы, которые идут
+по расписанию, — в config.json, время по Душанбе (UTC+5). GitHub запускает расписание неточно, поэтому запуск, который
 пришёл меньше чем за WAIT до поста, сам дожидается нужной минуты, а пропущенный
 пост догоняется в течение LATE.
 
 Секреты: TG_BOT_TOKEN — токен от @BotFather, TG_CHANNEL — канал, например @machovee.
 
 Задания лежат в items/<формат>.json. Новый формат = функция в FORMATS + такой файл.
+Аудитория из разных стран: всё в постах только на простом английском.
 posted.json — что и когда вышло: {"2026-12-29 12:00": "gap-001"}. Отметка
 сохраняется в репозиторий до отправки, чтобы пост не вышел дважды.
 """
@@ -21,6 +22,7 @@ import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from html import escape
 from pathlib import Path
 
 DIR = Path(__file__).resolve().parent
@@ -33,12 +35,11 @@ class Rejected(Exception):
     """Telegram точно не опубликовал пост, можно пробовать снова."""
 
 
-def gap(item):
-    """Пропущенное слово: викторина с одним верным ответом."""
-    question = "🧩 Fill in the gap\n\n" + item["sentence"]
+def quiz(question, item):
+    """Викторина с одним верным ответом: answer, wrong (список), why (пояснение)."""
     options = [item["answer"], *item["wrong"]]
-    if item["sentence"].count("___") != 1 or len(question) > 300:
-        raise ValueError("нужен ровно один пропуск ___ и не больше 300 символов")
+    if len(question) > 300:
+        raise ValueError("вопрос длиннее 300 символов")
     if not 2 <= len(options) <= 10 or len(set(options)) != len(options) or not all(0 < len(o) <= 100 for o in options):
         raise ValueError("варианты: от 2 до 10, без повторов, до 100 символов")
     if len(item["why"]) > 200:
@@ -53,15 +54,71 @@ def gap(item):
     }
 
 
-FORMATS = {"gap": gap}
+def post(*lines):
+    return "sendMessage", {"text": "\n".join(lines), "parse_mode": "HTML"}
+
+
+def gap(item):
+    if item["sentence"].count("___") != 1:
+        raise ValueError("нужен ровно один пропуск ___")
+    return quiz(f"🧩 Fill in the gap\n\n{item['sentence']}", item)
+
+
+def mistake(item):
+    """answer — предложение с ошибкой, wrong — правильные предложения."""
+    return quiz("🔎 Find the mistake\n\nWhich sentence is NOT correct?", item)
+
+
+def meaning(item):
+    return quiz(f"📖 Guess the meaning\n\nWhat does “{item['word']}” mean?\n\n{item['example']}", item)
+
+
+def idiom(item):
+    return quiz(f"💬 Idiom\n\nWhat does “{item['idiom']}” mean?\n\n{item['example']}", item)
+
+
+def emoji(item):
+    return quiz(f"🤔 Guess the phrase\n\n{item['emoji']}", item)
+
+
+def reply(item):
+    return quiz(f"🗣 What is the best answer?\n\nA friend says: “{item['phrase']}”", item)
+
+
+def word(item):
+    return post("📘 <b>Word of the day</b>", "",
+                f"{item['emoji']} <b>{escape(item['word'])}</b> {escape(item['ipa'])}", f"<i>{escape(item['pos'])}</i>", "",
+                f"<b>Meaning:</b> {escape(item['meaning'])}", "",
+                "<b>Examples:</b>", *(f"• {escape(e)}" for e in item["examples"]))
+
+
+def confuse(item):
+    lines = ["⚖️ <b>Don't mix them up</b>"]
+    for x in item["words"]:
+        lines += ["", f"<b>{escape(x['word'])}</b>: {escape(x['rule'])}", *(f"• {escape(e)}" for e in x["examples"])]
+    return post(*lines)
+
+
+def scramble(item):
+    """Слова из answer вперемешку, ответ под спойлером."""
+    words = re.findall(r"[\w'’]+", item["answer"])
+    words = [w if w in item.get("keep", ["I"]) else w.lower() for w in words]
+    mixed = words[:]
+    while mixed == words:
+        random.shuffle(mixed)
+    return post("🔀 <b>Put the words in order</b>", "", escape(" / ".join(mixed)), "",
+                f"Tap to see the answer: <tg-spoiler>{escape(item['answer'])}</tg-spoiler>")
+
+
+FORMATS = {f.__name__: f for f in (gap, mistake, meaning, idiom, emoji, reply, word, confuse, scramble)}
 
 
 def load(name):
     return json.loads((DIR / name).read_text(encoding="utf-8"))
 
 
-def load_items():
-    return [(fmt, item) for fmt in FORMATS for item in load(f"items/{fmt}.json")]
+def load_items(formats):
+    return [(fmt, item) for fmt in formats for item in load(f"items/{fmt}.json")]
 
 
 def pick(items, posted):
@@ -129,12 +186,12 @@ def save(posted, message):
             time.sleep(3 * (attempt + 1))
 
 
-def publish(slot, token, chat):
+def publish(slot, token, chat, formats):
     posted = load("posted.json")
     if slot in posted:
         print(f"{slot}: уже вышел")
         return
-    fmt, item = pick(load_items(), posted)
+    fmt, item = pick(load_items(formats), posted)
     method, params = FORMATS[fmt](item)
     posted[slot] = item["id"]
     save(posted, f"Telegram: {slot}, {item['id']}")
@@ -157,11 +214,27 @@ def main():
         return
     chat = channel(chat)
 
+    config = load("config.json")
+
     if os.environ.get("POST_NOW") == "true":
-        publish(f"{datetime.now(TZ):%Y-%m-%d %H:%M} вручную {os.environ.get('GITHUB_RUN_ID', '')}".strip(), token, chat)
+        slot = f"{datetime.now(TZ):%Y-%m-%d %H:%M} вручную {os.environ.get('GITHUB_RUN_ID', '')}".strip()
+        chosen = os.environ.get("POST_FORMATS", "").replace(",", " ").split()
+        if not chosen:
+            publish(slot, token, chat, config["formats"])
+            return
+        if unknown := set(chosen) - set(FORMATS):
+            sys.exit(f"Нет таких форматов: {', '.join(sorted(unknown))}")
+        errors = []
+        for fmt in chosen:
+            try:
+                publish(f"{slot} {fmt}", token, chat, [fmt])
+            except SystemExit as e:
+                errors.append(f"{fmt}: {e}")
+        if errors:
+            sys.exit("\n".join(errors))
         return
 
-    at = next_slot(datetime.now(TZ), load("config.json")["times"], load("posted.json"))
+    at = next_slot(datetime.now(TZ), config["times"], load("posted.json"))
     if at is None:
         print("Сейчас публиковать нечего")
         return
@@ -170,7 +243,7 @@ def main():
         print(f"Жду {at:%H:%M}", flush=True)
         time.sleep(pause)
         git("pull", "-q", "--rebase")
-    publish(f"{at:%Y-%m-%d %H:%M}", token, chat)
+    publish(f"{at:%Y-%m-%d %H:%M}", token, chat, config["formats"])
 
 
 if __name__ == "__main__":

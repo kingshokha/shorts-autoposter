@@ -1,0 +1,5 @@
+[
+{"id": "confuse-001", "words": [{"word": "say", "rule": "use it for the words. You don't need a person after it.", "examples": ["She said, “Hello!”", "He said that he was tired."]}, {"word": "tell", "rule": "use it with a person: tell me, tell him, tell us.", "examples": ["She told me her name.", "Tell us about your trip!"]}]},
+{"id": "confuse-002", "words": [{"word": "make", "rule": "to create or produce something.", "examples": ["make dinner", "make a mistake"]}, {"word": "do", "rule": "for work, tasks and activities.", "examples": ["do your homework", "do the dishes"]}]},
+{"id": "confuse-003", "words": [{"word": "look", "rule": "to turn your eyes to something.", "examples": ["Look at this photo!"]}, {"word": "watch", "rule": "to look for some time at something that moves.", "examples": ["We watched a movie."]}, {"word": "see", "rule": "to notice with your eyes, even if you don't try.", "examples": ["I saw a bird in the garden."]}]}
+]

@@ -1,0 +1,5 @@
+[
+{"id": "idiom-001", "idiom": "break the ice", "example": "He told a funny story to break the ice.", "answer": "to make people feel relaxed when they first meet", "wrong": ["to break something expensive", "to feel very cold", "to stop being friends"], "why": "Break the ice = do or say something friendly so people feel relaxed and start talking."},
+{"id": "idiom-002", "idiom": "a piece of cake", "example": "The test was a piece of cake!", "answer": "something very easy", "wrong": ["something very sweet", "something very small", "something very expensive"], "why": "A piece of cake = very easy. The test was a piece of cake = the test was very easy."},
+{"id": "idiom-003", "idiom": "once in a blue moon", "example": "We eat out once in a blue moon.", "answer": "very rarely", "wrong": ["every night", "once a month", "very late"], "why": "Once in a blue moon = almost never, very rarely."}
+]

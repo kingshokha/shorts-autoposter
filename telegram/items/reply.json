@@ -1,0 +1,5 @@
+[
+{"id": "reply-001", "phrase": "How's it going?", "answer": "Pretty good, thanks! And you?", "wrong": ["I'm going by bus.", "Yes, it is.", "It's going to the store."], "why": "\"How's it going?\" means \"How are you?\" It is not a question about travel."},
+{"id": "reply-002", "phrase": "Thank you so much for your help!", "answer": "No problem! Happy to help.", "wrong": ["Yes, please.", "Me too.", "Never mind, thanks."], "why": "Answer \"thank you\" with \"No problem\", \"You're welcome\" or \"Happy to help\"."},
+{"id": "reply-003", "phrase": "Do you mind if I open the window?", "answer": "Not at all, go ahead.", "wrong": ["Yes, I opened it.", "I'm fine, thanks.", "It's a big window."], "why": "\"Do you mind...?\" = \"Is it a problem?\" To allow it, say \"Not at all\" or \"No, go ahead\"."}
+]

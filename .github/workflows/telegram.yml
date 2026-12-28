@@ -11,6 +11,10 @@ on:
         description: "Опубликовать один пост прямо сейчас"
         type: boolean
         default: true
+      formats:
+        description: "По одному посту каждого формата, например: word idiom (пусто — как в расписании)"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -33,6 +37,7 @@ jobs:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHANNEL: ${{ secrets.TG_CHANNEL }}
           POST_NOW: ${{ inputs.now }}
+          POST_FORMATS: ${{ inputs.formats }}
         run: |
           git config user.name "ig-autopost"
           git config user.email "actions@users.noreply.github.com"
