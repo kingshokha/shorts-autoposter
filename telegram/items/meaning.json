@@ -1,5 +1,12 @@
 [
 {"id": "meaning-001", "word": "exhausted", "example": "After the long trip, I was exhausted.", "answer": "very tired", "wrong": ["very happy", "very hungry", "very angry"], "why": "Exhausted = very, very tired, with no energy left."},
 {"id": "meaning-002", "word": "tiny", "example": "The kitten was tiny. It fit in my hand!", "answer": "very small", "wrong": ["very fast", "very soft", "very old"], "why": "Tiny = very small. The opposite is \"huge\"."},
-{"id": "meaning-003", "word": "improve", "example": "I read every day to improve my English.", "answer": "to make better", "wrong": ["to forget", "to finish", "to teach"], "why": "Improve = make something better, or become better."}
+{"id": "meaning-003", "word": "improve", "example": "I read every day to improve my English.", "answer": "to make better", "wrong": ["to forget", "to finish", "to teach"], "why": "Improve = make something better, or become better."},
+{"id": "meaning-004", "word": "huge", "example": "Elephants are huge animals.", "answer": "very big", "wrong": ["very cold", "very old", "very noisy"], "why": "Huge = very, very big. The opposite is \"tiny\"."},
+{"id": "meaning-005", "word": "ancient", "example": "We visited an ancient city from 2,000 years ago.", "answer": "very old", "wrong": ["very expensive", "very beautiful", "very far"], "why": "Ancient = thousands of years old."},
+{"id": "meaning-006", "word": "refuse", "example": "He was full, so he refused a third plate of food.", "answer": "to say no to something", "wrong": ["to forget something", "to ask for something", "to break something"], "why": "Refuse = say that you will not do or accept something."},
+{"id": "meaning-007", "word": "safe", "example": "Wear a helmet to stay safe on your bike.", "answer": "not dangerous", "wrong": ["not clean", "not cheap", "not easy"], "why": "Safe = without danger. The opposite is \"dangerous\"."},
+{"id": "meaning-008", "word": "frequent", "example": "There are frequent buses here, one every five minutes.", "answer": "happening often", "wrong": ["happening never", "happening once", "happening late"], "why": "Frequent = happening many times. \"Frequently\" means \"often\"."},
+{"id": "meaning-009", "word": "receive", "example": "Did you receive my message?", "answer": "to get something", "wrong": ["to send something", "to sell something", "to lose something"], "why": "Receive = get something that someone gives or sends you."},
+{"id": "meaning-010", "word": "reluctant", "example": "She was reluctant to speak, because she was shy.", "answer": "not wanting to do something", "wrong": ["very excited to do something", "able to do something well", "doing something very fast"], "why": "Reluctant = not really wanting to do something, and slow to say yes."}
 ]

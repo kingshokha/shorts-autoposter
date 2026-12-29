@@ -1,5 +1,12 @@
 [
 {"id": "reply-001", "phrase": "How's it going?", "answer": "Pretty good, thanks! And you?", "wrong": ["I'm going by bus.", "Yes, it is.", "It's going to the store."], "why": "\"How's it going?\" means \"How are you?\" It is not a question about travel."},
 {"id": "reply-002", "phrase": "Thank you so much for your help!", "answer": "No problem! Happy to help.", "wrong": ["Yes, please.", "Me too.", "Never mind, thanks."], "why": "Answer \"thank you\" with \"No problem\", \"You're welcome\" or \"Happy to help\"."},
-{"id": "reply-003", "phrase": "Do you mind if I open the window?", "answer": "Not at all, go ahead.", "wrong": ["Yes, I opened it.", "I'm fine, thanks.", "It's a big window."], "why": "\"Do you mind...?\" = \"Is it a problem?\" To allow it, say \"Not at all\" or \"No, go ahead\"."}
+{"id": "reply-003", "phrase": "Do you mind if I open the window?", "answer": "Not at all, go ahead.", "wrong": ["Yes, I opened it.", "I'm fine, thanks.", "It's a big window."], "why": "\"Do you mind...?\" = \"Is it a problem?\" To allow it, say \"Not at all\" or \"No, go ahead\"."},
+{"id": "reply-004", "phrase": "Hi, I'm Maria. Nice to meet you!", "answer": "Nice to meet you, too!", "wrong": ["Yes, we did.", "I met him yesterday.", "See you yesterday."], "why": "When you meet someone for the first time, say \"Nice to meet you, too!\""},
+{"id": "reply-005", "phrase": "What do you do?", "answer": "I'm a teacher.", "wrong": ["I'm fine, thanks.", "I'm watching TV.", "I do my best."], "why": "\"What do you do?\" means \"What is your job?\""},
+{"id": "reply-006", "phrase": "I'm sick today.", "answer": "Oh no! I hope you feel better soon.", "wrong": ["Congratulations!", "You're welcome.", "Same to you!"], "why": "When someone is sick, say \"I hope you feel better soon\" or \"Get well soon\"."},
+{"id": "reply-007", "phrase": "I passed my exam!", "answer": "Congratulations! That's great news!", "wrong": ["I'm sorry to hear that.", "Never mind.", "Good luck next time."], "why": "Say \"Congratulations!\" when something good happens to someone."},
+{"id": "reply-008", "phrase": "Have a great weekend!", "answer": "Thanks, you too!", "wrong": ["Yes, I had.", "It was Saturday.", "I'm on the weekend."], "why": "\"You too!\" is a short way to say \"I wish you the same\"."},
+{"id": "reply-009", "phrase": "Sorry I'm late!", "answer": "That's OK, don't worry.", "wrong": ["You're welcome.", "Yes, please.", "Congratulations!"], "why": "When someone says sorry, answer \"That's OK\" or \"No problem\"."},
+{"id": "reply-010", "phrase": "Could you pass me the water, please?", "answer": "Sure, here you are.", "wrong": ["Yes, I passed.", "No, it's Monday.", "I like it very much."], "why": "\"Pass me\" = give me. When you give something, say \"Here you are\"."}
 ]

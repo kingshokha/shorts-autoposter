@@ -20,7 +20,10 @@ def at(s):
 
 class Pure(unittest.TestCase):
     def test_items(self):
-        self.assertLessEqual(set(bot.load("config.json")["formats"]), set(bot.FORMATS))
+        for time, formats in bot.load("config.json").items():
+            datetime.strptime(time, "%H:%M")
+            self.assertTrue(formats)
+            self.assertLessEqual(set(formats), set(bot.FORMATS))
         items = bot.load_items(bot.FORMATS)
         self.assertEqual(len({i["id"] for _, i in items}), len(items))
         for fmt, item in items:
@@ -40,6 +43,14 @@ class Pure(unittest.TestCase):
         self.assertEqual(slot("2026-12-29 12:11", {"2026-12-29 12:00": "x"}), at("2026-12-29 23:30"))
         self.assertEqual(slot("2026-12-29 23:59", {"2026-12-29 23:30": "x"}), at("2026-12-30 12:00"))
         self.assertEqual(slot("2026-12-30 00:41"), at("2026-12-29 23:30"))
+
+    def test_formats_take_turns(self):
+        formats, posted, got = ["gap", "idiom", "reply"], {"2026-12-28 20:00": "idiom-001"}, []
+        for day in range(1, 7):
+            got.append(bot.next_format(formats, posted))
+            posted[f"2027-01-0{day} 12:00"] = "word-001"
+            posted[f"2027-01-0{day} 20:00"] = f"{got[-1]}-002"
+        self.assertEqual(got, ["gap", "reply", "idiom"] * 2)
 
     def test_pick(self):
         items = [("gap", {"id": x}) for x in "abc"]
@@ -135,7 +146,7 @@ class Publish(unittest.TestCase):
 
     def duty(self, delay, run_for=6, before=""):
         """Короткое дежурство; пост назначен через delay секунд от сейчас (часы бота сдвинуты)."""
-        (self.work / "telegram/config.json").write_text('{"times": ["12:00"], "formats": ["gap"]}')
+        (self.work / "telegram/config.json").write_text('{"12:00": ["gap"]}')
         for a in (["pull", "-q", "--rebase", "--autostash"], ["commit", "-qam", "config"], ["push", "-q"]):
             subprocess.run(["git", *a], cwd=self.work, check=True, capture_output=True)
         code = f"""

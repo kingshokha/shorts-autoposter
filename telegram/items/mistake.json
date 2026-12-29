@@ -1,5 +1,12 @@
 [
 {"id": "mistake-001", "answer": "She don't like tea.", "wrong": ["He doesn't like milk.", "They don't eat meat.", "I don't drink coffee."], "why": "With he, she or it, use \"doesn't\": She doesn't like tea."},
 {"id": "mistake-002", "answer": "I am agree with you.", "wrong": ["I think you are right.", "I don't agree with him.", "She agrees with me."], "why": "\"Agree\" is a verb, so don't use \"am\": I agree with you."},
-{"id": "mistake-003", "answer": "He gave me an advice.", "wrong": ["He gave me some advice.", "He gave me a gift.", "He gave me an idea."], "why": "\"Advice\" is uncountable. Say \"some advice\" or \"a piece of advice\"."}
+{"id": "mistake-003", "answer": "He gave me an advice.", "wrong": ["He gave me some advice.", "He gave me a gift.", "He gave me an idea."], "why": "\"Advice\" is uncountable. Say \"some advice\" or \"a piece of advice\"."},
+{"id": "mistake-004", "answer": "She can to swim very well.", "wrong": ["She can swim very well.", "She likes to swim.", "She wants to swim."], "why": "After \"can\", use the verb without \"to\": She can swim."},
+{"id": "mistake-005", "answer": "I have 25 years.", "wrong": ["I am 25 years old.", "I have two sisters.", "I am a student."], "why": "In English we use \"be\" for age: I am 25 years old."},
+{"id": "mistake-006", "answer": "Where you live?", "wrong": ["Where do you live?", "Where is your house?", "Where are you from?"], "why": "Questions in the Present Simple need \"do\" or \"does\": Where do you live?"},
+{"id": "mistake-007", "answer": "Yesterday I go to the park.", "wrong": ["Yesterday I went to the park.", "I often go to the park.", "I will go to the park."], "why": "\"Yesterday\" is in the past. Go becomes went: Yesterday I went to the park."},
+{"id": "mistake-008", "answer": "This is more better.", "wrong": ["This is better.", "This is much better.", "This is more expensive."], "why": "\"Better\" already means \"more good\". Don't add \"more\": This is better."},
+{"id": "mistake-009", "answer": "The people is friendly here.", "wrong": ["The people are friendly here.", "Everyone is friendly here.", "This person is friendly."], "why": "\"People\" is plural, so use \"are\": The people are friendly."},
+{"id": "mistake-010", "answer": "We discussed about the plan.", "wrong": ["We discussed the plan.", "We talked about the plan.", "We thought about the plan."], "why": "Don't use \"about\" after \"discuss\": We discussed the plan."}
 ]

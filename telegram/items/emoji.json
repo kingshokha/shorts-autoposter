@@ -1,5 +1,12 @@
 [
 {"id": "emoji-001", "emoji": "🌧 🐱 🐶", "answer": "It's raining cats and dogs", "wrong": ["Pets don't like water", "Every cloud has a silver lining", "Let the cat out of the bag"], "why": "It's raining cats and dogs = it's raining very hard."},
 {"id": "emoji-002", "emoji": "⏰ ✈️", "answer": "Time flies", "wrong": ["Better late than never", "Miss the boat", "Take your time"], "why": "Time flies = time passes very quickly. \"My son is 10 already. Time flies!\""},
-{"id": "emoji-003", "emoji": "🍎 📅 👩‍⚕️ 🚫", "answer": "An apple a day keeps the doctor away", "wrong": ["You are what you eat", "The apple of my eye", "Health is better than wealth"], "why": "This saying means: eat healthy food and you won't get sick often."}
+{"id": "emoji-003", "emoji": "🍎 📅 👩‍⚕️ 🚫", "answer": "An apple a day keeps the doctor away", "wrong": ["You are what you eat", "The apple of my eye", "Health is better than wealth"], "why": "This saying means: eat healthy food and you won't get sick often."},
+{"id": "emoji-004", "emoji": "🌅 🐦 🪱", "answer": "The early bird catches the worm", "wrong": ["Kill two birds with one stone", "A bird in the hand", "Free as a bird"], "why": "This saying means: if you start early, you have a better chance of success."},
+{"id": "emoji-005", "emoji": "📋 💼 🐝", "answer": "Busy as a bee", "wrong": ["Sweet as honey", "Quiet as a mouse", "Light as a feather"], "why": "Busy as a bee = very busy, always working."},
+{"id": "emoji-006", "emoji": "⏰ 🟰 💰", "answer": "Time is money", "wrong": ["Money doesn't grow on trees", "Better late than never", "Save for a rainy day"], "why": "Time is money = time is valuable, so don't waste it."},
+{"id": "emoji-007", "emoji": "💵 🚫 🌳", "answer": "Money doesn't grow on trees", "wrong": ["Time is money", "Turn over a new leaf", "Rich as a king"], "why": "This saying means: money is not easy to get, so be careful how you spend it."},
+{"id": "emoji-008", "emoji": "🐦 🐦 1️⃣ 🪨", "answer": "Kill two birds with one stone", "wrong": ["The early bird catches the worm", "Birds of a feather", "Leave no stone unturned"], "why": "Kill two birds with one stone = do two things with one action."},
+{"id": "emoji-009", "emoji": "😴 👶", "answer": "Sleep like a baby", "wrong": ["Cry like a baby", "Hit the books", "Wake up early"], "why": "Sleep like a baby = sleep very well."},
+{"id": "emoji-010", "emoji": "😄 ☁️ 9️⃣", "answer": "On cloud nine", "wrong": ["Under the weather", "Every cloud has a silver lining", "Head in the clouds"], "why": "On cloud nine = very, very happy. \"She got the job! She's on cloud nine.\""}
 ]

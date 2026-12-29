@@ -1,1 +1,4 @@
-{"times": ["12:00", "20:00"], "formats": ["gap"]}
+{
+ "12:00": ["word"],
+ "20:00": ["gap", "mistake", "meaning", "idiom", "emoji", "reply", "confuse"]
+}

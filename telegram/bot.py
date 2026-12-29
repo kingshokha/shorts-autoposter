@@ -1,7 +1,7 @@
 """Публикует задания по английскому в Telegram-канал.
 
-Запускается из .github/workflows/telegram.yml. Время постов и форматы, которые идут
-по расписанию, — в config.json, время по Душанбе (UTC+5). Расписание GitHub
+Запускается из .github/workflows/telegram.yml. Расписание — в config.json, время
+по Душанбе (UTC+5). Расписание GitHub
 пропускает большинство запусков, поэтому бот сам дежурит RUN_FOR, публикует посты
 вовремя и в конце запускает себе смену. Расписание GitHub нужно, только чтобы
 поднять бота, если цепочка оборвалась. Пропущенный пост догоняется в течение LATE.
@@ -13,6 +13,7 @@
 
 Задания лежат в items/<формат>.json. Новый формат = функция в FORMATS + такой файл.
 Аудитория из разных стран: всё в постах только на простом английском.
+config.json — {"время": [форматы]}: если форматов несколько, они чередуются.
 posted.json — что и когда вышло: {"2026-12-29 12:00": "gap-001"}. Отметка
 сохраняется в репозиторий до отправки, чтобы пост не вышел дважды.
 """
@@ -127,6 +128,13 @@ def load_items(formats):
     return [(fmt, item) for fmt in formats for item in load(f"items/{fmt}.json")]
 
 
+def next_format(formats, posted):
+    """Форматы идут по очереди: тот, что не выходил дольше всех, при равенстве — первый в списке."""
+    fmt_of = {item["id"]: fmt for fmt, item in load_items(formats)}
+    last = {fmt_of[i]: slot[:16] for slot, i in sorted(posted.items()) if i in fmt_of}
+    return min(formats, key=lambda f: last.get(f, ""))
+
+
 def pick(items, posted):
     """Сначала то, что ещё не выходило; когда всё вышло — по второму кругу, начиная со старых."""
     history = [posted[k] for k in sorted(posted)]
@@ -212,7 +220,7 @@ def publish(slot, token, chat, formats):
     if slot in posted:
         print(f"{slot}: уже вышел", flush=True)
         return
-    fmt, item = pick(load_items(formats), posted)
+    fmt, item = pick(load_items([next_format(formats, posted)]), posted)
     method, params = FORMATS[fmt](item)
     mark(slot, item["id"], f"Telegram: {slot}, {item['id']}")
     try:
@@ -238,10 +246,10 @@ def duty(token, chat):
                 print("Код бота обновился, передаю смену новой версии", flush=True)
                 break
             config = load("config.json")
-            at = next_slot(datetime.now(TZ), config["times"], load("posted.json"))
+            at = next_slot(datetime.now(TZ), config, load("posted.json"))
             now = datetime.now(TZ)
             if at and now >= at and now >= not_before:
-                publish(f"{at:%Y-%m-%d %H:%M}", token, chat, config["formats"])
+                publish(f"{at:%Y-%m-%d %H:%M}", token, chat, config[f"{at:%H:%M}"])
                 continue
         except SystemExit as e:
             print(e, flush=True)
@@ -276,7 +284,7 @@ def main():
         slot = f"{datetime.now(TZ):%Y-%m-%d %H:%M} вручную {os.environ.get('GITHUB_RUN_ID', '')}".strip()
         chosen = os.environ.get("POST_FORMATS", "").replace(",", " ").split()
         if not chosen:
-            publish(slot, token, chat, load("config.json")["formats"])
+            publish(slot, token, chat, list(dict.fromkeys(sum(load("config.json").values(), []))))
             return
         if unknown := set(chosen) - set(FORMATS):
             sys.exit(f"Нет таких форматов: {', '.join(sorted(unknown))}")
