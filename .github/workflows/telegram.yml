@@ -1,7 +1,8 @@
 name: Telegram bot
 
 # Задания по английскому в Telegram-канал. Время постов — telegram/config.json.
-# Запуски чаще, чем посты: GitHub часть из них пропускает или задерживает.
+# Бот дежурит 5,5 часа и сам запускает себе смену. Расписание — запасной вариант:
+# GitHub пропускает большинство запусков.
 on:
   schedule:
     - cron: "11,41 * * * *"
@@ -18,15 +19,17 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
-  group: telegram
+  # Ручной пост не ждёт окончания дежурства.
+  group: telegram-${{ inputs.now && 'now' || 'duty' }}
   cancel-in-progress: false
 
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,6 +37,7 @@ jobs:
           sparse-checkout: telegram
       - name: Post
         env:
+          GH_TOKEN: ${{ github.token }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHANNEL: ${{ secrets.TG_CHANNEL }}
           POST_NOW: ${{ inputs.now }}

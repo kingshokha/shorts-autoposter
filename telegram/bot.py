@@ -1,9 +1,13 @@
 """Публикует задания по английскому в Telegram-канал.
 
 Запускается из .github/workflows/telegram.yml. Время постов и форматы, которые идут
-по расписанию, — в config.json, время по Душанбе (UTC+5). GitHub запускает расписание неточно, поэтому запуск, который
-пришёл меньше чем за WAIT до поста, сам дожидается нужной минуты, а пропущенный
-пост догоняется в течение LATE.
+по расписанию, — в config.json, время по Душанбе (UTC+5). Расписание GitHub
+пропускает большинство запусков, поэтому бот сам дежурит RUN_FOR, публикует посты
+вовремя и в конце запускает себе смену. Расписание GitHub нужно, только чтобы
+поднять бота, если цепочка оборвалась. Пропущенный пост догоняется в течение LATE.
+
+Бот сбрасывает свою копию репозитория до origin/main: не запускай его там,
+где есть несохранённые изменения.
 
 Секреты: TG_BOT_TOKEN — токен от @BotFather, TG_CHANNEL — канал, например @machovee.
 
@@ -27,7 +31,9 @@ from pathlib import Path
 
 DIR = Path(__file__).resolve().parent
 TZ = timezone(timedelta(hours=5))
-WAIT = timedelta(minutes=70)
+RUN_FOR = timedelta(hours=5, minutes=30)  # предел GitHub — 6 часов
+POLL = timedelta(minutes=5)  # как часто перечитывать config.json
+RETRY = timedelta(minutes=15)  # пауза после отказа Telegram
 LATE = timedelta(hours=2)
 
 
@@ -129,13 +135,13 @@ def pick(items, posted):
 
 
 def next_slot(now, times, posted):
-    """Ближайший невышедший пост от now-LATE до now+WAIT или None."""
+    """Ближайший невышедший пост не старше LATE."""
     slots = []
     for day in (-1, 0, 1):
         date = (now + timedelta(days=day)).strftime("%Y-%m-%d")
         for t in times:
             at = datetime.strptime(f"{date} {t}", "%Y-%m-%d %H:%M").replace(tzinfo=TZ)
-            if now - LATE <= at <= now + WAIT and f"{at:%Y-%m-%d %H:%M}" not in posted:
+            if now - LATE <= at and f"{at:%Y-%m-%d %H:%M}" not in posted:
                 slots.append(at)
     return min(slots, default=None)
 
@@ -169,41 +175,93 @@ def git(*args):
     subprocess.run(["git", *args], check=True, cwd=DIR)
 
 
-def save(posted, message):
-    """Сохраняет posted.json в репозиторий. Рядом коммитят другие workflow, поэтому с повторами."""
-    text = json.dumps(posted, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
-    (DIR / "posted.json").write_text(text, encoding="utf-8")
-    git("add", "posted.json")
-    git("commit", "-q", "-m", message)
-    for attempt in range(5):
+def sync():
+    git("fetch", "-q", "origin", "main")
+    git("reset", "-q", "--hard", "FETCH_HEAD")
+
+
+def mark(slot, item_id, message):
+    """Записывает в posted.json, что вышло в slot (None — убрать отметку), и отправляет в репозиторий.
+
+    Рядом коммитят другие workflow, поэтому каждая попытка начинается со свежей копии.
+    """
+    for attempt in range(6):
         try:
-            git("pull", "-q", "--rebase")
-            git("push", "-q")
+            sync()
+            posted = load("posted.json")
+            if posted.get(slot) == item_id:
+                return  # прошлая попытка дошла, хотя git ответил ошибкой
+            if item_id is None:
+                del posted[slot]
+            else:
+                posted[slot] = item_id
+            text = json.dumps(posted, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+            (DIR / "posted.json").write_text(text, encoding="utf-8")
+            git("add", "posted.json")
+            git("commit", "-q", "-m", message)
+            git("push", "-q", "origin", "HEAD:main")
             return
         except subprocess.CalledProcessError:
-            if attempt == 4:
+            if attempt == 5:
                 raise
-            time.sleep(3 * (attempt + 1))
+            time.sleep(2 * (attempt + 1))
 
 
 def publish(slot, token, chat, formats):
     posted = load("posted.json")
     if slot in posted:
-        print(f"{slot}: уже вышел")
+        print(f"{slot}: уже вышел", flush=True)
         return
     fmt, item = pick(load_items(formats), posted)
     method, params = FORMATS[fmt](item)
-    posted[slot] = item["id"]
-    save(posted, f"Telegram: {slot}, {item['id']}")
+    mark(slot, item["id"], f"Telegram: {slot}, {item['id']}")
     try:
         message = telegram(token, method, {"chat_id": chat, **params})
     except Rejected as e:
-        del posted[slot]
-        save(posted, f"Telegram: {slot} не вышел")
+        mark(slot, None, f"Telegram: {slot} не вышел")
         sys.exit(f"Telegram отказал: {e}")
     except Exception as e:
         sys.exit(f"Непонятно, вышел ли пост ({type(e).__name__}). Проверь канал; повторять не буду, чтобы не было дубля.")
-    print(f"{slot}: опубликован {item['id']}, сообщение {message['message_id']}")
+    print(f"{slot}: опубликован {item['id']}, сообщение {message['message_id']}", flush=True)
+
+
+def duty(token, chat):
+    """Дежурит RUN_FOR и публикует посты по расписанию. Возвращает False, если были ошибки."""
+    until = datetime.now(TZ) + RUN_FOR
+    code = (DIR / "bot.py").read_bytes()
+    not_before = datetime.min.replace(tzinfo=TZ)
+    ok = True
+    while datetime.now(TZ) < until:
+        try:
+            sync()
+            if (DIR / "bot.py").read_bytes() != code:
+                print("Код бота обновился, передаю смену новой версии", flush=True)
+                break
+            config = load("config.json")
+            at = next_slot(datetime.now(TZ), config["times"], load("posted.json"))
+            now = datetime.now(TZ)
+            if at and now >= at and now >= not_before:
+                publish(f"{at:%Y-%m-%d %H:%M}", token, chat, config["formats"])
+                continue
+        except SystemExit as e:
+            print(e, flush=True)
+            ok = False
+            not_before = datetime.now(TZ) + RETRY
+            continue
+        except subprocess.CalledProcessError as e:
+            print(f"git не ответил: {e}", flush=True)
+            at = None
+        pause = POLL.total_seconds()
+        if at and at > now:
+            pause = min(pause, (at - datetime.now(TZ)).total_seconds())
+        time.sleep(max(pause, 0))
+    return ok
+
+
+def relaunch():
+    subprocess.run(["gh", "api", "-X", "POST",
+                    f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/telegram.yml/dispatches",
+                    "-f", "ref=main", "-F", "inputs[now]=false"], check=True)
 
 
 def main():
@@ -214,13 +272,11 @@ def main():
         return
     chat = channel(chat)
 
-    config = load("config.json")
-
     if os.environ.get("POST_NOW") == "true":
         slot = f"{datetime.now(TZ):%Y-%m-%d %H:%M} вручную {os.environ.get('GITHUB_RUN_ID', '')}".strip()
         chosen = os.environ.get("POST_FORMATS", "").replace(",", " ").split()
         if not chosen:
-            publish(slot, token, chat, config["formats"])
+            publish(slot, token, chat, load("config.json")["formats"])
             return
         if unknown := set(chosen) - set(FORMATS):
             sys.exit(f"Нет таких форматов: {', '.join(sorted(unknown))}")
@@ -234,16 +290,10 @@ def main():
             sys.exit("\n".join(errors))
         return
 
-    at = next_slot(datetime.now(TZ), config["times"], load("posted.json"))
-    if at is None:
-        print("Сейчас публиковать нечего")
-        return
-    pause = (at - datetime.now(TZ)).total_seconds()
-    if pause > 0:
-        print(f"Жду {at:%H:%M}", flush=True)
-        time.sleep(pause)
-        git("pull", "-q", "--rebase")
-    publish(f"{at:%Y-%m-%d %H:%M}", token, chat, config["formats"])
+    ok = duty(token, chat)
+    relaunch()
+    if not ok:
+        sys.exit("За смену были ошибки, см. выше")
 
 
 if __name__ == "__main__":

@@ -36,8 +36,9 @@ class Pure(unittest.TestCase):
         slot = lambda now, posted={}: bot.next_slot(at(now), times, posted)
         self.assertEqual(slot("2026-12-29 11:11"), at("2026-12-29 12:00"))
         self.assertEqual(slot("2026-12-29 13:59"), at("2026-12-29 12:00"))
-        self.assertIsNone(slot("2026-12-29 14:01"))
-        self.assertIsNone(slot("2026-12-29 12:11", {"2026-12-29 12:00": "x"}))
+        self.assertEqual(slot("2026-12-29 14:01"), at("2026-12-29 23:30"))
+        self.assertEqual(slot("2026-12-29 12:11", {"2026-12-29 12:00": "x"}), at("2026-12-29 23:30"))
+        self.assertEqual(slot("2026-12-29 23:59", {"2026-12-29 23:30": "x"}), at("2026-12-30 12:00"))
         self.assertEqual(slot("2026-12-30 00:41"), at("2026-12-29 23:30"))
 
     def test_pick(self):
@@ -97,10 +98,10 @@ class Publish(unittest.TestCase):
         self.server.server_close()
         shutil.rmtree(self.tmp)
 
-    def run_bot(self, **env):
+    def run_bot(self, code=None, **env):
         base = {**os.environ, "TELEGRAM_API_BASE": f"http://127.0.0.1:{self.server.server_port}", "no_proxy": "127.0.0.1",
                 "TG_BOT_TOKEN": "1:x", "TG_CHANNEL": "@eng", "POST_NOW": "true", "GITHUB_RUN_ID": "5"}
-        return subprocess.run([sys.executable, "telegram/bot.py"], cwd=self.work, env={**base, **env}, capture_output=True, text=True)
+        return subprocess.run([sys.executable, *(["-c", code] if code else ["bot.py"])], cwd=self.work / "telegram", env={**base, **env}, capture_output=True, text=True)
 
     def remote_posted(self):
         out = subprocess.run(["git", "show", "main:telegram/posted.json"], cwd=self.tmp / "origin", check=True, capture_output=True, text=True)
@@ -131,6 +132,47 @@ class Publish(unittest.TestCase):
         self.assertIn("Idiom", self.sent[1]["question"])
         self.assertEqual(len(self.remote_posted()), 2)
         self.assertEqual(self.run_bot(POST_FORMATS="nope").returncode, 1)
+
+    def duty(self, delay, run_for=6, before=""):
+        """Короткое дежурство; пост назначен через delay секунд от сейчас (часы бота сдвинуты)."""
+        (self.work / "telegram/config.json").write_text('{"times": ["12:00"], "formats": ["gap"]}')
+        for a in (["pull", "-q", "--rebase", "--autostash"], ["commit", "-qam", "config"], ["push", "-q"]):
+            subprocess.run(["git", *a], cwd=self.work, check=True, capture_output=True)
+        code = f"""
+import bot, datetime as d
+shift = d.datetime(2027, 1, 5, 12, tzinfo=bot.TZ) - d.timedelta(seconds={delay}) - d.datetime.now(bot.TZ)
+class Clock(d.datetime):
+    @classmethod
+    def now(cls, tz=None):
+        return cls.fromtimestamp((d.datetime.now(tz) + shift).timestamp(), tz)
+bot.datetime = Clock
+bot.RUN_FOR, bot.POLL, bot.RETRY = (d.timedelta(seconds=x) for x in ({run_for}, 1, 2))
+bot.relaunch = lambda: print("RELAUNCH")
+{before}
+bot.main()
+"""
+        return self.run_bot(code, POST_NOW="false")
+
+    def test_duty_posts_once_on_time(self):
+        r = self.duty(3)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(len(self.sent), 1)
+        self.assertEqual(list(self.remote_posted()), ["2027-01-05 12:00"])
+        self.assertIn("RELAUNCH", r.stdout)
+
+    def test_duty_retries_after_reject(self):
+        self.mode = "reject"
+        threading.Timer(3, lambda: setattr(self, "mode", "ok")).start()
+        r = self.duty(0, run_for=9)
+        self.assertEqual(r.returncode, 1)
+        self.assertGreaterEqual(len(self.sent), 2)
+        self.assertLessEqual(len(self.sent), 5)
+        self.assertEqual(list(self.remote_posted()), ["2027-01-05 12:00"])
+        self.assertIn("RELAUNCH", r.stdout)
+
+    def test_duty_ignores_old_slot(self):
+        self.assertEqual(self.duty(-3 * 3600, run_for=2).returncode, 0)
+        self.assertEqual(self.sent, [])
 
     def test_no_secrets(self):
         self.assertEqual(self.run_bot(TG_BOT_TOKEN="").returncode, 0)
