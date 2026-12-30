@@ -1,4 +1,5 @@
-"""Публикует текстовые задания по английскому в Threads: опросы, загадки, «найди ошибку» и другое.
+"""Публикует текстовые задания по английскому в Threads: опросы, «угадай слово», «найди ошибку» и другое.
+Все посты только про изучение английского: общих опросов («сколько ты спишь?») быть не должно.
 
 Запускается из .github/workflows/threads.yml. Устроен как Telegram-бот и берёт у него
 общие части (telegram/bot.py): расписание, выбор задания, отметки в posted.json,
@@ -116,8 +117,9 @@ def fix(i):
                 f"{i['answer']} {i['why']}")
 
 
-def riddle(i):
-    return make(f"🧠 Riddle\n\n{i['riddle']}\n\nWrite your answer in the comments 👇", i["answer"])
+def guess(i):
+    return make(f"🧠 Guess the word\n\n{i['clue']}\n\nIt starts with “{i['letter']}” and has {len(i['answer'])} letters. Write it in the comments 👇",
+                i["answer"])
 
 
 def scramble(i):
@@ -130,7 +132,7 @@ def scramble(i):
 
 
 def question(i):
-    return make(f"💬 Answer in English\n\n{i['question']}\n\nStart like this: “{i['start']}”")
+    return make(f"✏️ Practice: {i['topic']}\n\n{i['question']}\n\nStart like this: “{i['start']}”")
 
 
 def word(i):
@@ -152,7 +154,7 @@ def upgrade(i):
 
 
 FORMATS = {f.__name__: f for f in (gap, mistake, meaning, idiom, emoji, reply, odd, spelling, opposite,
-                                   poll, fix, riddle, scramble, question, word, confuse, upgrade)}
+                                   poll, fix, guess, scramble, question, word, confuse, upgrade)}
 
 
 def token():
