@@ -19,7 +19,8 @@ refresh_token проекта Google. Если есть yt_token.enc (кладё�
 в канал берётся оттуда, а из секрета — только client_id и client_secret. Нет секрета —
 YouTube пропускается. Ошибки — в failed/<видео>.youtube.error.txt.
 
-Threads: видео-пост в профиле Threads. Секрет THREADS_TOKEN (долгоживущий токен
+Threads: видео-пост в профиле Threads. Сейчас на паузе (TH_VIDEO = False), но токен
+всё равно проверяется и продлевается здесь: он нужен и аналитике. Секрет THREADS_TOKEN (долгоживущий токен
 Threads). Дальше он, как и токен Instagram, хранится зашифрованным в
 threads_token.enc и продлевается раз в неделю. Нет секрета и файла — Threads
 пропускается. Ошибки — в failed/<видео>.threads.error.txt.
@@ -55,6 +56,7 @@ YT_TOKEN_FILE = ROOT / "yt_token.enc"
 TH_API = "https://graph.threads.net/v1.0"
 TH_TOKEN_FILE = ROOT / "threads_token.enc"
 TH_TEXT_LIMIT = 500
+TH_VIDEO = False  # ролики в Threads на паузе; True — включить снова
 
 
 def openssl(args, data):
@@ -457,7 +459,7 @@ def publish(mp4, uid, token):
         except Exception as e:
             fail("youtube", e)
 
-    if th_enabled():
+    if TH_VIDEO and th_enabled():
         try:
             tid = publish_threads(mp4, caption)
             print("Threads: опубликовано, id:", tid, flush=True)
