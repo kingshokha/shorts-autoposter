@@ -1,0 +1,17 @@
+[
+{"id": "upgrade-001", "title": "Feelings", "kind": "words", "lines": ["very tired=exhausted", "very happy=delighted", "very sad=miserable", "very angry=furious", "very scared=terrified"]},
+{"id": "upgrade-002", "title": "Size", "kind": "words", "lines": ["very big=huge", "very small=tiny", "very tall=towering", "very thin=skinny"]},
+{"id": "upgrade-003", "title": "Food", "kind": "words", "lines": ["very good=delicious", "very hungry=starving", "very bad=disgusting", "very hot (spicy)=fiery", "very full=stuffed"]},
+{"id": "upgrade-004", "title": "Weather", "kind": "words", "lines": ["very hot=boiling", "very cold=freezing", "very wet=soaked", "very windy=stormy", "very bright=dazzling"]},
+{"id": "upgrade-005", "title": "People", "kind": "words", "lines": ["very smart=brilliant", "very kind=generous", "very funny=hilarious", "very beautiful=gorgeous", "very quiet=silent"]},
+{"id": "upgrade-006", "title": "Things", "kind": "words", "lines": ["very old=ancient", "very clean=spotless", "very dirty=filthy", "very expensive=costly", "very important=essential"]},
+{"id": "upgrade-007", "title": "At work", "kind": "words", "lines": ["very busy=swamped", "very difficult=challenging", "very easy=effortless", "very fast=rapid", "very boring=dull"]},
+{"id": "upgrade-008", "title": "Verbs", "kind": "words", "lines": ["walk slowly=stroll", "run fast=sprint", "speak quietly=whisper", "speak loudly=shout", "look quickly=glance"]},
+{"id": "upgrade-009", "title": "I don't know", "kind": "phrases", "lines": ["I'm not sure.", "I have no idea.", "Let me check.", "That's a good question."]},
+{"id": "upgrade-010", "title": "Thank you", "kind": "phrases", "lines": ["Thanks a lot!", "I really appreciate it.", "That's so kind of you.", "I owe you one!"]},
+{"id": "upgrade-011", "title": "How are you?", "kind": "phrases", "lines": ["How's it going?", "How have you been?", "What's new?", "How are things?"]},
+{"id": "upgrade-012", "title": "I like it", "kind": "phrases", "lines": ["I love it!", "I'm into it.", "It's my kind of thing.", "I'm a big fan of it."]},
+{"id": "upgrade-013", "title": "Goodbye", "kind": "phrases", "lines": ["See you later!", "Take care!", "Have a good one!", "Talk to you soon!"]},
+{"id": "upgrade-014", "title": "Sorry", "kind": "phrases", "lines": ["I apologize.", "My bad!", "It was my mistake.", "Excuse me."]},
+{"id": "upgrade-015", "title": "Yes", "kind": "phrases", "lines": ["Sure!", "Of course!", "Absolutely!", "Sounds good!"]}
+]

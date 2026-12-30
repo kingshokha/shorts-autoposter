@@ -244,8 +244,8 @@ def videos(nets):
                     "title": first_line(f.read_text(encoding="utf-8")), "nets": {}})
     for net, d in nets.items():
         for p in d.get("posts", []):
-            if not p.get("time") or not out:
-                continue
+            if not p.get("time") or not out or (net == "threads" and p.get("type") != "VIDEO"):
+                continue  # текстовые посты Threads к роликам не относятся
             t = ts(p["time"])
             # ролик выходит после запланированного времени — ищем ближайшее видео до него
             best = min(out, key=lambda v: abs(t - datetime.fromisoformat(v["time"]).timestamp()))

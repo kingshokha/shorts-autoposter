@@ -1,0 +1,49 @@
+name: Threads bot
+
+# Текстовые задания по английскому в Threads. Время постов — threads/config.json.
+# Бот дежурит 5,5 часа и сам запускает себе смену. Расписание — запасной вариант:
+# GitHub пропускает большинство запусков.
+on:
+  schedule:
+    - cron: "23,53 * * * *"
+  workflow_dispatch:
+    inputs:
+      now:
+        description: "Опубликовать один пост прямо сейчас"
+        type: boolean
+        default: true
+      formats:
+        description: "По одному посту каждого формата, например: poll riddle (пусто — случайный)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  # Ручной пост не ждёт окончания дежурства.
+  group: threads-${{ inputs.now && 'now' || 'duty' }}
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            telegram
+            threads
+      - name: Post
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IG_TOKEN_KEY: ${{ secrets.IG_TOKEN_KEY }}
+          POST_NOW: ${{ inputs.now }}
+          POST_FORMATS: ${{ inputs.formats }}
+        run: |
+          git config user.name "ig-autopost"
+          git config user.email "actions@users.noreply.github.com"
+          python3 threads/threads_bot.py

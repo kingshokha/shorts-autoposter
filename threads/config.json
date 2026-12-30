@@ -1,0 +1,17 @@
+{
+ "09:10": ["word"],
+ "10:05": ["gap"],
+ "11:15": ["fix"],
+ "12:05": ["poll"],
+ "13:10": ["odd", "spelling"],
+ "14:05": ["riddle"],
+ "15:15": ["meaning", "opposite"],
+ "16:05": ["mistake"],
+ "17:10": ["question"],
+ "18:05": ["idiom", "emoji"],
+ "19:10": ["gap"],
+ "20:15": ["poll"],
+ "21:10": ["reply", "confuse"],
+ "22:05": ["fix", "scramble"],
+ "23:10": ["spelling", "upgrade"]
+}

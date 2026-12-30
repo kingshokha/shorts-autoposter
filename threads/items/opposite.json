@@ -1,0 +1,17 @@
+[
+{"id": "opposite-001", "word": "generous", "answer": "selfish", "wrong": ["kind", "rich", "polite"], "why": "A generous person shares. A selfish person doesn't."},
+{"id": "opposite-002", "word": "arrive", "answer": "leave", "wrong": ["come", "stay", "travel"], "why": "Arrive = get to a place. Leave = go away from it."},
+{"id": "opposite-003", "word": "shallow", "answer": "deep", "wrong": ["wide", "cold", "thin"], "why": "A pool can be shallow (safe for kids) or deep."},
+{"id": "opposite-004", "word": "borrow", "answer": "lend", "wrong": ["buy", "take", "steal"], "why": "You borrow from someone. They lend to you."},
+{"id": "opposite-005", "word": "ancient", "answer": "modern", "wrong": ["old", "big", "famous"], "why": "An ancient temple, a modern city."},
+{"id": "opposite-006", "word": "rude", "answer": "polite", "wrong": ["angry", "loud", "shy"], "why": "A rude person says no \"please\" or \"thank you\"."},
+{"id": "opposite-007", "word": "increase", "answer": "decrease", "wrong": ["grow", "improve", "continue"], "why": "Increase = become more. Decrease = become less."},
+{"id": "opposite-008", "word": "tight", "answer": "loose", "wrong": ["small", "short", "heavy"], "why": "These jeans are tight. Those are loose."},
+{"id": "opposite-009", "word": "accept", "answer": "refuse", "wrong": ["agree", "receive", "allow"], "why": "Accept an invitation, or refuse it."},
+{"id": "opposite-010", "word": "noisy", "answer": "quiet", "wrong": ["busy", "loud", "crowded"], "why": "A noisy street, a quiet library."},
+{"id": "opposite-011", "word": "remember", "answer": "forget", "wrong": ["know", "learn", "think"], "why": "Remember your keys! Don't forget them!"},
+{"id": "opposite-012", "word": "success", "answer": "failure", "wrong": ["win", "luck", "goal"], "why": "Every success starts with some failure."},
+{"id": "opposite-013", "word": "brave", "answer": "cowardly", "wrong": ["strong", "calm", "smart"], "why": "A brave person faces fear. A cowardly person runs away."},
+{"id": "opposite-014", "word": "artificial", "answer": "natural", "wrong": ["plastic", "false", "new"], "why": "Artificial light comes from a lamp. Natural light comes from the sun."},
+{"id": "opposite-015", "word": "rough", "answer": "smooth", "wrong": ["hard", "thick", "sharp"], "why": "A stone can be rough. Glass is smooth."}
+]

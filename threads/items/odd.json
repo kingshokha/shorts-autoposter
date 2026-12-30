@@ -1,0 +1,22 @@
+[
+{"id": "odd-001", "answer": "carrot", "wrong": ["apple", "banana", "grape"], "why": "A carrot is a vegetable. The others are fruit."},
+{"id": "odd-002", "answer": "chair", "wrong": ["spoon", "fork", "knife"], "why": "You sit on a chair. You eat with the others."},
+{"id": "odd-003", "answer": "Monday", "wrong": ["June", "April", "March"], "why": "Monday is a day. The others are months."},
+{"id": "odd-004", "answer": "whale", "wrong": ["shark", "salmon", "tuna"], "why": "A whale is a mammal. The others are fish."},
+{"id": "odd-005", "answer": "quickly", "wrong": ["happy", "tall", "clean"], "why": "\"Quickly\" is an adverb. The others are adjectives."},
+{"id": "odd-006", "answer": "bicycle", "wrong": ["car", "bus", "truck"], "why": "A bicycle has no engine."},
+{"id": "odd-007", "answer": "penguin", "wrong": ["eagle", "parrot", "pigeon"], "why": "Penguins are birds, but they can't fly."},
+{"id": "odd-008", "answer": "teacher", "wrong": ["school", "office", "hospital"], "why": "A teacher is a person. The others are places."},
+{"id": "odd-009", "answer": "went", "wrong": ["eat", "drink", "sleep"], "why": "\"Went\" is in the past. The others are in the present."},
+{"id": "odd-010", "answer": "rice", "wrong": ["orange juice", "milk", "tea"], "why": "You eat rice. You drink the others."},
+{"id": "odd-011", "answer": "gloves", "wrong": ["boots", "sandals", "sneakers"], "why": "You wear gloves on your hands. The others go on your feet."},
+{"id": "odd-012", "answer": "sofa", "wrong": ["oven", "fridge", "toaster"], "why": "You find a sofa in the living room. The others are kitchen machines."},
+{"id": "odd-013", "answer": "moon", "wrong": ["triangle", "circle", "square"], "why": "The moon is not a shape name."},
+{"id": "odd-014", "answer": "angry", "wrong": ["glad", "happy", "cheerful"], "why": "Angry is a bad feeling. The others mean \"happy\"."},
+{"id": "odd-015", "answer": "song", "wrong": ["drum", "violin", "guitar"], "why": "A song is music. The others are instruments."},
+{"id": "odd-016", "answer": "library", "wrong": ["bakery", "supermarket", "bookstore"], "why": "You borrow books from a library. You buy things in the others."},
+{"id": "odd-017", "answer": "children", "wrong": ["book", "dog", "city"], "why": "\"Children\" is plural. The others are singular."},
+{"id": "odd-018", "answer": "spider", "wrong": ["ant", "bee", "butterfly"], "why": "A spider has eight legs. Insects have six."},
+{"id": "odd-019", "answer": "aunt", "wrong": ["uncle", "brother", "father"], "why": "An aunt is a woman. The others are men."},
+{"id": "odd-020", "answer": "advice", "wrong": ["chair", "bottle", "phone"], "why": "\"Advice\" is uncountable. We can't say \"two advices\"."}
+]

@@ -1,0 +1,22 @@
+[
+{"id": "emoji-001", "emoji": "🌧 🐱 🐶", "answer": "It's raining cats and dogs", "wrong": ["Pets don't like water", "Every cloud has a silver lining", "Let the cat out of the bag"], "why": "It's raining cats and dogs = it's raining very hard."},
+{"id": "emoji-002", "emoji": "⏰ ✈️", "answer": "Time flies", "wrong": ["Better late than never", "Miss the boat", "Take your time"], "why": "Time flies = time passes very quickly. \"My son is 10 already. Time flies!\""},
+{"id": "emoji-003", "emoji": "🍎 📅 👩‍⚕️ 🚫", "answer": "An apple a day keeps the doctor away", "wrong": ["You are what you eat", "The apple of my eye", "Health is better than wealth"], "why": "This saying means: eat healthy food and you won't get sick often."},
+{"id": "emoji-004", "emoji": "🌅 🐦 🪱", "answer": "The early bird catches the worm", "wrong": ["Kill two birds with one stone", "A bird in the hand", "Free as a bird"], "why": "This saying means: if you start early, you have a better chance of success."},
+{"id": "emoji-005", "emoji": "📋 💼 🐝", "answer": "Busy as a bee", "wrong": ["Sweet as honey", "Quiet as a mouse", "Light as a feather"], "why": "Busy as a bee = very busy, always working."},
+{"id": "emoji-006", "emoji": "⏰ 🟰 💰", "answer": "Time is money", "wrong": ["Money doesn't grow on trees", "Better late than never", "Save for a rainy day"], "why": "Time is money = time is valuable, so don't waste it."},
+{"id": "emoji-007", "emoji": "💵 🚫 🌳", "answer": "Money doesn't grow on trees", "wrong": ["Time is money", "Turn over a new leaf", "Rich as a king"], "why": "This saying means: money is not easy to get, so be careful how you spend it."},
+{"id": "emoji-008", "emoji": "🐦 🐦 1️⃣ 🪨", "answer": "Kill two birds with one stone", "wrong": ["The early bird catches the worm", "Birds of a feather", "Leave no stone unturned"], "why": "Kill two birds with one stone = do two things with one action."},
+{"id": "emoji-009", "emoji": "😴 👶", "answer": "Sleep like a baby", "wrong": ["Cry like a baby", "Hit the books", "Wake up early"], "why": "Sleep like a baby = sleep very well."},
+{"id": "emoji-010", "emoji": "😄 ☁️ 9️⃣", "answer": "On cloud nine", "wrong": ["Under the weather", "Every cloud has a silver lining", "Head in the clouds"], "why": "On cloud nine = very, very happy. \"She got the job! She's on cloud nine.\""},
+{"id": "emoji-011", "emoji": "🐘 🏠", "answer": "The elephant in the room", "wrong": ["A big family", "Home sweet home", "Animal farm"], "why": "The elephant in the room = a big problem that nobody talks about."},
+{"id": "emoji-012", "emoji": "🔥 🚫 💨", "answer": "No smoke without fire", "wrong": ["Fire away", "Up in smoke", "Play with fire"], "why": "This saying means: if people talk about it, some of it is probably true."},
+{"id": "emoji-013", "emoji": "📖 🚫 👀 🧥", "answer": "Don't judge a book by its cover", "wrong": ["Hit the books", "Read between the lines", "An open book"], "why": "This saying means: don't judge people or things by how they look."},
+{"id": "emoji-014", "emoji": "🧠 ⛈️", "answer": "Brainstorm", "wrong": ["Head in the clouds", "Under the weather", "Storm in a teacup"], "why": "Brainstorm = think of many ideas quickly."},
+{"id": "emoji-015", "emoji": "🦋 🦋 😰", "answer": "Butterflies in my stomach", "wrong": ["Free as a bird", "Spread your wings", "Social butterfly"], "why": "Butterflies in my stomach = I feel nervous."},
+{"id": "emoji-016", "emoji": "👀 🍎", "answer": "The apple of my eye", "wrong": ["Eye for an eye", "See eye to eye", "An apple a day"], "why": "The apple of my eye = the person I love most."},
+{"id": "emoji-017", "emoji": "🌙 🌕 🔵", "answer": "Once in a blue moon", "wrong": ["Over the moon", "Good night", "Ask for the moon"], "why": "Once in a blue moon = very rarely."},
+{"id": "emoji-018", "emoji": "🐟 🚫 💧", "answer": "Like a fish out of water", "wrong": ["Drink like a fish", "Plenty of fish in the sea", "Big fish"], "why": "Like a fish out of water = uncomfortable in a new place."},
+{"id": "emoji-019", "emoji": "🏠 ❤️", "answer": "Home is where the heart is", "wrong": ["Heart of stone", "Bring the house down", "Heart to heart"], "why": "This saying means: your real home is with the people you love."},
+{"id": "emoji-020", "emoji": "👂 🧱", "answer": "The walls have ears", "wrong": ["I'm all ears", "Hit the wall", "Play it by ear"], "why": "This saying means: be careful, someone may be listening."}
+]
