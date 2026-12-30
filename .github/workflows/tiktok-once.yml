@@ -1,0 +1,38 @@
+name: TikTok once
+
+# Разовая публикация только в TikTok роликов, уже вышедших в других сетях.
+on:
+  workflow_dispatch:
+    inputs:
+      stems:
+        description: "Имена роликов без .mp4 через пробел, например 2026-12-26_2100_witc-garden-photos"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tiktok-once
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Publish to TikTok
+        env:
+          STEMS: ${{ inputs.stems }}
+          IG_TOKEN_KEY: ${{ secrets.IG_TOKEN_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          git config user.name "ig-autopost"
+          git config user.email "actions@users.noreply.github.com"
+          python tiktok_once.py
