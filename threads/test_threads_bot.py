@@ -22,9 +22,8 @@ class Texts(unittest.TestCase):
                 self.assertNotRegex(p["text"], "[а-яА-ЯёЁ]")
                 if "text_entities" in p:
                     e = json.loads(p["text_entities"])[0]
-                    raw = p["text"].encode("utf-16-le")
-                    self.assertTrue(raw[:e["offset"] * 2].decode("utf-16-le").endswith("answer: "))
-                    self.assertEqual(len(raw), (e["offset"] + e["length"]) * 2)
+                    self.assertTrue(p["text"][:e["offset"]].endswith("answer: "))
+                    self.assertEqual(len(p["text"]), e["offset"] + e["length"])
                 if "wrong" in item:
                     opts = json.loads(p["poll_attachment"])
                     self.assertEqual(len(opts), 4)

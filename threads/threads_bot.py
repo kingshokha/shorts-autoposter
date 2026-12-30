@@ -40,17 +40,13 @@ class Rejected(Exception):
     """Threads точно не опубликовал пост, можно пробовать снова."""
 
 
-def u16(s):
-    """Длина в UTF-16, как в JS: смещение спойлера после эмодзи."""
-    return len(s.encode("utf-16-le")) // 2
-
-
 def make(text, hidden=None, options=None, after=""):
     """hidden — текст под спойлером, options — варианты опроса, after — строка в конце."""
     p = {"media_type": "TEXT", "topic_tag": TOPIC}
     if hidden:
         text += "\n\nTap to see the answer: "
-        p["text_entities"] = json.dumps([{"entity_type": "SPOILER", "offset": u16(text), "length": u16(hidden)}])
+        # Позиции Threads считает в символах Unicode: при UTF-16 отвечает «Out of Bounds»
+        p["text_entities"] = json.dumps([{"entity_type": "SPOILER", "offset": len(text), "length": len(hidden)}])
         text += hidden
     text += after
     # Эмодзи Threads считает по байтам, поэтому меряем в байтах с запасом
