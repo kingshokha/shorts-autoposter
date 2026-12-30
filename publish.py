@@ -24,7 +24,13 @@ Threads: видео-пост в профиле Threads. Сейчас на пау
 Threads). Дальше он, как и токен Instagram, хранится зашифрованным в
 threads_token.enc и продлевается раз в неделю. Нет секрета и файла — Threads
 пропускается. Ошибки — в failed/<видео>.threads.error.txt.
+
+TikTok: через Buffer (buffer.com). Свой API TikTok не публикует открытые ролики из
+приложений, сделанных только для своих аккаунтов, а Buffer такую проверку прошёл.
+Секрет BUFFER_API_KEY — личный ключ Buffer, к которому подключён TikTok. Нет
+секрета — TikTok пропускается. Ошибки — в failed/<видео>.tiktok.error.txt.
 """
+import base64
 import json
 import os
 import shutil
@@ -56,6 +62,10 @@ YT_TOKEN_FILE = ROOT / "yt_token.enc"
 TH_API = "https://graph.threads.net/v1.0"
 TH_TOKEN_FILE = ROOT / "threads_token.enc"
 TH_TEXT_LIMIT = 500
+BUFFER_API = "https://api.buffer.com"
+BUFFER_UPLOAD = "https://uploads.buffer.com/uploads"
+BUFFER_KEY = os.environ.get("BUFFER_API_KEY", "").strip()
+TT_TEXT_LIMIT = 2200
 TH_VIDEO = False  # ролики в Threads на паузе; True — включить снова
 
 
@@ -391,6 +401,94 @@ def publish_threads(mp4, caption):
     return res["id"]
 
 
+# ---------------------------------------------------------------- TikTok (Buffer)
+def tt_enabled():
+    return bool(BUFFER_KEY)
+
+
+def buffer_api(query, variables=None):
+    r = requests.post(BUFFER_API, timeout=120, json={"query": query, "variables": variables or {}},
+                      headers={"Authorization": f"Bearer {BUFFER_KEY}"})
+    if r.status_code >= 400:
+        raise RuntimeError(f"Buffer: {r.status_code} {r.text[:300]}")
+    d = r.json()
+    if d.get("errors"):
+        raise RuntimeError(f"Buffer: {json.dumps(d['errors'], ensure_ascii=False)[:300]}")
+    return d["data"]
+
+
+def tt_channel():
+    """Канал TikTok в Buffer: (id организации, id канала, имя). Канал должен быть один,
+    иначе непонятно, куда публиковать."""
+    found = []
+    for org in buffer_api("query { account { organizations { id } } }")["account"]["organizations"]:
+        channels = buffer_api(
+            "query($org: OrganizationId!) { channels(input: {organizationId: $org}) "
+            "{ id name service isDisconnected isLocked } }", {"org": org["id"]})["channels"]
+        found += [(org["id"], c) for c in channels if c["service"].lower() == "tiktok"]
+    if len(found) != 1:
+        names = ", ".join(c["name"] for _, c in found) or "ни одного"
+        raise RuntimeError(f"в Buffer нужен ровно один аккаунт TikTok, а подключено: {names}")
+    org_id, c = found[0]
+    if c["isDisconnected"] or c["isLocked"]:
+        raise RuntimeError(f"аккаунт TikTok {c['name']} отключён в Buffer, его надо подключить заново")
+    return org_id, c["id"], c["name"]
+
+
+def tt_check():
+    if not tt_enabled():
+        return "не настроен"
+    try:
+        return f"ok: {tt_channel()[2]}"
+    except (RuntimeError, requests.RequestException, ValueError, KeyError, TypeError) as e:
+        return f"ошибка: {e}"[:300]
+
+
+def tt_upload(mp4, org_id):
+    """Загрузить файл в Buffer и дождаться обработки. Возвращает id файла."""
+    def b64(v):
+        return base64.b64encode(v.encode()).decode()
+    data = mp4.read_bytes()
+    r = requests.post(BUFFER_UPLOAD, data=data, timeout=600, headers={
+        "Authorization": f"Bearer {BUFFER_KEY}", "Tus-Resumable": "1.0.0",
+        "Content-Type": "application/offset+octet-stream", "Upload-Length": str(len(data)),
+        "Upload-Metadata": f"filename {b64(mp4.name)},organizationId {b64(org_id)}"})
+    if r.status_code >= 400:
+        raise RuntimeError(f"Buffer загрузка: {r.status_code} {r.text[:300]}")
+    return r.json()["id"]
+
+
+def publish_tiktok(mp4, caption):
+    """Публикация сразу. Возвращает (id поста, подтвердил ли Buffer выход ролика).
+
+    Создание поста не повторяется: после обрыва связи пост мог уже уйти, и повтор
+    дал бы дубль."""
+    org_id, channel_id, _ = tt_channel()
+    asset = tt_upload(mp4, org_id)
+    res = buffer_api(
+        "mutation($input: CreatePostInput!) { createPost(input: $input) { "
+        "... on PostActionSuccess { post { id } } ... on MutationError { message } } }",
+        {"input": {"channelId": channel_id, "text": caption[:TT_TEXT_LIMIT],
+                   "schedulingType": "automatic", "mode": "shareNow",
+                   "assets": [{"video": {"id": asset}}]}})["createPost"]
+    if not res.get("post"):
+        raise RuntimeError(f"Buffer не принял пост: {res.get('message')}")
+    pid = res["post"]["id"]
+    for _ in range(40):
+        time.sleep(15)
+        try:
+            post = buffer_api("query($id: PostId!) { post(input: {id: $id}) "
+                              "{ status error { message } } }", {"id": pid})["post"]
+        except (RuntimeError, requests.RequestException, ValueError) as e:
+            print("TikTok: статус пока недоступен:", str(e)[:200], flush=True)
+            continue
+        if post["status"].lower() == "sent":
+            return pid, True
+        if post["status"].lower() == "error":
+            raise RuntimeError(f"TikTok: {(post.get('error') or {}).get('message')}")
+    return pid, False
+
+
 FAILED = ROOT / "failed"
 MAX_RUN = 5.5 * 3600  # GitHub обрывает задание через 6 часов
 
@@ -467,6 +565,15 @@ def publish(mp4, uid, token):
         except Exception as e:
             fail("threads", e)
 
+    if tt_enabled():
+        try:
+            pid, sent = publish_tiktok(mp4, caption)
+            print("TikTok:", "опубликовано" if sent else "отправлено, выход не подтверждён",
+                  "— id в Buffer:", pid, flush=True)
+            results["tiktok"] = "ok" if sent else "отправлен, не подтверждён"
+        except Exception as e:
+            fail("tiktok", e)
+
     # Видео удаляем, чтобы репозиторий не разрастался; подпись оставляем как журнал
     dest = POSTED if "ok" in results.values() else FAILED
     dest.mkdir(exist_ok=True)
@@ -488,6 +595,8 @@ def main():
     print("Threads:", th_status, flush=True)
     yt_status = yt_check()
     print("YouTube:", yt_status, flush=True)
+    tt_status = tt_check()
+    print("TikTok:", tt_status, flush=True)
     while True:
         sync()
         queue = [m for m in sorted(QUEUE.glob("*.mp4")) if video_time(m)]
@@ -498,6 +607,7 @@ def main():
             "facebook": fb_status,
             "threads": th_status,
             "youtube": yt_status,
+            "tiktok": tt_status,
         }, ensure_ascii=False, indent=1) + "\n")
         if not queue:
             sync("Instagram: очередь пуста")
