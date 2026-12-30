@@ -215,9 +215,9 @@ def publish(slot, formats):
         sys.exit(f"Непонятно, вышел ли пост ({type(e).__name__}). Повторять не буду, чтобы не было дубля.")
     print(f"{slot}: опубликован {item['id']}, id {res.get('id')}", flush=True)
     try:
-        print(json.dumps(call("GET", res["id"], tok, fields="permalink,text,text_entities,topic_tag"), ensure_ascii=False), flush=True)
+        print(call("GET", res["id"], tok, fields="permalink")["permalink"], flush=True)
     except Exception as e:
-        print("Ссылку получить не удалось:", type(e).__name__, flush=True)
+        print("Ссылку получить не удалось:", e, flush=True)
 
 
 def code():
