@@ -1,8 +1,11 @@
-"""Собирает статистику Instagram, Facebook и Threads для дашборда (dashboard.html).
+"""Собирает статистику Instagram, Facebook и Threads для дашборда (dashboard.html),
+а также общие просмотры всех каналов, включая YouTube и TikTok, для виджета.
 
 Запускается из .github/workflows/analytics.yml раз в несколько часов. Пишет:
   analytics/data.json     — свежий срез: аккаунты, ролики по сетям, сводка по видео;
-  analytics/history.json  — по одной точке в день: подписчики и суммарные просмотры.
+  analytics/history.json  — по одной точке в день: подписчики и суммарные просмотры;
+  analytics/views.json    — короткий файл для виджета: просмотры по каналам и по дням;
+  analytics/tiktok.json   — последние известные просмотры каждого ролика TikTok.
 
 Токены берёт те же, что publish.py, но только читает их и не продлевает,
 чтобы не спорить с публикатором за token.enc / threads_token.enc.
@@ -11,6 +14,8 @@
 import json
 import os
 import re
+import subprocess
+import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -21,7 +26,7 @@ import publish as P
 ROOT = Path(__file__).parent
 OUT = ROOT / "analytics"
 TZ = P.TZ
-LIMIT = 100          # сколько последних роликов смотреть в каждой сети
+LIMIT = 1000         # сколько последних роликов смотреть в каждой сети (итог должен быть по всем)
 MATCH_WINDOW = 3 * 3600  # пост в сети относим к видео из posted/, если разница во времени меньше
 
 
@@ -231,6 +236,106 @@ def threads():
     return {"account": acc, "posts": posts, "notes": notes}
 
 
+# ---------------------------------------------------------------- YouTube и TikTok (для виджета)
+TT_USER = "machovee_eng"
+
+
+def youtube_views():
+    """Сумма просмотров всех видео канала. Итог в statistics канала обновляется реже, поэтому по видео."""
+    if not P.yt_enabled():
+        raise RuntimeError("не настроен")
+    head = {"Authorization": f"Bearer {P.yt_access_token()}"}
+
+    def yt(path, **params):
+        r = requests.get(f"https://www.googleapis.com/youtube/v3/{path}", params=params, headers=head, timeout=60)
+        if r.status_code >= 400:
+            raise RuntimeError(f"{path}: {r.status_code} {r.text[:300]}")
+        return r.json()
+
+    ch = yt("channels", part="contentDetails,snippet", mine="true")["items"][0]
+    uploads = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+    ids, page = [], None
+    while True:
+        d = yt("playlistItems", part="contentDetails", playlistId=uploads, maxResults=50,
+               **({"pageToken": page} if page else {}))
+        ids += [i["contentDetails"]["videoId"] for i in d["items"]]
+        page = d.get("nextPageToken")
+        if not page:
+            break
+    total = 0
+    for i in range(0, len(ids), 50):
+        for v in yt("videos", part="statistics", id=",".join(ids[i:i + 50]))["items"]:
+            total += int(v["statistics"].get("viewCount", 0))
+    print(f"youtube: {ch['snippet']['title']}, {len(ids)} видео, {total} просмотров")
+    return total
+
+
+def tiktok_views():
+    """Сумма просмотров роликов TikTok с открытой страницы профиля.
+
+    yt-dlp видит все ролики; если TikTok его не пустил, берём последние ~10 из виджета
+    профиля, а у остальных оставляем прошлые цифры из tiktok.json.
+    """
+    file = OUT / "tiktok.json"
+    seen = json.loads(file.read_text()) if file.exists() else {}
+    fresh = {}
+    r = subprocess.run([sys.executable, "-m", "yt_dlp", "--flat-playlist", "--dump-json",
+                        f"https://www.tiktok.com/@{TT_USER}"], capture_output=True, text=True, timeout=240)
+    for line in r.stdout.splitlines():
+        v = json.loads(line)
+        if isinstance(v.get("view_count"), int):
+            fresh[str(v["id"])] = v["view_count"]
+    full = bool(fresh) and r.returncode == 0
+    print(f"tiktok: yt-dlp {len(fresh)} роликов", r.stderr.strip()[-300:])
+    if not full:
+        e = requests.get(f"https://www.tiktok.com/embed/@{TT_USER}", timeout=60,
+                         headers={"User-Agent": "Mozilla/5.0"})
+        m = re.search(r'<script id="__FRONTITY_CONNECT_STATE__"[^>]*>(.*?)</script>', e.text, re.S)
+        for d in (json.loads(m.group(1))["source"]["data"].values() if m else []):
+            for v in (d.get("videoList") or []) if isinstance(d, dict) else []:
+                if isinstance(v.get("playCount"), int):
+                    fresh[str(v["id"])] = v["playCount"]
+        print(f"tiktok: embed {e.status_code}, всего {len(fresh)} роликов")
+    if not fresh:
+        raise RuntimeError("TikTok не отдал просмотры")
+    if not full and not seen:
+        raise RuntimeError("TikTok отдал только часть роликов")
+    seen = fresh if full else {**seen, **fresh}
+    file.write_text(json.dumps(seen, indent=1, sort_keys=True) + "\n")
+    return sum(seen.values())
+
+
+def widget(nets, now):
+    """views.json: итог по каждому каналу и по одной точке в день (последние 60)."""
+    file = OUT / "views.json"
+    old = json.loads(file.read_text()) if file.exists() else {}
+    days = old.get("days") or []
+    last = {c["id"]: c for c in old.get("channels", [])}
+    stamp = int(now.timestamp() * 1000)
+    channels = []
+    for cid in ("instagram", "youtube", "facebook", "tiktok", "threads"):
+        prev = last.get(cid, {"id": cid, "views": None, "at": None})
+        try:
+            if cid == "youtube":
+                views = youtube_views()
+            elif cid == "tiktok":
+                views = tiktok_views()
+            else:
+                d = nets[cid]
+                known = [p["views"] for p in d["posts"] if p.get("views") is not None]
+                if d.get("error") or not known:
+                    raise RuntimeError(d.get("error") or "нет просмотров")
+                views = sum(known)
+            channels.append({"id": cid, "views": views, "at": stamp})
+        except Exception as e:  # noqa: BLE001 — остаётся прошлая цифра с её временем
+            print(f"виджет, {cid}: ошибка: {str(e)[:300]}")
+            channels.append(prev)
+    point = {"date": now.strftime("%Y-%m-%d"), **{c["id"]: c["views"] for c in channels}}
+    days = [d for d in days if d["date"] != point["date"]] + [point]
+    file.write_text(json.dumps({"updated": stamp, "channels": channels, "days": days[-60:]},
+                               ensure_ascii=False, indent=1) + "\n")
+
+
 # ---------------------------------------------------------------- сводка
 def videos(nets):
     """Свести посты разных сетей к видео из posted/ по времени публикации."""
@@ -272,6 +377,8 @@ def main():
     data = {"updated": now.strftime("%Y-%m-%d %H:%M"), "tz": "UTC+5",
             "networks": nets, "videos": videos(nets)}
     (OUT / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+
+    widget(nets, now)
 
     hist_file = OUT / "history.json"
     hist = json.loads(hist_file.read_text()) if hist_file.exists() else []
