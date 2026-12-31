@@ -516,6 +516,24 @@ def video_time(mp4):
         return None
 
 
+def next_time():
+    times = [video_time(m) for m in QUEUE.glob("*.mp4") if video_time(m)]
+    return min(times) if times else None
+
+
+def nap(seconds, step=300):
+    """Спать до следующего ролика, раз в 5 минут подтягивая очередь. True — если за это
+    время добавили ролик на более раннее время (или ближайший убрали) и план надо пересчитать."""
+    planned, end = next_time(), time.time() + seconds
+    while (left := end - time.time()) > 0:
+        time.sleep(min(step, left))
+        if end - time.time() > 0:
+            git("pull", "--rebase", "--autostash", "-q")
+            if next_time() != planned:
+                return True
+    return False
+
+
 def publish(mp4, uid, token):
     """Опубликовать во все настроенные сети. Возвращает строку с итогом для коммита."""
     txt = mp4.with_suffix(".txt")
@@ -623,7 +641,8 @@ def main():
         left = MAX_RUN - (time.time() - start)
         if wait > left:
             # Время задания кончается — досыпаем и запускаем себя заново
-            time.sleep(max(left, 0))
+            if nap(max(left, 0)):
+                continue
             sync("Instagram: продолжение")
             r = subprocess.run(["gh", "workflow", "run", "instagram.yml", "--ref", BRANCH],
                                cwd=ROOT, capture_output=True, text=True)
@@ -631,7 +650,7 @@ def main():
             return
         print(f"Следующее видео через {wait / 60:.0f} мин", flush=True)
         sync("Instagram: обновить статус")
-        time.sleep(wait)
+        nap(wait)
 
 
 if __name__ == "__main__":

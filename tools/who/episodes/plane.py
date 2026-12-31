@@ -1,0 +1,18 @@
+EP=dict(slug='passengers',title='5 passengers on every plane',noun='passengers',your='your next flight',one='passenger',room=dict(kind='plane',accent='#3f6d9a',floor='#7d92b4'),end=(1,2,4),
+ rounds=[
+ dict(w='petrified',lv='C2',easy=[('A2','scared')],m='extremely frightened',s="He's petrified. It's his first flight.",slot='FL',base=('seat',dict(c='#3f6d9a')),
+  look=dict(skin='tan',hair=('spiky','#7a4a2a'),outfit=('striped','#fbfaf4','#c2413b'),pants='#5b6b8a',shape='long'),
+  A=dict(expr='nervous',arms='armrest'),B=dict(expr='petrified',arms='armrest',wild=1,fxs=['sweatdrops','exclaim']),sfx=['gasp',('heartbeat',.35)]),
+ dict(w='talkative',lv='C1',easy=[('A1','friendly')],m='liking to talk a lot',s="She's so talkative. She hasn't stopped since takeoff.",slot='BL',base=('seat',dict(c='#3f6d9a')),
+  look=dict(skin='brown',hair=('curly','#3a2420'),outfit=('cardigan','#f2b134','#fff4e2'),fem=1,extra=[('earrings','#ef6a56')],pants='#7a4f6c'),
+  A=dict(expr='happy',arms=('rest','wave')),B=dict(expr='talking',arms=('shrug','point_up'),fxs=[('blah',dict(x=590,y=300))]),sfx=['babble']),
+ dict(w='queasy',lv='C2',easy=[('A1','sick')],m='feeling that you want to vomit',s="He feels queasy. He needs a paper bag.",slot='FR',base=('seat',dict(c='#3f6d9a')),who='Who feels',q='Who feels queasy?',
+  look=dict(skin='light',hair=('short','#d9a441'),outfit=('hoodie','#6f8fc0'),shape='round',pants='#4a4f5c'),
+  A=dict(expr='queasy',arms=('heart','rest')),B=dict(expr='sick',arms='near',hold=('bag',None),fxs=['dizzy']),sfx=['bubbles',('gulp',.75)]),
+ dict(w='furious',lv='B2',easy=[('A1','angry')],m='extremely angry',s="He's furious. His flight is six hours late.",slot='BC',base=('seat',dict(c='#3f6d9a')),
+  look=dict(skin='olive',hair=('bald','#4a3a38'),beard=('moustache','#4a3a38'),outfit=('suit','#5a4a5e','#fbfaf4','#2f7d6b'),shape='square',glasses=('round','#2b2024')),
+  A=dict(expr='grumpy',arms='crossed'),B=dict(expr='furious',arms='up_fist',fxs=['steam','anger']),alt=(3.3,1.0),sfx=['growl',('steam',.4)]),
+ dict(w='starving',lv='B2',easy=[('A1','hungry')],m='extremely hungry',s="She's starving. She ordered three dinners.",slot='BR',base=('seat',dict(c='#3f6d9a')),
+  look=dict(skin='fair',hair=('pigtails','#c2562b'),outfit=('overalls','#5b7fae','#f2e2b8'),fem=1,extra=['freckles'],shape='round'),
+  A=dict(expr='hungry',arms=('show','show'),hold=('fork','knife')),B=dict(expr='eating',arms=('mouth','show'),hold=('burger','pizza'),fxs=['snacks','crumbs']),sfx=['munch',('ding',1.1)]),
+ ])
