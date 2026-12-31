@@ -1,0 +1,136 @@
+{
+ "updated": 1798750702771,
+ "channels": [
+  {
+   "id": "instagram",
+   "views": 717930,
+   "at": 1798750702771
+  },
+  {
+   "id": "youtube",
+   "views": 19510,
+   "at": 1798750702771
+  },
+  {
+   "id": "facebook",
+   "views": 15253,
+   "at": 1798750702771
+  },
+  {
+   "id": "tiktok",
+   "views": 10267,
+   "at": 1798750702771
+  },
+  {
+   "id": "threads",
+   "views": 506,
+   "at": 1798750702771
+  }
+ ],
+ "days": [
+  {
+   "date": "2026-12-20",
+   "instagram": 250919,
+   "youtube": null,
+   "facebook": 3,
+   "tiktok": null,
+   "threads": 306
+  },
+  {
+   "date": "2026-12-21",
+   "instagram": 268147,
+   "youtube": null,
+   "facebook": 3,
+   "tiktok": null,
+   "threads": 312
+  },
+  {
+   "date": "2026-12-22",
+   "instagram": 285188,
+   "youtube": null,
+   "facebook": 6,
+   "tiktok": null,
+   "threads": 328
+  },
+  {
+   "date": "2026-12-23",
+   "instagram": 304205,
+   "youtube": null,
+   "facebook": 10,
+   "tiktok": null,
+   "threads": 342
+  },
+  {
+   "date": "2026-12-24",
+   "instagram": 317658,
+   "youtube": null,
+   "facebook": 363,
+   "tiktok": null,
+   "threads": 352
+  },
+  {
+   "date": "2026-12-25",
+   "instagram": 350832,
+   "youtube": null,
+   "facebook": 774,
+   "tiktok": null,
+   "threads": 358
+  },
+  {
+   "date": "2026-12-26",
+   "instagram": 447633,
+   "youtube": null,
+   "facebook": 1406,
+   "tiktok": null,
+   "threads": 365
+  },
+  {
+   "date": "2026-12-27",
+   "instagram": 537108,
+   "youtube": null,
+   "facebook": 12580,
+   "tiktok": null,
+   "threads": 373
+  },
+  {
+   "date": "2026-12-28",
+   "instagram": 557903,
+   "youtube": null,
+   "facebook": 12637,
+   "tiktok": null,
+   "threads": 375
+  },
+  {
+   "date": "2026-12-29",
+   "instagram": 612761,
+   "youtube": null,
+   "facebook": 13465,
+   "tiktok": null,
+   "threads": 380
+  },
+  {
+   "date": "2026-12-30",
+   "instagram": 680404,
+   "youtube": null,
+   "facebook": 14501,
+   "tiktok": null,
+   "threads": 399
+  },
+  {
+   "date": "2026-12-31",
+   "instagram": 706127,
+   "youtube": null,
+   "facebook": 14974,
+   "tiktok": null,
+   "threads": 479
+  },
+  {
+   "date": "2027-01-01",
+   "instagram": 717930,
+   "youtube": 19510,
+   "facebook": 15253,
+   "tiktok": 10267,
+   "threads": 506
+  }
+ ]
+}
