@@ -214,5 +214,23 @@
    "views": 479,
    "posts": 66
   }
+ },
+ {
+  "date": "2027-01-01",
+  "instagram": {
+   "followers": 1816,
+   "views": 717930,
+   "posts": 148
+  },
+  "facebook": {
+   "followers": 42,
+   "views": 15253,
+   "posts": 36
+  },
+  "threads": {
+   "followers": 4,
+   "views": 506,
+   "posts": 68
+  }
  }
 ]

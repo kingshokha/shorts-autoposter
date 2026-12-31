@@ -1,0 +1,40 @@
+{
+ "updated": 1798750702771,
+ "channels": [
+  {
+   "id": "instagram",
+   "views": 717930,
+   "at": 1798750702771
+  },
+  {
+   "id": "youtube",
+   "views": 19510,
+   "at": 1798750702771
+  },
+  {
+   "id": "facebook",
+   "views": 15253,
+   "at": 1798750702771
+  },
+  {
+   "id": "tiktok",
+   "views": 10267,
+   "at": 1798750702771
+  },
+  {
+   "id": "threads",
+   "views": 506,
+   "at": 1798750702771
+  }
+ ],
+ "days": [
+  {
+   "date": "2027-01-01",
+   "instagram": 717930,
+   "youtube": 19510,
+   "facebook": 15253,
+   "tiktok": 10267,
+   "threads": 506
+  }
+ ]
+}
