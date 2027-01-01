@@ -1,0 +1,46 @@
+name: Live views
+
+# Свежие просмотры сегодняшних роликов для виджета: каждые 30 минут и по кнопке «Обновить».
+# Дежурит 5,5 часа и сам запускает себе смену. Расписание только поднимает оборванную цепочку:
+# GitHub пропускает большинство запусков.
+on:
+  schedule:
+    - cron: "23,53 * * * *"
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: "Пробное дежурство, секунд (пусто — обычная смена)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: live-${{ inputs.seconds && 'test' || 'duty' }}
+  cancel-in-progress: false
+
+jobs:
+  duty:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: analytics
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests yt-dlp
+      - name: Duty
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHIFT_SECONDS: ${{ inputs.seconds }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_TOKEN_KEY: ${{ secrets.IG_TOKEN_KEY }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          YT_TOKEN: ${{ secrets.YT_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+        run: python live.py
