@@ -1,19 +1,15 @@
 """Свежие просмотры сегодняшних роликов для виджета на телефоне (workflow live.yml).
 
-Дежурит 5,5 часа и сам запускает себе смену. Каждые 30 минут, а также по кнопке
-«Обновить» в виджете собирает ролики за сегодня и вчера из всех каналов и кладёт
-live.json в отдельную ветку live-data (чтобы не пересобирать сайт и не засорять main).
-Раз в час запускает полный сбор analytics.yml.
-
-Кнопка не хранит ключей: виджет шлёт пустой сигнал в тему ntfy.sh, здесь её слушают.
-Сигнал может послать любой, кто знает тему, но он только ускоряет сбор (не чаще раза в MIN_GAP).
+Дежурит 5,4 часа и сам запускает себе смену. Каждые 5 минут собирает ролики за сегодня
+и вчера из всех каналов (это 2-3 секунды) и кладёт live.json в отдельную ветку live-data:
+там всегда один коммит, сайт не пересобирается, main не засоряется. Кнопка «Обновить» в
+виджете просто берёт этот файл. Раз в час запускает полный сбор analytics.yml.
 """
 import base64
 import json
 import os
 import subprocess
 import sys
-import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -23,11 +19,10 @@ import requests
 import analytics as A
 import publish as P
 
-TOPIC = "vw-747f410bb336181018e8"
 BRANCH = "live-data"
-STEP = 1800          # автоматический сбор, секунд
+STEP = 300           # сбор, секунд
+TIKTOK_STEP = 840    # TikTok читаем со страницы профиля, поэтому реже
 SHIFT = 5.4 * 3600   # длина дежурства
-MIN_GAP = 40         # не собирать по кнопке чаще
 LAST = 15            # сколько последних публикаций смотреть в канале
 REPO = os.environ.get("GITHUB_REPOSITORY", "")
 GH = "https://api.github.com"
@@ -67,16 +62,6 @@ def facebook(since):
     return each(one, [v for v in posts if A.ts(v["created_time"]) >= since])
 
 
-def threads(since):
-    token = P.load_token(P.TH_TOKEN_FILE, "THREADS_TOKEN")["token"]
-    posts = A.paged(P.TH_API, "me/threads", token, limit=40, fields="id,text,timestamp,permalink")
-
-    def one(t):
-        ins = A.insights(P.TH_API, f"{t['id']}/insights", token, ["views", "likes"])
-        return item(t["id"], A.ts(t["timestamp"]), t.get("text"), t.get("permalink"), ins.get("views"), ins.get("likes"))
-    return each(one, [t for t in posts if A.ts(t["timestamp"]) >= since])
-
-
 def youtube(since):
     head = {"Authorization": f"Bearer {P.yt_access_token()}"}
 
@@ -109,7 +94,7 @@ def tiktok(since):
     return [v for v in out if v["t"] >= since * 1000]
 
 
-CHANNELS = {"instagram": instagram, "youtube": youtube, "facebook": facebook, "tiktok": tiktok, "threads": threads}
+CHANNELS = {"instagram": instagram, "youtube": youtube, "facebook": facebook, "tiktok": tiktok}
 
 
 def collect(prev):
@@ -121,6 +106,8 @@ def collect(prev):
     def one(pair):
         cid, fn = pair
         start = time.time()
+        if cid == "tiktok" and start * 1000 - (old.get(cid, {}).get("at") or 0) < TIKTOK_STEP * 1000:
+            return old[cid]
         try:
             items = sorted(fn(since), key=lambda v: -v["t"])
             print(f"  {cid}: {len(items)} за {time.time() - start:.1f} с", flush=True)
@@ -128,30 +115,35 @@ def collect(prev):
         except Exception as e:  # noqa: BLE001 — один канал не мешает другим
             print(f"  {cid}: ошибка: {str(e)[:250]}", flush=True)
             return old.get(cid) or {"id": cid, "at": None, "items": []}
-    return {"updated": int(time.time() * 1000), "channels": each(one, CHANNELS.items())}
+    channels = each(one, CHANNELS.items())
+    # TikTok склеивает подпись в одну строку: берём название того же ролика из другого канала
+    names = {v["title"] for c in channels if c["id"] != "tiktok" for v in c["items"]}
+    for v in next(c for c in channels if c["id"] == "tiktok")["items"]:
+        v["title"] = next((n for n in names if n and v["title"].startswith(n)), v["title"])
+    return {"updated": int(time.time() * 1000), "channels": channels}
+
+
+def gh(method, path, **kw):
+    r = requests.request(method, f"{GH}/repos/{REPO}/{path}", headers=HEAD, timeout=30, **kw)
+    r.raise_for_status()
+    return r.json()
 
 
 def load():
-    r = requests.get(f"{GH}/repos/{REPO}/contents/live.json", params={"ref": BRANCH}, headers=HEAD, timeout=30)
-    if r.status_code != 200:
-        return {}, None
-    d = r.json()
-    return json.loads(base64.b64decode(d["content"])), d["sha"]
+    try:
+        return json.loads(base64.b64decode(gh("GET", f"contents/live.json?ref={BRANCH}")["content"]))
+    except (requests.RequestException, ValueError, KeyError) as e:
+        print(f"прошлых данных нет: {str(e)[:150]}", flush=True)
+        return {}
 
 
-def save(data, sha):
+def save(data):
+    """Один коммит без предков вместо прошлого: история ветки не растёт."""
+    text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    tree = gh("POST", "git/trees", json={"tree": [{"path": "live.json", "mode": "100644", "type": "blob", "content": text}]})
     when = datetime.now(A.TZ).strftime("%Y-%m-%d %H:%M")
-    body = {"message": f"Просмотры {when}", "branch": BRANCH,
-            "content": base64.b64encode(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode()).decode()}
-    r = requests.put(f"{GH}/repos/{REPO}/contents/live.json", headers=HEAD, json={**body, **({"sha": sha} if sha else {})}, timeout=30)
-    r.raise_for_status()
-
-
-def refresh():
-    start = time.time()
-    data, sha = load()
-    save(collect(data), sha)
-    print(f"{datetime.now(A.TZ):%H:%M:%S} готово за {time.time() - start:.1f} с", flush=True)
+    commit = gh("POST", "git/commits", json={"message": f"Просмотры {when}", "tree": tree["sha"], "parents": []})
+    gh("PATCH", f"git/refs/heads/{BRANCH}", json={"sha": commit["sha"], "force": True})
 
 
 def dispatch(workflow):
@@ -160,46 +152,21 @@ def dispatch(workflow):
     print(f"запуск {workflow}: {r.status_code}", flush=True)
 
 
-def listen(signal):
-    """Ждать сигналы кнопки. При обрыве связи подключиться снова и не потерять пропущенный."""
-    since = int(time.time())
-    while True:
-        try:
-            with requests.get(f"https://ntfy.sh/{TOPIC}/json", params={"since": since}, stream=True, timeout=(15, 120)) as r:
-                r.raise_for_status()
-                for line in r.iter_lines():
-                    d = json.loads(line) if line else {}
-                    if d.get("event") == "message":
-                        since = d["id"]
-                        print(f"сигнал кнопки {datetime.now(A.TZ):%H:%M:%S}", flush=True)
-                        signal.set()
-        except (requests.RequestException, ValueError) as e:
-            print(f"ntfy: {type(e).__name__}", flush=True)
-            time.sleep(10)
-
-
 def main():
     shift = float(os.environ.get("SHIFT_SECONDS") or SHIFT)
-    signal = threading.Event()
-    threading.Thread(target=listen, args=(signal,), daemon=True).start()
-    if os.environ.get("SHIFT_SECONDS"):  # пробный запуск сам «нажимает кнопку» через минуту
-        threading.Timer(60, lambda: requests.post(f"https://ntfy.sh/{TOPIC}", data="refresh", timeout=15)).start()
-    end, last, full = time.time() + shift, 0, time.time()
+    end, full, data = time.time() + shift, time.time(), load()
     while time.time() < end:
-        pressed = signal.wait(timeout=max(0, min(last + STEP, end) - time.time()))
-        signal.clear()
-        if time.time() >= end and not pressed:
-            break
-        if pressed and time.time() - last < MIN_GAP:
-            continue
+        start = time.time()
         try:
-            refresh()
+            data = collect(data)
+            save(data)
+            print(f"{datetime.now(A.TZ):%H:%M:%S} готово за {time.time() - start:.1f} с", flush=True)
         except (requests.RequestException, ValueError, KeyError) as e:
             print(f"сбой: {str(e)[:200]}", flush=True)
-        last = time.time()
-        if last - full >= 3600 - 60:
+        if start - full >= 3600 - 60:
             dispatch("analytics.yml")
-            full = last
+            full = start
+        time.sleep(max(0, min(start + STEP, end) - time.time()))
     if not os.environ.get("SHIFT_SECONDS"):
         dispatch("live.yml")
 
