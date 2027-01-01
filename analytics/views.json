@@ -1,30 +1,30 @@
 {
- "updated": 1798837562244,
+ "updated": 1798841161125,
  "channels": [
   {
    "id": "instagram",
-   "views": 751920,
-   "at": 1798837562244
+   "views": 752963,
+   "at": 1798841161125
   },
   {
    "id": "youtube",
-   "views": 25785,
-   "at": 1798837562244
+   "views": 25909,
+   "at": 1798841161125
   },
   {
    "id": "facebook",
-   "views": 16228,
-   "at": 1798837562244
+   "views": 16229,
+   "at": 1798841161125
   },
   {
    "id": "tiktok",
-   "views": 11525,
-   "at": 1798837562244
+   "views": 11537,
+   "at": 1798841161125
   },
   {
    "id": "threads",
-   "views": 650,
-   "at": 1798837562244
+   "views": 653,
+   "at": 1798841161125
   }
  ],
  "days": [
@@ -134,11 +134,11 @@
   },
   {
    "date": "2027-01-02",
-   "instagram": 751920,
-   "youtube": 25785,
-   "facebook": 16228,
-   "tiktok": 11525,
-   "threads": 650
+   "instagram": 752963,
+   "youtube": 25909,
+   "facebook": 16229,
+   "tiktok": 11537,
+   "threads": 653
   }
  ]
 }
