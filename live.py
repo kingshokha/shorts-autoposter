@@ -110,6 +110,10 @@ def collect(prev):
             return old[cid]
         try:
             items = sorted(fn(since), key=lambda v: -v["t"])
+            # p: просмотры на прошлом сборе, по ним виджет считает изменение, пока сам не с чем сравнить
+            was = {v["id"]: v["views"] for v in old.get(cid, {}).get("items", [])}
+            for v in items:
+                v["p"] = was.get(v["id"])
             print(f"  {cid}: {len(items)} за {time.time() - start:.1f} с", flush=True)
             return {"id": cid, "at": int(time.time() * 1000), "items": items}
         except Exception as e:  # noqa: BLE001 — один канал не мешает другим
