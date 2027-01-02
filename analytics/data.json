@@ -1,22 +1,22 @@
 {
- "updated": "2027-01-02 20:18",
+ "updated": "2027-01-02 20:22",
  "tz": "UTC+5",
  "networks": {
   "instagram": {
    "account": {
     "username": "machovee_eng",
-    "followers": 2079,
+    "followers": 2080,
     "following": 136,
     "posts": 154,
     "last_28d": {
-     "views": 688362,
-     "reach": 412744,
-     "accounts_engaged": 17461,
-     "total_interactions": 24436,
-     "likes": 14533,
-     "comments": 189,
-     "shares": 2002,
-     "saves": 6050
+     "views": 689155,
+     "reach": 413722,
+     "accounts_engaged": 17534,
+     "total_interactions": 24467,
+     "likes": 14556,
+     "comments": 190,
+     "shares": 2005,
+     "saves": 6054
     },
     "daily_reach": [
      [
@@ -262,13 +262,13 @@
      "title": "🏖️ What is this called? — At the Beach 🌊",
      "url": "https://www.instagram.com/reel/Dhsb115v0-C/",
      "type": "REELS",
-     "views": 2482,
+     "views": 2542,
      "reach": 1691,
      "likes": 70,
      "comments": 0,
-     "shares": 18,
+     "shares": 0,
      "saves": 20,
-     "avg_watch_s": 16.6
+     "avg_watch_s": 17.1
     },
     {
      "id": "18084384662417171",
@@ -276,13 +276,13 @@
      "title": "🍳 What am I doing? — Cooking dinner 👩‍🍳",
      "url": "https://www.instagram.com/reel/DhsHPlGB5I1/",
      "type": "REELS",
-     "views": 8831,
-     "reach": 6385,
-     "likes": 350,
+     "views": 8907,
+     "reach": 6646,
+     "likes": 356,
      "comments": 5,
      "shares": 58,
-     "saves": 211,
-     "avg_watch_s": 20.3
+     "saves": 213,
+     "avg_watch_s": 20.5
     },
     {
      "id": "18612465328065831",
@@ -290,12 +290,12 @@
      "title": "🥝 What is this called? — Fruits and Berries 🍓",
      "url": "https://www.instagram.com/reel/Dhr5gxNhTY1/",
      "type": "REELS",
-     "views": 5733,
+     "views": 5811,
      "reach": 4181,
-     "likes": 82,
+     "likes": 84,
      "comments": 4,
-     "shares": 10,
-     "saves": 30,
+     "shares": 9,
+     "saves": 32,
      "avg_watch_s": 18.0
     },
     {
@@ -304,11 +304,11 @@
      "title": "Which guest are you? 🎉 5 words for every party, up to C2",
      "url": "https://www.instagram.com/reel/DhqLpc-y9V4/",
      "type": "REELS",
-     "views": 4432,
+     "views": 4450,
      "reach": 3684,
-     "likes": 216,
+     "likes": 218,
      "comments": 0,
-     "shares": 67,
+     "shares": 62,
      "saves": 273,
      "avg_watch_s": 15.8
     },
@@ -318,8 +318,8 @@
      "title": "🍳 What is this called? — Breakfast 🥐",
      "url": "https://www.instagram.com/reel/Dhp3GnxhoCC/",
      "type": "REELS",
-     "views": 2880,
-     "reach": 2246,
+     "views": 2883,
+     "reach": 2255,
      "likes": 49,
      "comments": 1,
      "shares": 3,
@@ -332,7 +332,7 @@
      "title": "🔨 What am I doing? — In the workshop 🪚",
      "url": "https://www.instagram.com/reel/Dhpiclesr1A/",
      "type": "REELS",
-     "views": 1886,
+     "views": 1887,
      "reach": 1591,
      "likes": 43,
      "comments": 0,
@@ -375,7 +375,7 @@
      "url": "https://www.instagram.com/reel/DhnSQG5BSP_/",
      "type": "REELS",
      "views": 5549,
-     "reach": 4417,
+     "reach": 4418,
      "likes": 109,
      "comments": 2,
      "shares": 14,
@@ -444,7 +444,7 @@
      "title": "💼 What am I doing? — At the office",
      "url": "https://www.instagram.com/reel/DhkY81xhz9e/",
      "type": "REELS",
-     "views": 8818,
+     "views": 8819,
      "reach": 6606,
      "likes": 286,
      "comments": 10,
@@ -472,11 +472,11 @@
      "title": "🥤 What is this called? — Drinks in English!",
      "url": "https://www.instagram.com/reel/DhiIuD7hM1j/",
      "type": "REELS",
-     "views": 39306,
+     "views": 39309,
      "reach": 31331,
      "likes": 662,
      "comments": 6,
-     "shares": 75,
+     "shares": 74,
      "saves": 185,
      "avg_watch_s": 17.6
     },
@@ -528,7 +528,7 @@
      "title": "☀️ Morning routine — What am I doing? 🇺🇸",
      "url": "https://www.instagram.com/reel/DhfPUG-BMnF/",
      "type": "REELS",
-     "views": 24972,
+     "views": 24973,
      "reach": 19529,
      "likes": 660,
      "comments": 26,
@@ -571,7 +571,7 @@
      "url": "https://www.instagram.com/reel/Dhc_ElihaJ1/",
      "type": "REELS",
      "views": 3020,
-     "reach": 2213,
+     "reach": 2216,
      "likes": 79,
      "comments": 2,
      "shares": 14,
@@ -626,7 +626,7 @@
      "title": "🧹 What am I doing? English verbs: cleaning the house 🏠",
      "url": "https://www.instagram.com/reel/DhaFrgxhyAl/",
      "type": "REELS",
-     "views": 49071,
+     "views": 49076,
      "reach": 37966,
      "likes": 1192,
      "comments": 23,
@@ -640,7 +640,7 @@
      "title": "👜 What is this called? Accessories edition ⌚",
      "url": "https://www.instagram.com/reel/DhYKFicz3s1/",
      "type": "REELS",
-     "views": 9775,
+     "views": 9778,
      "reach": 7307,
      "likes": 195,
      "comments": 7,
@@ -668,7 +668,7 @@
      "title": "👩‍🍳 What am I doing? Kitchen edition 🍞",
      "url": "https://www.instagram.com/reel/DhXm3m9zsF7/",
      "type": "REELS",
-     "views": 91656,
+     "views": 91663,
      "reach": 74392,
      "likes": 2267,
      "comments": 26,
@@ -878,12 +878,12 @@
      "title": "🥕 What is this called? Vegetables edition!",
      "url": "https://www.instagram.com/reel/DhFz6_SOH1a/",
      "type": "REELS",
-     "views": 308284,
-     "reach": 219533,
-     "likes": 5641,
+     "views": 308430,
+     "reach": 219903,
+     "likes": 5643,
      "comments": 7,
-     "shares": 540,
-     "saves": 1049,
+     "shares": 538,
+     "saves": 1050,
      "avg_watch_s": 22.8
     },
     {
@@ -2443,7 +2443,7 @@
      "title": "🏖️ What is this called? — At the Beach 🌊",
      "url": "https://www.facebook.com/reel/30496282566727855/",
      "type": "REELS",
-     "views": 107,
+     "views": 111,
      "reach": null,
      "likes": 1,
      "comments": null,
@@ -2471,7 +2471,7 @@
      "title": "🥝 What is this called? — Fruits and Berries 🍓",
      "url": "https://www.facebook.com/reel/1922776942085048/",
      "type": "REELS",
-     "views": 617,
+     "views": 624,
      "reach": null,
      "likes": 3,
      "comments": null,
@@ -3047,7 +3047,7 @@
     "username": "machovee_eng",
     "followers": 4,
     "last_28d": {
-     "views": 26,
+     "views": 27,
      "likes": 5,
      "replies": 15,
      "reposts": 0,
@@ -5520,8 +5520,8 @@
    "title": "🥕 What is this called? Vegetables edition!",
    "nets": {
     "instagram": {
-     "views": 308284,
-     "likes": 5641,
+     "views": 308430,
+     "likes": 5643,
      "comments": 7,
      "url": "https://www.instagram.com/reel/DhFz6_SOH1a/"
     },
@@ -5532,8 +5532,8 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhF0CJyhzeM"
     }
    },
-   "views": 308288,
-   "likes": 5641
+   "views": 308434,
+   "likes": 5643
   },
   {
    "slug": "witc-farm-animals-photos",
@@ -5880,7 +5880,7 @@
    "title": "👩‍🍳 What am I doing? Kitchen edition 🍞",
    "nets": {
     "instagram": {
-     "views": 91656,
+     "views": 91663,
      "likes": 2267,
      "comments": 26,
      "url": "https://www.instagram.com/reel/DhXm3m9zsF7/"
@@ -5898,7 +5898,7 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhXnEAOhPAL"
     }
    },
-   "views": 91978,
+   "views": 91985,
    "likes": 2271
   },
   {
@@ -5934,7 +5934,7 @@
    "title": "👜 What is this called? Accessories edition ⌚",
    "nets": {
     "instagram": {
-     "views": 9775,
+     "views": 9778,
      "likes": 195,
      "comments": 7,
      "url": "https://www.instagram.com/reel/DhYKFicz3s1/"
@@ -5952,7 +5952,7 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhYKSDxK_8L"
     }
    },
-   "views": 9955,
+   "views": 9958,
    "likes": 196
   },
   {
@@ -5961,7 +5961,7 @@
    "title": "🧹 What am I doing? English verbs: cleaning the house 🏠",
    "nets": {
     "instagram": {
-     "views": 49071,
+     "views": 49076,
      "likes": 1192,
      "comments": 23,
      "url": "https://www.instagram.com/reel/DhaFrgxhyAl/"
@@ -5979,7 +5979,7 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhaF3VqtoU8"
     }
    },
-   "views": 54650,
+   "views": 54655,
    "likes": 1227
   },
   {
@@ -6123,7 +6123,7 @@
    "title": "☀️ Morning routine — What am I doing? 🇺🇸",
    "nets": {
     "instagram": {
-     "views": 24972,
+     "views": 24973,
      "likes": 660,
      "comments": 26,
      "url": "https://www.instagram.com/reel/DhfPUG-BMnF/"
@@ -6141,7 +6141,7 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhfPhwLyFdO"
     }
    },
-   "views": 25171,
+   "views": 25172,
    "likes": 662
   },
   {
@@ -6231,7 +6231,7 @@
    "title": "🥤 What is this called? — Drinks in English!",
    "nets": {
     "instagram": {
-     "views": 39306,
+     "views": 39309,
      "likes": 662,
      "comments": 6,
      "url": "https://www.instagram.com/reel/DhiIuD7hM1j/"
@@ -6249,7 +6249,7 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhiI7faCJDH"
     }
    },
-   "views": 39507,
+   "views": 39510,
    "likes": 663
   },
   {
@@ -6285,7 +6285,7 @@
    "title": "💼 What am I doing? — At the office",
    "nets": {
     "instagram": {
-     "views": 8818,
+     "views": 8819,
      "likes": 286,
      "comments": 10,
      "url": "https://www.instagram.com/reel/DhkY81xhz9e/"
@@ -6303,7 +6303,7 @@
      "url": "https://www.threads.com/@machovee_eng/post/DhkZJcPx1f3"
     }
    },
-   "views": 9059,
+   "views": 9060,
    "likes": 292
   },
   {
@@ -6471,7 +6471,7 @@
    "title": "🔨 What am I doing? — In the workshop 🪚",
    "nets": {
     "instagram": {
-     "views": 1886,
+     "views": 1887,
      "likes": 43,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dhpiclesr1A/"
@@ -6483,7 +6483,7 @@
      "url": "https://www.facebook.com/reel/1221115463901330/"
     }
    },
-   "views": 2130,
+   "views": 2131,
    "likes": 44
   },
   {
@@ -6492,7 +6492,7 @@
    "title": "🍳 What is this called? — Breakfast 🥐",
    "nets": {
     "instagram": {
-     "views": 2880,
+     "views": 2883,
      "likes": 49,
      "comments": 1,
      "url": "https://www.instagram.com/reel/Dhp3GnxhoCC/"
@@ -6504,7 +6504,7 @@
      "url": "https://www.facebook.com/reel/1213158188078303/"
     }
    },
-   "views": 3115,
+   "views": 3118,
    "likes": 51
   },
   {
@@ -6513,8 +6513,8 @@
    "title": "Which guest are you? 🎉 5 words for every party, up to C2",
    "nets": {
     "instagram": {
-     "views": 4432,
-     "likes": 216,
+     "views": 4450,
+     "likes": 218,
      "comments": 0,
      "url": "https://www.instagram.com/reel/DhqLpc-y9V4/"
     },
@@ -6525,8 +6525,8 @@
      "url": "https://www.facebook.com/reel/1523109036422973/"
     }
    },
-   "views": 4656,
-   "likes": 217
+   "views": 4674,
+   "likes": 219
   },
   {
    "slug": "witc-fruits-berries-photos",
@@ -6534,20 +6534,20 @@
    "title": "🥝 What is this called? — Fruits and Berries 🍓",
    "nets": {
     "instagram": {
-     "views": 5733,
-     "likes": 82,
+     "views": 5811,
+     "likes": 84,
      "comments": 4,
      "url": "https://www.instagram.com/reel/Dhr5gxNhTY1/"
     },
     "facebook": {
-     "views": 617,
+     "views": 624,
      "likes": 3,
      "comments": null,
      "url": "https://www.facebook.com/reel/1922776942085048/"
     }
    },
-   "views": 6350,
-   "likes": 85
+   "views": 6435,
+   "likes": 87
   },
   {
    "slug": "verbs-cooking",
@@ -6555,8 +6555,8 @@
    "title": "🍳 What am I doing? — Cooking dinner 👩‍🍳",
    "nets": {
     "instagram": {
-     "views": 8831,
-     "likes": 350,
+     "views": 8907,
+     "likes": 356,
      "comments": 5,
      "url": "https://www.instagram.com/reel/DhsHPlGB5I1/"
     },
@@ -6567,8 +6567,8 @@
      "url": "https://www.facebook.com/reel/2663495977469757/"
     }
    },
-   "views": 9022,
-   "likes": 352
+   "views": 9098,
+   "likes": 358
   },
   {
    "slug": "witc-beach-photos",
@@ -6576,19 +6576,19 @@
    "title": "🏖️ What is this called? — At the Beach 🌊",
    "nets": {
     "instagram": {
-     "views": 2482,
+     "views": 2542,
      "likes": 70,
      "comments": 0,
      "url": "https://www.instagram.com/reel/Dhsb115v0-C/"
     },
     "facebook": {
-     "views": 107,
+     "views": 111,
      "likes": 1,
      "comments": null,
      "url": "https://www.facebook.com/reel/30496282566727855/"
     }
    },
-   "views": 2589,
+   "views": 2653,
    "likes": 71
   }
  ]
